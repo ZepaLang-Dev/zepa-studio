@@ -1,0 +1,27 @@
+{
+  "generated": "Hand-maintained in V1. This is a static index file edited by pull request; there is no registry backend and no install command yet. Entries list only real, existing repositories. Version and download fields are intentionally omitted in V1 rather than filled with unverified values.",
+  "packages": [
+    {
+      "description": "Official starter project for the Zepa programming language (.zp).",
+      "kind": "starter",
+      "name": "zepa-starter",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-starter"
+    },
+    {
+      "description": "Official sample programs for the Zepa programming language (.zp).",
+      "kind": "samples",
+      "name": "zepa-samples",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-samples"
+    },
+    {
+      "description": "Official package collection repository for the Zepa programming language (.zp).",
+      "kind": "collection",
+      "name": "zepa-packages",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages"
+    }
+  ],
+  "schemaVersion": 1
+}

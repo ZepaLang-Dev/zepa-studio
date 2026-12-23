@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "packageEntry": {
+      "additionalProperties": false,
+      "description": "One entry in the registry index. Do not add version, download-count, or popularity fields with values that cannot be verified from the linked repository.",
+      "properties": {
+        "description": {
+          "description": "One short, factual sentence describing what the package is. No marketing claims, no invented statistics.",
+          "maxLength": 200,
+          "minLength": 10,
+          "type": "string"
+        },
+        "homepage": {
+          "description": "Optional project homepage. Omit or set to null when there is none; never invent a URL.",
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "What sort of thing this entry is: a starter project, sample programs, a collection of packages, a reusable library, or a developer tool.",
+          "enum": [
+            "starter",
+            "samples",
+            "collection",
+            "library",
+            "tool"
+          ],
+          "type": "string"
+        },
+        "license": {
+          "description": "Optional SPDX license identifier exactly as stated in the repository (for example MIT). Omit or set to null when unknown; never guess.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Lowercase kebab-case package name: letters a-z, digits, and single hyphens between parts. Must match the repository name for official entries.",
+          "maxLength": 64,
+          "minLength": 2,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "official": {
+          "description": "True only for entries maintained by the ZepaLang-Dev organization. Community entries must set this to false.",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "HTTPS URL of the real GitHub repository, without a trailing slash or .git suffix.",
+          "format": "uri",
+          "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional version exactly as released in the repository. In V1 this is normally omitted or null; never invent a version number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "repository",
+        "kind",
+        "official"
+      ],
+      "title": "Package manifest entry",
+      "type": "object"
+    }
+  },
+  "$id": "https://zepalang-dev.github.io/zepa-studio/registry/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Schema for registry/index.json and for a single package manifest entry in the Zepa Studio static registry (V1).",
+  "properties": {
+    "generated": {
+      "description": "Human-readable note about how the index is maintained. In V1 the index is hand-maintained by pull request; there is no registry backend.",
+      "type": "string"
+    },
+    "packages": {
+      "description": "Package manifest entries. Every entry must point at a real, existing repository.",
+      "items": {
+        "$ref": "#/$defs/packageEntry"
+      },
+      "type": "array"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "description": "Registry index schema version. Must be 1 for this schema.",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "packages"
+  ],
+  "title": "Zepa Studio registry index",
+  "type": "object"
+}
