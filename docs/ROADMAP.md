@@ -1,0 +1,115 @@
+# Zepa Studio Roadmap
+
+This roadmap lists intended phases for Zepa Studio. It is a statement of
+direction, not a schedule: **no dates are promised**, and the order may
+change. Nothing here should be described as existing until it has shipped
+and been verified.
+
+V1 today: a browser Playground running a **subset preview evaluator** (not
+the Zepa compiler), project templates with a stopgap Node generator
+(`tools/zepa-new.mjs`), and a static, hand-maintained registry index.
+
+## Phase 1 — WASM compiler Playground
+
+**Why.** The V1 preview evaluator only understands a subset of Zepa, so it
+can disagree with the real toolchain. Compiling the real Zepa compiler to
+WebAssembly and running it in the browser removes that gap: what runs in the
+Playground is what `zepa` runs.
+
+**Done when:**
+
+- The real Zepa compiler, compiled to WebAssembly, loads in the Playground
+  and is the evaluator behind the Run button.
+- A set of programs taken from the official docs and official examples
+  produces the same output in the Playground as under the real toolchain,
+  checked by an automated comparison, not by eye.
+- The "subset preview" labelling is removed only after that check passes;
+  until then the preview stays honestly labelled.
+- Load failure (for example, WebAssembly unavailable) shows a clear message
+  instead of a broken page.
+
+## Phase 2 — `zepa new` in the CLI
+
+**Why.** `tools/zepa-new.mjs` is a stopgap that requires cloning this
+repository and running Node. Project creation belongs in the Zepa CLI itself,
+next to the rest of the toolchain.
+
+The planned command is specified in [`ZEPA_NEW_SPEC.md`](ZEPA_NEW_SPEC.md).
+
+**Done when:**
+
+- `zepa new` ships in the Zepa CLI and creates a project from the same
+  templates this repository ships, per the specification.
+- The stopgap generator is either removed or clearly marked as superseded,
+  and the READMEs point at `zepa new` first.
+- Template changes are tested against both the CLI command and the
+  repository tests during the transition.
+
+## Phase 3 — Registry backend and `zepa add`
+
+**Why.** The V1 registry is a static index: discoverable, but nothing can be
+installed from it. A backend plus a `zepa add` command would let users
+actually fetch and use packages, with versions and integrity checks handled
+by the tool instead of by hand.
+
+**Done when:**
+
+- A registry service exists that serves package metadata and artifacts, with
+  a documented submission and review process.
+- `zepa add <package>` resolves, downloads, and records a package in a
+  project, and fails clearly for unknown packages or version conflicts.
+- Registry entries carry only verifiable data (real versions, real
+  checksums). Download or popularity numbers, if shown at all, come from
+  actual measurement — never estimates presented as facts.
+- The static index in this repository either feeds the backend or is
+  replaced by it, with the migration explained in `registry/README.md`.
+
+## Phase 4 — VS Code deep link
+
+**Why.** Trying Zepa in the browser is a good first step, but real work
+happens in an editor. A deep link from the Playground to the ZepaLang for
+VS Code extension
+(https://marketplace.visualstudio.com/items?itemName=ArkarYan.zaplang-support)
+shortens the path from "tried it" to "set up properly".
+
+**Done when:**
+
+- The Playground offers a working link that opens the extension's
+  Marketplace page (or VS Code itself, where the platform supports it).
+- The link is tested from the deployed Pages site, not only locally.
+- The surrounding text explains what the extension adds without overstating
+  it.
+
+## Phase 5 — Examples growth
+
+**Why.** Examples are how new users learn what Zepa feels like. More small,
+correct, well-chosen examples — covering more of the documented language —
+make the Playground and the templates more useful without new machinery.
+
+**Done when:**
+
+- Examples cover the main constructs documented at
+  https://zepalang-dev.github.io/Zepa-Docs/, each using only verified syntax
+  from the docs or official examples (see `../CONTRIBUTING.md`).
+- Every example presented as runnable in the Playground actually runs there,
+  checked by tests; examples outside the preview subset are labelled as
+  such until Phase 1 lands.
+- Each example has a title and a one-line description, in English and
+  Burmese.
+
+## Phase 6 — i18n
+
+**Why.** Zepa's audience includes Myanmar developers. The READMEs and
+registry guide already exist in English and Burmese; the Playground UI and
+remaining docs should follow, so the whole experience is usable in either
+language.
+
+**Done when:**
+
+- Playground UI text is available in English and Burmese, switchable without
+  reloading into a broken state.
+- Burmese text is simple and correct, reviewed by a Burmese reader; strings
+  that are not yet translated fall back to English visibly rather than
+  showing blanks.
+- New user-facing strings are added in both languages, or the gap is noted
+  in the pull request.
