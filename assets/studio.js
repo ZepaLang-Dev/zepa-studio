@@ -1,7 +1,12 @@
-// Zepa Studio UI. Static, no build step: this module imports the subset
-// evaluator next to it. The evaluator is a preview of a subset of Zepa,
-// NOT the Zepa compiler (see the notice on the page and zepa-eval.mjs).
+// Zepa Studio UI. Static, no build step. Run uses the real Zepa evaluator
+// compiled to WebAssembly when the WASM bundle (assets/wasm/, built by CI
+// from the zepa repository) loads AND passes the loader's smoke test;
+// otherwise it uses the subset-preview evaluator next to this file and the
+// banner says so. The "WASM compiler" label is shown only in the first
+// case — never on hope (see wasm-loader.mjs).
 import { runZepa, EXAMPLES } from "./zepa-eval.mjs";
+import { loadWasmEngine } from "./wasm-loader.mjs";
+import { loadWasmWorkerEngine, RUN_TIMEOUT_MS } from "./wasm-runner.mjs";
 
 const STRINGS = {
   en: {
@@ -9,7 +14,32 @@ const STRINGS = {
     tagline: "Write and run Zepa in your browser",
     notice:
       "Subset preview — not the Zepa compiler. This page runs a small subset of Zepa in your browser; unsupported syntax shows an error instead of running. Always check important code with the real Zepa compiler.",
+    badgeSubset: "Subset preview",
+    badgeWasm: "WASM compiler",
+    noticeLoading:
+      "Loading the WASM compiler… Until it is ready, Run uses the subset preview evaluator, not the Zepa compiler.",
+    noticeWasm:
+      "WASM compiler — Run executes the real Zepa evaluator compiled to WebAssembly in your browser. Parity with the zepa CLI is still being verified, so check important code with the real compiler too.",
+    noticeWasmFailed: (reason) =>
+      ` The WASM compiler could not be loaded (${reason}), so the subset preview is running instead.`,
+    supportsSummaryWasm: "What this WASM playground supports — and its limits",
+    supportsIntroWasm:
+      "Run uses the real Zepa evaluator compiled to WebAssembly. If the WASM bundle fails to load, this page falls back to a subset preview evaluator (let, say, fn with return, if / else, for, while, lists, maps and a few builtins) and says so in the banner above.",
+    limitCompilerWasm:
+      "This is the real Zepa evaluator running as WebAssembly, not a reimplementation. Parity with the zepa CLI is checked by automated tests and still being expanded; check important code with the real compiler.",
+    limitSyntaxWasm:
+      "Syntax the evaluator does not support stops with an error. Nothing is faked.",
+    limitTimeoutWasm: (seconds) =>
+      `Programs run in a Web Worker with a ${seconds}-second time limit; a program that runs longer (for example an infinite loop) is stopped and reported, and the page stays responsive.`,
+    footerNoteWasm: "Zepa Studio — a WASM playground for the Zepa language (.zp).",
+    titleSubset: "Zepa Studio — Zepa Playground (subset preview)",
+    titleWasm: "Zepa Studio — Zepa Playground (WASM compiler)",
     examples: "Examples",
+    vscodeTitle: "Keep coding in VS Code",
+    vscodeBody:
+      "The ZepaLang for VS Code extension adds syntax highlighting and snippets for .zp files, plus diagnostics, completion, hover and formatting from the Zepa language server. The language-server features and run/check commands need the zepa binary installed; highlighting and snippets work without it.",
+    vscodeMarketplace: "Get it on the Marketplace",
+    vscodeOpen: "Open in VS Code (if installed)",
     run: "Run",
     copyCode: "Copy code",
     copyLink: "Copy link",
@@ -32,6 +62,9 @@ const STRINGS = {
     footerNote: "Zepa Studio — a subset-preview playground for the Zepa language (.zp).",
     // Dynamic strings
     ready: "Ready. Press Run.",
+    running: "Running…",
+    timeoutError: (seconds) =>
+      `Program stopped after ${seconds}s (playground time limit). It may contain an infinite loop. Output before the stop is not shown.`,
     outputHere: "Output will appear here.",
     noOutput: "(no output)",
     finished: (n) => `Finished · ${n} line${n === 1 ? "" : "s"} of output`,
@@ -52,7 +85,32 @@ const STRINGS = {
     tagline: "Browser ထဲတွင် Zepa ကုဒ် ရေးပြီး လည်ပတ်ကြည့်ပါ",
     notice:
       "အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုသာ ဖြစ်ပြီး Zepa compiler မဟုတ်ပါ။ ဒီစာမျက်နှာသည် browser ထဲတွင် Zepa ၏ အစိတ်အပိုင်းအနည်းငယ်ကိုသာ လည်ပတ်စေပြီး မထောက်ပံ့သော syntax များအတွက် အမှားပြပါမည်။ အရေးကြီးသော ကုဒ်များကို Zepa compiler အစစ်ဖြင့် စစ်ဆေးပါ။",
+    badgeSubset: "အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု",
+    badgeWasm: "WASM compiler",
+    noticeLoading:
+      "WASM compiler ကို ဖွင့်နေပါသည်… အဆင်သင့်မဖြစ်သေးမီ Run သည် Zepa compiler မဟုတ်သော အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ သုံးပါမည်။",
+    noticeWasm:
+      "WASM compiler — Run သည် browser ထဲတွင် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို လည်ပတ်စေပါသည်။ zepa CLI နှင့် တူညီမှုကို စစ်ဆေးနေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့်လည်း စစ်ဆေးပါ။",
+    noticeWasmFailed: (reason) =>
+      ` WASM compiler ကို ဖွင့်၍ မရသဖြင့် (${reason}) အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ လည်ပတ်စေပါသည်။`,
+    supportsSummaryWasm: "ဒီ WASM playground တွင် ပါဝင်သည်များနှင့် ကန့်သတ်ချက်များ",
+    supportsIntroWasm:
+      "Run သည် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို သုံးပါသည်။ WASM bundle ကို ဖွင့်၍ မရပါက ဒီစာမျက်နှာသည် အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု evaluator (let၊ say၊ return ပါသော fn၊ if / else၊ for၊ while၊ list၊ map နှင့် builtin အနည်းငယ်) သို့ ပြန်သွားပြီး အထက်ပါ banner တွင် ဖော်ပြပါမည်။",
+    limitCompilerWasm:
+      "ဒါသည် WebAssembly အဖြစ် လည်ပတ်နေသော Zepa evaluator အစစ်ဖြစ်ပြီး ပြန်လည်ရေးသားထားခြင်း မဟုတ်ပါ။ zepa CLI နှင့် တူညီမှုကို automated test များဖြင့် စစ်ဆေးနေပြီး တိုးချဲ့နေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့် စစ်ဆေးပါ။",
+    limitSyntaxWasm:
+      "Evaluator က မထောက်ပံ့သော syntax များသည် အမှားဖြင့် ရပ်သွားပါမည်။ ဘာကိုမှ အတုလုပ်၍ မပြပါ။",
+    limitTimeoutWasm: (seconds) =>
+      `ပရိုဂရမ်များကို Web Worker ထဲတွင် ${seconds} စက္ကန့် အချိန်ကန့်သတ်ချက်ဖြင့် လည်ပတ်စေပါသည်။ ထို့ထက် ကြာသော ပရိုဂရမ် (ဥပမာ အဆုံးမရှိ loop) ကို ရပ်ပြီး အစီရင်ခံပါမည်။ စာမျက်နှာသည် တုံ့ပြန်နိုင်စွမ်း ရှိနေပါမည်။`,
+    footerNoteWasm: "Zepa Studio — Zepa language (.zp) အတွက် WASM playground။",
+    titleSubset: "Zepa Studio — Zepa Playground (subset preview)",
+    titleWasm: "Zepa Studio — Zepa Playground (WASM compiler)",
     examples: "ဥပမာများ",
+    vscodeTitle: "VS Code တွင် ဆက်ရေးပါ",
+    vscodeBody:
+      "ZepaLang for VS Code extension သည် .zp file များအတွက် syntax highlighting နှင့် snippet များ၊ ထို့အပြင် Zepa language server မှ diagnostics၊ completion၊ hover နှင့် formatting တို့ကို ထည့်ပေးပါသည်။ Language-server feature များနှင့် run/check command များအတွက် zepa binary တပ်ဆင်ထားရန် လိုအပ်ပြီး highlighting နှင့် snippet များကတော့ မရှိဘဲလည်း အလုပ်လုပ်ပါသည်။",
+    vscodeMarketplace: "Marketplace တွင် ရယူပါ",
+    vscodeOpen: "VS Code တွင် ဖွင့်ပါ (တပ်ဆင်ထားလျှင်)",
     run: "Run လုပ်ပါ",
     copyCode: "ကုဒ်ကူးပါ",
     copyLink: "လင့်ခ်ကူးပါ",
@@ -75,6 +133,9 @@ const STRINGS = {
     footerNote: "Zepa Studio — Zepa language (.zp) အတွက် အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု playground။",
     // Dynamic strings (error messages from the evaluator stay in English)
     ready: "အဆင်သင့်ဖြစ်ပါပြီ။ Run နှိပ်ပါ။",
+    running: "လည်ပတ်နေပါသည်…",
+    timeoutError: (seconds) =>
+      `ပရိုဂရမ်ကို ${seconds} စက္ကန့်တွင် ရပ်လိုက်ပါသည် (playground အချိန်ကန့်သတ်ချက်)။ အဆုံးမရှိ loop ပါဝင်နိုင်ပါသည်။ ရပ်မီ ရလဒ်ကို မပြပါ။`,
     outputHere: "ရလဒ်ကို ဒီနေရာတွင် ပြပါမည်။",
     noOutput: "(ရလဒ် မရှိပါ)",
     finished: (n) => `ပြီးပါပြီ · ရလဒ် ${n} စာကြောင်း`,
@@ -98,12 +159,28 @@ const MAX_SHARED_CHARS = 200000;
 const editor = document.getElementById("editor");
 const lineNumbers = document.getElementById("lineNumbers");
 const exampleSelect = document.getElementById("exampleSelect");
+const exampleDesc = document.getElementById("exampleDesc");
 const outputEl = document.getElementById("output");
 const errorBox = document.getElementById("errorBox");
 const statusText = document.getElementById("statusText");
 const langToggle = document.getElementById("langToggle");
 const langEnBtn = document.getElementById("langEnBtn");
 const langMmBtn = document.getElementById("langMmBtn");
+const engineBadge = document.getElementById("engineBadge");
+const engineNotice = document.getElementById("engineNotice");
+const noticeText = document.getElementById("noticeText");
+const supportsSummary = document.getElementById("supportsSummary");
+const supportsIntro = document.getElementById("supportsIntro");
+const limitCompiler = document.getElementById("limitCompiler");
+const limitSyntax = document.getElementById("limitSyntax");
+const limitTypes = document.getElementById("limitTypes");
+const limitCaps = document.getElementById("limitCaps");
+const footerNote = document.getElementById("footerNote");
+
+// Engine behind the Run button. Starts as "pending": Run uses the subset
+// preview until the loader proves the WASM evaluator works (smoke test),
+// and the banner/badge only ever claim what is actually running.
+let engine = { mode: "pending", reason: "", run: null };
 
 let lang = "en";
 let lastResult = null; // { output: string[], error: null | {line, message} }
@@ -146,8 +223,39 @@ function applyLang(next) {
     if (typeof value === "string") el.textContent = value;
   }
   buildExampleOptions();
+  renderEngine();
   renderStatus();
   renderResult();
+}
+
+// Banner, badge, supports section, footer and title all follow the engine
+// that Run will actually use. "WASM compiler" appears only after the
+// loader's smoke test passed; pending and failed states keep the subset
+// labelling, with the load failure named.
+function renderEngine() {
+  const wasm = engine.mode === "wasm";
+  engineBadge.textContent = wasm ? t().badgeWasm : t().badgeSubset;
+  engineBadge.classList.toggle("is-wasm", wasm);
+  engineNotice.classList.toggle("is-wasm", wasm);
+  if (wasm) {
+    noticeText.textContent = t().noticeWasm;
+  } else if (engine.mode === "pending") {
+    noticeText.textContent = t().noticeLoading;
+  } else {
+    noticeText.textContent = t().notice + t().noticeWasmFailed(engine.reason);
+  }
+  supportsSummary.textContent = wasm ? t().supportsSummaryWasm : t().supportsSummary;
+  supportsIntro.textContent = wasm ? t().supportsIntroWasm : t().supportsIntro;
+  limitCompiler.textContent = wasm ? t().limitCompilerWasm : t().limitCompiler;
+  limitSyntax.textContent = wasm ? t().limitSyntaxWasm : t().limitSyntax;
+  // Type-annotation note describes the subset preview only. The caps
+  // line switches to the worker time limit in WASM mode.
+  limitTypes.hidden = wasm;
+  limitCaps.textContent = wasm
+    ? t().limitTimeoutWasm(Math.round(RUN_TIMEOUT_MS / 1000))
+    : t().limitCaps;
+  footerNote.textContent = wasm ? t().footerNoteWasm : t().footerNote;
+  document.title = wasm ? t().titleWasm : t().titleSubset;
 }
 
 langEnBtn.addEventListener("click", () => applyLang("en"));
@@ -171,6 +279,17 @@ function buildExampleOptions() {
   exampleSelect.value = [...exampleSelect.options].some((o) => o.value === previous)
     ? previous
     : EXAMPLES[0].id;
+  renderExampleDesc();
+}
+
+function renderExampleDesc() {
+  const example = EXAMPLES.find((e) => e.id === exampleSelect.value);
+  exampleDesc.textContent = example
+    ? lang === "mm"
+      ? example.descriptionMm
+      : example.descriptionEn
+    : "";
+  exampleDesc.hidden = !example;
 }
 
 function setEditorSource(source) {
@@ -190,6 +309,7 @@ function resetResult(status = "ready") {
 exampleSelect.addEventListener("change", () => {
   const example = EXAMPLES.find((e) => e.id === exampleSelect.value);
   if (!example) return;
+  renderExampleDesc();
   setEditorSource(example.source);
   window.history.replaceState(null, "", window.location.pathname + window.location.search);
   resetResult("ready");
@@ -222,6 +342,7 @@ editor.addEventListener("input", () => {
   const example = EXAMPLES.find((e) => e.id === exampleSelect.value);
   if (!example || editor.value !== example.source) {
     exampleSelect.value = CUSTOM_ID;
+    renderExampleDesc();
   }
   updateLineNumbers();
 });
@@ -293,15 +414,43 @@ function renderResult() {
   }
   if (lastResult.error) {
     errorBox.hidden = false;
-    errorBox.textContent = `${t().errorLine(lastResult.error.line)}: ${lastResult.error.message}`;
+    const message =
+      lastResult.error.code === "timeout"
+        ? t().timeoutError(Math.round(RUN_TIMEOUT_MS / 1000))
+        : lastResult.error.message;
+    errorBox.textContent = `${t().errorLine(lastResult.error.line)}: ${message}`;
   } else {
     errorBox.hidden = true;
     errorBox.textContent = "";
   }
 }
 
-function run() {
-  lastResult = runZepa(editor.value);
+const runBtn = document.getElementById("runBtn");
+let running = false;
+
+async function run() {
+  if (running) return;
+  if (engine.mode !== "wasm") {
+    lastResult = runZepa(editor.value);
+    errorLine = lastResult.error ? lastResult.error.line : null;
+    statusKey = "finished";
+    renderStatus();
+    renderResult();
+    updateLineNumbers();
+    return;
+  }
+  // WASM runs in a worker (terminated after RUN_TIMEOUT_MS if it hangs);
+  // disable Run meanwhile so runs cannot pile up, keep the page usable.
+  running = true;
+  runBtn.disabled = true;
+  statusKey = "running";
+  renderStatus();
+  try {
+    lastResult = await engine.run(editor.value);
+  } finally {
+    running = false;
+    runBtn.disabled = false;
+  }
   errorLine = lastResult.error ? lastResult.error.line : null;
   statusKey = "finished"; // on error the status stays empty; the alert box speaks
   renderStatus();
@@ -309,7 +458,7 @@ function run() {
   updateLineNumbers();
 }
 
-document.getElementById("runBtn").addEventListener("click", run);
+runBtn.addEventListener("click", run);
 document.getElementById("clearBtn").addEventListener("click", () => resetResult("ready"));
 
 // --- Copy / share / download ----------------------------------------------------
@@ -397,6 +546,22 @@ function initialSource() {
   return { source: EXAMPLES[0].source, status: "ready", custom: false };
 }
 
+// Load the WASM evaluator in the background; the page is fully usable on
+// the subset preview while this runs, and stays on it (labelled) if the
+// bundle is absent or fails its smoke test.
+const loadEngine =
+  typeof Worker === "function" ? loadWasmWorkerEngine : loadWasmEngine;
+loadEngine().then((loaded) => {
+  engine = loaded;
+  if (loaded.mode !== "wasm") {
+    console.warn(
+      `Zepa Studio: WASM evaluator not loaded (${loaded.reason}: ${loaded.detail}); ` +
+        "using the subset preview evaluator.",
+    );
+  }
+  renderEngine();
+});
+
 const initial = initialSource();
 lang = loadLang();
 buildExampleOptions();
@@ -404,4 +569,7 @@ if (initial.custom) exampleSelect.value = CUSTOM_ID;
 setEditorSource(initial.source);
 resetResult(initial.status);
 applyLang(lang);
-if (initial.custom) exampleSelect.value = CUSTOM_ID;
+if (initial.custom) {
+  exampleSelect.value = CUSTOM_ID;
+  renderExampleDesc();
+}

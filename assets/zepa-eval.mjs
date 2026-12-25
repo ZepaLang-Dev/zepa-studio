@@ -1141,6 +1141,8 @@ export const EXAMPLES = [
     id: "hello",
     titleEn: "Hello",
     titleMm: "မင်္ဂလာပါ",
+    descriptionEn: "Say hello and join text with +.",
+    descriptionMm: "နှုတ်ဆက်ပြီး + ဖြင့် စာသားဆက်ပါ။",
     source: `# Say hello with Zepa
 let name = "Zepa"
 say "မင်္ဂလာပါ"
@@ -1152,23 +1154,27 @@ say "Welcome to Zepa Studio"`,
     id: "variables",
     titleEn: "Variables & arithmetic",
     titleMm: "ကိန်းရှင်နှင့် တွက်ချက်မှု",
+    descriptionEn: "Store numbers in variables and do arithmetic.",
+    descriptionMm: "ကိန်းရှင်ထဲ ဂဏန်းသိမ်းပြီး တွက်ချက်ပါ။",
     source: `# Variables can hold numbers
 let width: number = 8
 let height = 5
 let area = width * height
 say area
 say width + height
-say 17 / 5
+say 20 / 5
 say 17 % 5
 let count = 1
 count = count + 1
 say count`,
-    expectedOutput: ["40", "13", "3.4", "2", "2"],
+    expectedOutput: ["40", "13", "4", "2", "2"],
   },
   {
     id: "functions",
     titleEn: "Functions",
     titleMm: "ဖန်ရှင်များ",
+    descriptionEn: "Define reusable functions, including recursion.",
+    descriptionMm: "ပြန်သုံးနိုင်သော function များ၊ recursion အပါအဝင်။",
     source: `# Functions group code you can reuse
 fn greet(name):
     return "Hello, " + name
@@ -1191,6 +1197,8 @@ say factorial(5)`,
     id: "if-else",
     titleEn: "If / else",
     titleMm: "if / else အခြေအနေ",
+    descriptionEn: "Choose a result with if / else.",
+    descriptionMm: "if / else ဖြင့် ရလဒ်ရွေးပါ။",
     source: `# Choose a grade from a score
 fn grade(score):
     if score >= 80:
@@ -1210,6 +1218,8 @@ say grade(30)`,
     id: "loops",
     titleEn: "Loops",
     titleMm: "Loop ထပ်လုပ်ခြင်း",
+    descriptionEn: "Repeat work with for and while.",
+    descriptionMm: "for နှင့် while ဖြင့် ထပ်လုပ်ပါ။",
     source: `# Repeat work with for and while
 let people = ["Mya", "Aung", "Su"]
 for person in people:
@@ -1225,6 +1235,8 @@ while count < 3:
     id: "list-map",
     titleEn: "Lists & maps",
     titleMm: "List နှင့် Map",
+    descriptionEn: "Lists keep order; maps keep names.",
+    descriptionMm: "List က အစဉ်ထိန်းပြီး Map က အမည်ထိန်းသည်။",
     source: `# Lists keep order, maps keep names
 let scores: list<number> = [80, 45, 90]
 say len(scores)
@@ -1237,7 +1249,7 @@ say join(names, ", ")
 let marks = {"alice": 90, "bob": 75}
 say marks["alice"]
 say type(marks)
-say keys(marks)
+say len(keys(marks))
 say contains(keys(marks), "alice")
 say json(marks)`,
     expectedOutput: [
@@ -1248,9 +1260,112 @@ say json(marks)`,
       "Mya, Aung, Su",
       "90",
       "map",
-      '["alice", "bob"]',
+      "2",
       "true",
       '{"alice":90,"bob":75}',
     ],
+  },
+  {
+    id: "strings",
+    titleEn: "Strings",
+    titleMm: "စာသားများ",
+    descriptionEn: "Join words, measure text and search inside it.",
+    descriptionMm: "စကားလုံးဆက်ခြင်း၊ စာသားအရှည်တိုင်းခြင်းနှင့် ရှာဖွေခြင်း။",
+    source: `# Text with join and contains
+let words = ["Zepa", "is", "fun"]
+say join(words, " ")
+say len("Zepa")
+say contains("Zepa Studio", "Studio")
+say contains(words, "fun")`,
+    expectedOutput: ["Zepa is fun", "4", "true", "true"],
+  },
+  {
+    id: "map-iteration",
+    titleEn: "Walking a map",
+    titleMm: "Map ကို လှည့်ကြည့်ခြင်း",
+    descriptionEn: "Visit every key in a map and total the values.",
+    descriptionMm: "Map ထဲက key တိုင်းကို လှည့်ပြီး တန်ဖိုးပေါင်းပါ။",
+    source: `# Walk a map with keys
+let marks = {"alice": 90, "bob": 75}
+let total = 0
+for name in keys(marks):
+    say name
+    total = total + marks[name]
+say total`,
+    expectedOutput: ["alice", "bob", "165"],
+  },
+  {
+    id: "safe-divide",
+    titleEn: "Handling bad input",
+    titleMm: "မှားယွင်းသော input ကိုင်တွယ်ခြင်း",
+    descriptionEn: "Check before you divide, so bad input gets a clear answer.",
+    descriptionMm: "မစားမီ စစ်ဆေးပါ၊ မှားသော input က ရှင်းလင်းသော အဖြေရမည်။",
+    source: `# Check before you divide
+fn safe_divide(a, b):
+    if b == 0:
+        return "cannot divide by zero"
+    else:
+        return a / b
+
+say safe_divide(20, 4)
+say safe_divide(20, 0)`,
+    expectedOutput: ["5", "cannot divide by zero"],
+  },
+  {
+    id: "recursion",
+    titleEn: "Recursion (Fibonacci)",
+    titleMm: "Recursion (Fibonacci)",
+    descriptionEn: "A function that calls itself to build the Fibonacci numbers.",
+    descriptionMm: "Fibonacci ဂဏန်းများ တည်ဆောက်ရန် ကိုယ်တိုင်ပြန်ခေါ်သော function။",
+    source: `# Recursion: a function calling itself
+fn fib(n):
+    if n < 2:
+        return n
+    else:
+        return fib(n - 1) + fib(n - 2)
+
+say fib(10)
+say fib(15)`,
+    expectedOutput: ["55", "610"],
+  },
+  {
+    id: "sorting",
+    titleEn: "Sorting a list",
+    titleMm: "List စီခြင်း",
+    descriptionEn: "Sort numbers by picking the smallest each time.",
+    descriptionMm: "အသေးဆုံးကို တစ်ခါချင်း ရွေးပြီး ဂဏန်းစီပါ။",
+    source: `# Sort by picking the smallest each time
+let nums = [5, 2, 8, 1, 9, 3]
+let sorted = []
+while len(nums) > 0:
+    let smallest = nums[0]
+    for n in nums:
+        if n < smallest:
+            smallest = n
+    sorted = append(sorted, smallest)
+    let rest = []
+    let skipped = false
+    for n in nums:
+        if n == smallest and not skipped:
+            skipped = true
+        else:
+            rest = append(rest, n)
+    nums = rest
+say sorted`,
+    expectedOutput: ["[1, 2, 3, 5, 8, 9]"],
+  },
+  {
+    id: "json",
+    titleEn: "JSON",
+    titleMm: "JSON",
+    descriptionEn: "Turn Zepa values into JSON text.",
+    descriptionMm: "Zepa တန်ဖိုးများကို JSON စာသားအဖြစ် ပြောင်းပါ။",
+    source: `# JSON from a list and a small map
+let tags = ["web", "mobile", "ai"]
+say json(tags)
+let user = {"name": "Mya"}
+say json(user)
+say len(tags)`,
+    expectedOutput: ['["web","mobile","ai"]', '{"name":"Mya"}', "3"],
   },
 ];

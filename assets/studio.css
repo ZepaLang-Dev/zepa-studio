@@ -209,6 +209,7 @@ a {
 
 .notice {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.6rem;
   align-items: flex-start;
   max-width: 1200px;
@@ -223,6 +224,37 @@ a {
 }
 .notice svg {
   margin-top: 0.2rem;
+}
+
+#noticeText {
+  flex: 1 1 240px;
+}
+
+/* Engine badge inside the notice: subset preview vs proven WASM. */
+.engine-badge {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.05rem;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--notice-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--notice-text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.engine-badge.is-wasm {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Proven WASM mode drops the amber warning tint. */
+.notice.is-wasm {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--text);
 }
 
 /* Layout / toolbar ---------------------------------------------------------- */
@@ -294,11 +326,34 @@ a {
   background: var(--accent-strong);
   color: var(--on-accent);
 }
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
 .btn-small {
   min-height: 34px;
   padding: 0.25rem 0.65rem;
   font-size: 0.88rem;
   box-shadow: none;
+}
+a.btn {
+  text-decoration: none;
+}
+a.btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.example-desc {
+  margin: -0.4rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.93rem;
 }
 
 /* Panes ------------------------------------------------------------------- */
@@ -456,6 +511,38 @@ a {
 }
 .supports-body li {
   margin: 0.3rem 0;
+}
+
+.vscode-card {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+.vscode-text {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.vscode-text h2 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+.vscode-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.vscode-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
 }
 
 .footer {
