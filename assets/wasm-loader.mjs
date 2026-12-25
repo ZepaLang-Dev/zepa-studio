@@ -77,8 +77,11 @@ function withTimeout(promise, timeoutMs) {
       () => reject(new Error(`timed out after ${timeoutMs}ms`)),
       timeoutMs,
     );
-    // Do not keep a Node process (tests) alive just for this timer.
-    if (timer && typeof timer.unref === "function") timer.unref();
+    // Deliberately NOT unref'd: if the wrapped promise never settles,
+    // this timer is the only thing that can settle the race, and an
+    // unref'd timer lets a Node event loop empty before it fires
+    // (node:test then cancels the test instead of seeing the timeout).
+    // It is cleared in the finally below, so it cannot leak.
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }

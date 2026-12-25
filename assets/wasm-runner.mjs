@@ -70,7 +70,9 @@ export async function loadWasmWorkerEngine(options = {}) {
         killWorker();
         finish(subset("timeout", `worker load timed out after ${loadTimeoutMs}ms`));
       }, loadTimeoutMs);
-      if (timer && typeof timer.unref === "function") timer.unref();
+      // Deliberately NOT unref'd (see wasm-loader.mjs withTimeout):
+      // this timer must be able to settle spawn() on its own; finish()
+      // clears it, so it cannot leak.
 
       try {
         worker = createWorker();
@@ -157,7 +159,9 @@ export async function loadWasmWorkerEngine(options = {}) {
           },
         });
       }, runTimeoutMs);
-      if (timer && typeof timer.unref === "function") timer.unref();
+      // Deliberately NOT unref'd: a hanging program produces no other
+      // events, so this timer is the only thing that can settle run();
+      // it is cleared when a result/error arrives.
       pending.set(id, { resolve, timer });
       worker.postMessage({ type: "run", id, source: String(source) });
     });
