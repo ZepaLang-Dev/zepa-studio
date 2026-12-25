@@ -5,33 +5,22 @@
 Zepa Studio is the home for trying **Zepa** (`.zp`) in your browser, starting
 new Zepa projects from templates, and discovering Zepa packages.
 
-> **V1 status — please read**
+> **Status (2026-12-25) — WASM Playground live**
 >
-> The browser Playground in V1 runs a **subset preview evaluator**, not the
-> real Zepa compiler. It understands a subset of Zepa so you can try the
-> language quickly in the browser. It is **not** the compiler, and code that
-> runs in the preview is not guaranteed to behave identically under the real
-> `zepa` toolchain, and vice versa.
+> The browser Playground runs the **real Zepa evaluator compiled to
+> WebAssembly** (badge: "WASM compiler") at
+> https://zepalang-dev.github.io/zepa-studio/ — CI parity 114/114.
+> Programs run in a Web Worker with a 5-second time limit. If the WASM
+> bundle fails to load, the page falls back to — and labels itself — the
+> subset preview evaluator. `zepa new --template hello|cli|api|library`
+> is in the CLI; the package registry is still a static index (browse UI
+> on the Playground page, no install command yet).
 >
-> Running the real Zepa evaluator in the browser (compiled to WebAssembly)
-> is on the [roadmap](docs/ROADMAP.md). The Studio-side integration is
-> prepared: the page loads a CI-built WASM bundle from `assets/wasm/` when
-> one is deployed, smoke-tests it inside a Web Worker, and only then labels
-> itself "WASM compiler"; otherwise it runs — and labels itself — the
-> subset preview. WASM programs run in that worker with a 5-second time
-> limit: a program that runs longer is terminated and reported (the page
-> stays responsive, and the next Run respawns the worker).
-> Parity between the WASM evaluator and the `zepa` CLI is still being
-> verified, so treat the subset-preview labelling as the honest default
-> until the parity tests pass in CI.
->
-> For the real language, see the language repository:
-> https://github.com/hidecard/zepa
+> For the real language, see https://github.com/hidecard/zepa
 
 ## Features
 
-- **Playground** — write Zepa (`.zp`) code in the browser and run the subset
-  preview evaluator. Indentation blocks, `say`, `fn`, `let`, `for`, and
+- **Playground** — write Zepa (`.zp`) code in the browser and run the real evaluator (WASM). Indentation blocks, `say`, `fn`, `let`, `for`, and
   `if`/`else` style code from the official docs and examples.
 - **Examples** — 12 built-in example programs (EN/MM titles and
   descriptions) you can load, edit, and run; each is parity-tested against
