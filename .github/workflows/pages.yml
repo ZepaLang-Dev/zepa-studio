@@ -17,6 +17,26 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# WASM bundle: the real Zepa evaluator is built here from the language
+# repository and copied into the site at assets/wasm/. It is never
+# committed to this repository (see .gitignore). If this build fails, the
+# deploy fails loudly instead of silently shipping the subset preview
+# under a WASM label; the page itself still falls back honestly if the
+# bundle cannot load in a visitor's browser.
+#
+# NOTE: native/wasm lands on hidecard/zepa master with the WASM batch
+# (base cedaa1973ab9453c2952f37d817fda99a2280cc7); until then this job
+# fails at the crate build. After it lands, pin ZEPA_REF to that commit SHA of hidecard/zepa that
+# carries the WASM crate, and confirm ZEPA_WASM_CRATE is that crate's
+# path in the zepa repository. Until then this tracks master.
+env:
+  ZEPA_REPO: hidecard/zepa
+  ZEPA_REF: f46b6b3fe88032897ade5557afa98f117f861734
+  ZEPA_WASM_CRATE: native/wasm
+  # Optional override; empty means "read the wasm-bindgen version from
+  # the zepa repository's Cargo.lock" (the CLI must match the library).
+  ZEPA_WASM_BINDGEN_VERSION: "0.2.100"
+
 jobs:
   deploy:
     name: Deploy to GitHub Pages
@@ -25,21 +45,158 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
+      # Studio in studio/, language repo in zepa-src/, so the Pages
+      # artifact contains only the site (plus the built WASM bundle).
+      - name: Check out Zepa Studio
         uses: actions/checkout@v4
+        with:
+          path: studio
+
+      - name: Check out Zepa language repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.ZEPA_REPO }}
+          ref: ${{ env.ZEPA_REF }}
+          path: zepa-src
+
+      # --- Build the WASM evaluator (keep in sync with ci.yml parity job) ---
+      - name: Add wasm32 target
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustc --version
+          cargo --version
+
+      - name: Resolve wasm-bindgen version
+        id: bindgen
+        run: |
+          version="${ZEPA_WASM_BINDGEN_VERSION}"
+          if [ -z "$version" ]; then
+            version="$(python3 - <<'PY'
+          import re, sys
+          try:
+              lock = open("zepa-src/Cargo.lock").read()
+          except FileNotFoundError:
+              sys.exit("zepa-src/Cargo.lock not found; set ZEPA_WASM_BINDGEN_VERSION")
+          for block in lock.split("[[package]]"):
+              name = re.search(r'^name = "([^"]+)"', block, re.M)
+              ver = re.search(r'^version = "([^"]+)"', block, re.M)
+              if name and ver and name.group(1) == "wasm-bindgen":
+                  print(ver.group(1))
+                  break
+          else:
+              sys.exit("wasm-bindgen not found in zepa-src/Cargo.lock; "
+                       "the WASM crate may not be on this ref yet, or set "
+                       "ZEPA_WASM_BINDGEN_VERSION")
+          PY
+          )"
+          fi
+          echo "wasm-bindgen version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache wasm-bindgen-cli
+        id: bindgen-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/wasm-bindgen
+          key: wasm-bindgen-cli-${{ steps.bindgen.outputs.version }}-${{ runner.os }}
+
+      - name: Install wasm-bindgen-cli
+        if: steps.bindgen-cache.outputs.cache-hit != 'true'
+        run: >-
+          cargo install wasm-bindgen-cli
+          --version "${{ steps.bindgen.outputs.version }}"
+          --locked
+
+      - name: Build WASM crate
+        run: |
+          cargo build \
+            --manifest-path "zepa-src/${ZEPA_WASM_CRATE}/Cargo.toml" \
+            --target wasm32-unknown-unknown \
+            --release \
+            --lib
+
+      - name: Generate JS glue into the site
+        run: |
+          # The .wasm lands in the workspace target dir, or the crate's
+          # own target dir if the crate is not a workspace member.
+          mapfile -t candidates < <(
+            find zepa-src -path "*/wasm32-unknown-unknown/release/*.wasm" \
+              -not -path "*/deps/*" | sort
+          )
+          wasm=""
+          for candidate in "${candidates[@]}"; do
+            if [ "$(basename "$candidate")" = "zepa_wasm.wasm" ]; then
+              wasm="$candidate"
+            fi
+          done
+          if [ -z "$wasm" ] && [ "${#candidates[@]}" -eq 1 ]; then
+            wasm="${candidates[0]}"
+          fi
+          if [ -z "$wasm" ]; then
+            echo "Could not pick the evaluator .wasm. Candidates:" >&2
+            printf '%s\n' "${candidates[@]}" >&2
+            echo "Set the crate's lib name to zepa_wasm or adjust this step." >&2
+            exit 1
+          fi
+          echo "Using $wasm"
+          mkdir -p studio/assets/wasm
+          wasm-bindgen "$wasm" \
+            --target web \
+            --out-dir studio/assets/wasm \
+            --out-name zepa_wasm
+          ls -lh studio/assets/wasm
+          test -s studio/assets/wasm/zepa_wasm.js
+          test -s studio/assets/wasm/zepa_wasm_bg.wasm
+
+      # Shrink the bundle with wasm-opt -Oz (Binaryen, pinned). Measured
+      # locally on the 2.12.0 evaluator: 1,891,424 -> 1,519,679 bytes raw,
+      # 597,219 -> 540,919 bytes gzip, parity tests still passing. This
+      # step must fail loudly if wasm-opt is unavailable or errors --
+      # never silently ship the unoptimised bundle.
+      - name: Cache Binaryen (wasm-opt)
+        id: binaryen-cache
+        uses: actions/cache@v4
+        with:
+          path: binaryen-version_123
+          key: binaryen-123-${{ runner.os }}
+
+      - name: Install Binaryen (wasm-opt)
+        if: steps.binaryen-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -fsSL -o binaryen.tar.gz \
+            "https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-x86_64-linux.tar.gz"
+          tar xzf binaryen.tar.gz
+          rm binaryen.tar.gz
+
+      - name: Optimise WASM bundle with wasm-opt
+        run: |
+          wasm_opt="binaryen-version_123/bin/wasm-opt"
+          test -x "$wasm_opt" || { echo "wasm-opt missing at $wasm_opt" >&2; exit 1; }
+          "$wasm_opt" --version
+          bundle="studio/assets/wasm/zepa_wasm_bg.wasm"
+          test -s "$bundle"
+          echo "Before: $(stat -c%s "$bundle") bytes raw, $(gzip -9 -c "$bundle" | wc -c) bytes gzip"
+          "$wasm_opt" -Oz \
+            --enable-bulk-memory --enable-sign-ext --enable-mutable-globals \
+            "$bundle" -o "$bundle.opt"
+          mv "$bundle.opt" "$bundle"
+          test -s "$bundle"
+          echo "After:  $(stat -c%s "$bundle") bytes raw, $(gzip -9 -c "$bundle" | wc -c) bytes gzip"
+      # --- End WASM build ---
 
       - name: Set up GitHub Pages
         uses: actions/configure-pages@v5
 
-      # V1 note: the whole repository root is uploaded as the site. That is
-      # intentional for V1 so the Playground, registry index, and docs are
-      # all reachable; it also means files such as tests/ and tools/ are
-      # publicly readable, which is fine for this open-source repository.
-      # Narrow the path here if that ever stops being acceptable.
+      # The whole Studio repository root is uploaded as the site (now
+      # including the CI-built assets/wasm/ bundle). That is intentional
+      # so the Playground, registry index, and docs are all reachable; it
+      # also means files such as tests/ and tools/ are publicly readable,
+      # which is fine for this open-source repository. Narrow the path
+      # here if that ever stops being acceptable.
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: studio
 
       - name: Deploy to GitHub Pages
         id: deployment
