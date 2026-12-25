@@ -51,7 +51,7 @@ test("default run timeout is 5s", () => {
   assert.equal(RUN_TIMEOUT_MS, 5000);
 });
 
-test("ready worker runs a program and parses output", async () => {
+test("ready worker runs a program and parses output", { timeout: 5000 }, async () => {
   const engine = await loadWasmWorkerEngine({
     createWorker: () => new MockWorker({ init: "ready", run: okRun }),
   });
@@ -62,7 +62,7 @@ test("ready worker runs a program and parses output", async () => {
   });
 });
 
-test("init smoke failure stays subset-labelled", async () => {
+test("init smoke failure stays subset-labelled", { timeout: 5000 }, async () => {
   const engine = await loadWasmWorkerEngine({
     createWorker: () => new MockWorker({ init: "init-error" }),
   });
@@ -70,7 +70,7 @@ test("init smoke failure stays subset-labelled", async () => {
   assert.equal(engine.reason, "smoke-failed");
 });
 
-test("init hang times out and terminates the worker", async () => {
+test("init hang times out and terminates the worker", { timeout: 5000 }, async () => {
   let worker;
   const engine = await loadWasmWorkerEngine({
     createWorker: () => (worker = new MockWorker({ init: "hang" })),
@@ -81,7 +81,7 @@ test("init hang times out and terminates the worker", async () => {
   assert.equal(worker.terminated, true);
 });
 
-test("hanging program is terminated at the timeout with code=timeout", async () => {
+test("hanging program is terminated at the timeout with code=timeout", { timeout: 5000 }, async () => {
   let worker;
   const engine = await loadWasmWorkerEngine({
     createWorker: () =>
@@ -95,7 +95,7 @@ test("hanging program is terminated at the timeout with code=timeout", async () 
   assert.equal(worker.terminated, true);
 });
 
-test("run after a timeout respawns a fresh worker and succeeds", async () => {
+test("run after a timeout respawns a fresh worker and succeeds", { timeout: 5000 }, async () => {
   const workers = [];
   const engine = await loadWasmWorkerEngine({
     createWorker: () => {
@@ -120,7 +120,7 @@ test("run after a timeout respawns a fresh worker and succeeds", async () => {
   assert.equal(workers[1].messages[0].type, "init");
 });
 
-test("worker run-error surfaces as an honest error, worker kept", async () => {
+test("worker run-error surfaces as an honest error, worker kept", { timeout: 5000 }, async () => {
   let worker;
   const engine = await loadWasmWorkerEngine({
     createWorker: () =>
@@ -137,7 +137,7 @@ test("worker run-error surfaces as an honest error, worker kept", async () => {
   assert.equal(worker.terminated, false);
 });
 
-test("respawn failure after timeout is reported, not faked", async () => {
+test("respawn failure after timeout is reported, not faked", { timeout: 5000 }, async () => {
   const workers = [];
   const engine = await loadWasmWorkerEngine({
     createWorker: () => {

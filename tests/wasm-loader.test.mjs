@@ -24,7 +24,7 @@ function fakeGlue(runZepaImpl) {
   };
 }
 
-test("loads wasm mode when glue imports, inits, and smoke output matches", async () => {
+test("loads wasm mode when glue imports, inits, and smoke output matches", { timeout: 5000 }, async () => {
   const engine = await loadWasmEngine({
     importModule: async () => fakeGlue(),
   });
@@ -32,7 +32,7 @@ test("loads wasm mode when glue imports, inits, and smoke output matches", async
   assert.deepEqual(engine.run("say 1"), { output: ["ran"], error: null });
 });
 
-test("passes initInput through to glue init when provided", async () => {
+test("passes initInput through to glue init when provided", { timeout: 5000 }, async () => {
   let seen;
   const glue = fakeGlue();
   glue.default = async (input) => {
@@ -47,7 +47,7 @@ test("passes initInput through to glue init when provided", async () => {
   assert.equal(seen, bytes);
 });
 
-test("falls back to subset when the bundle cannot be imported", async () => {
+test("falls back to subset when the bundle cannot be imported", { timeout: 5000 }, async () => {
   const engine = await loadWasmEngine({
     importModule: async () => {
       throw new Error("Failed to fetch dynamically imported module");
@@ -58,7 +58,7 @@ test("falls back to subset when the bundle cannot be imported", async () => {
   assert.match(engine.detail, /Failed to fetch/);
 });
 
-test("falls back to subset when init throws", async () => {
+test("falls back to subset when init throws", { timeout: 5000 }, async () => {
   const glue = fakeGlue();
   glue.default = async () => {
     throw new Error("wasm compile failed");
@@ -68,7 +68,7 @@ test("falls back to subset when init throws", async () => {
   assert.equal(engine.reason, "load-failed");
 });
 
-test("falls back to subset on contract mismatch (bad exports)", async () => {
+test("falls back to subset on contract mismatch (bad exports)", { timeout: 5000 }, async () => {
   for (const glue of [{}, { default: async () => {} }, { run_zepa: () => "" }]) {
     const engine = await loadWasmEngine({ importModule: async () => glue });
     assert.equal(engine.mode, "subset");
@@ -76,7 +76,7 @@ test("falls back to subset on contract mismatch (bad exports)", async () => {
   }
 });
 
-test("falls back to subset when the smoke program output is wrong", async () => {
+test("falls back to subset when the smoke program output is wrong", { timeout: 5000 }, async () => {
   const engine = await loadWasmEngine({
     importModule: async () =>
       fakeGlue(() => JSON.stringify({ output: "3\n", error: null })),
@@ -85,7 +85,7 @@ test("falls back to subset when the smoke program output is wrong", async () => 
   assert.equal(engine.reason, "smoke-failed");
 });
 
-test("falls back to subset when the smoke program errors", async () => {
+test("falls back to subset when the smoke program errors", { timeout: 5000 }, async () => {
   const engine = await loadWasmEngine({
     importModule: async () =>
       fakeGlue(() => JSON.stringify({ output: "", error: "boom" })),
@@ -94,7 +94,7 @@ test("falls back to subset when the smoke program errors", async () => {
   assert.equal(engine.reason, "smoke-failed");
 });
 
-test("falls back to subset on timeout instead of hanging", async () => {
+test("falls back to subset on timeout instead of hanging", { timeout: 5000 }, async () => {
   const engine = await loadWasmEngine({
     importModule: () => new Promise(() => {}), // never settles
     timeoutMs: 50,
@@ -103,7 +103,7 @@ test("falls back to subset on timeout instead of hanging", async () => {
   assert.equal(engine.reason, "timeout");
 });
 
-test("run() never throws, even if run_zepa throws after load", async () => {
+test("run() never throws, even if run_zepa throws after load", { timeout: 5000 }, async () => {
   let calls = 0;
   const engine = await loadWasmEngine({
     importModule: async () =>
