@@ -24,3 +24,6 @@ Desktop.ini
 .idea/
 *.swp
 *~
+
+# WASM bundle: built by CI from hidecard/zepa, never committed.
+assets/wasm/

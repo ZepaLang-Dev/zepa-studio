@@ -13,8 +13,17 @@ new Zepa projects from templates, and discovering Zepa packages.
 > runs in the preview is not guaranteed to behave identically under the real
 > `zepa` toolchain, and vice versa.
 >
-> Running the real Zepa compiler in the browser (compiled to WebAssembly) is
-> on the [roadmap](docs/ROADMAP.md). It is not in V1, and no date is promised.
+> Running the real Zepa evaluator in the browser (compiled to WebAssembly)
+> is on the [roadmap](docs/ROADMAP.md). The Studio-side integration is
+> prepared: the page loads a CI-built WASM bundle from `assets/wasm/` when
+> one is deployed, smoke-tests it inside a Web Worker, and only then labels
+> itself "WASM compiler"; otherwise it runs — and labels itself — the
+> subset preview. WASM programs run in that worker with a 5-second time
+> limit: a program that runs longer is terminated and reported (the page
+> stays responsive, and the next Run respawns the worker).
+> Parity between the WASM evaluator and the `zepa` CLI is still being
+> verified, so treat the subset-preview labelling as the honest default
+> until the parity tests pass in CI.
 >
 > For the real language, see the language repository:
 > https://github.com/hidecard/zepa
@@ -24,7 +33,13 @@ new Zepa projects from templates, and discovering Zepa packages.
 - **Playground** — write Zepa (`.zp`) code in the browser and run the subset
   preview evaluator. Indentation blocks, `say`, `fn`, `let`, `for`, and
   `if`/`else` style code from the official docs and examples.
-- **Examples** — built-in example programs you can load, edit, and run.
+- **Examples** — 12 built-in example programs (EN/MM titles and
+  descriptions) you can load, edit, and run; each is parity-tested against
+  the real evaluator.
+- **VS Code link** — a card linking to the ZepaLang for VS Code extension
+  on the Marketplace (plus an "Open in VS Code" deep link), explaining
+  what it adds and that its language-server features need the `zepa`
+  binary.
 - **Share link** — share your Playground code through a link.
 - **Templates + generator (stopgap)** — project templates in
   [`templates/`](templates/) and a small Node generator,
@@ -62,12 +77,12 @@ npm test
 
 | Path | What is there |
 | --- | --- |
-| `index.html`, `assets/` | The Playground web page (subset preview evaluator, examples, share link). |
+| `index.html`, `assets/` | The Playground web page (WASM loader with subset-preview fallback, examples, share link). The built bundle in `assets/wasm/` is produced by CI and never committed. |
 | `templates/` | Project templates for new Zepa projects. |
 | `tools/` | `zepa-new.mjs`, the stopgap project generator. |
 | `registry/` | Static package registry index, schema, and submission guide. |
 | `docs/` | Roadmap and the `zepa new` CLI specification. |
-| `tests/` | Node test suite (`npm test`). |
+| `tests/` | Node test suite (`npm test`), including the WASM parity harness. |
 | `.github/workflows/` | CI and GitHub Pages deployment. |
 
 ## Links
@@ -85,8 +100,9 @@ npm test
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). Two rules matter most: examples may
 only use syntax verified from the official docs or official examples, and
-nothing in this repository may claim the Playground is the real compiler or
-that WebAssembly support already exists.
+nothing in this repository may claim the Playground is the real compiler
+unless the WASM bundle actually loaded and passed its smoke test — the
+page labels itself, and the docs must stay just as honest.
 
 ## License
 
