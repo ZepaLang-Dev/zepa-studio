@@ -5,14 +5,13 @@ direction, not a schedule: **no dates are promised**, and the order may
 change. Nothing here should be described as existing until it has shipped
 and been verified.
 
-V1 today: a browser Playground running a **subset preview evaluator** (not
-the Zepa compiler), project templates with a stopgap Node generator
-(`tools/zepa-new.mjs`), and a static, hand-maintained registry index.
+Today (2026-12-25): WASM Playground **live** (real evaluator, subset
+fallback), `zepa new --template` in the CLI, registry browse UI over a
+static index (no backend/install yet).
 
 ## Phase 1 — WASM compiler Playground
 
-**Status (2026-12-25): real evaluator built to WASM locally, parity
-passing locally, not yet shipped.** The language-side batch (lib target +
+**Status: SHIPPED 2026-12-25 — live, CI parity 114/114, badge "WASM compiler" verified.** The language-side batch (lib target +
 `host` feature gate + `native/wasm` crate in hidecard/zepa, base
 cedaa19) compiles the real evaluator to WebAssembly (1.9 MB, ~597 KB
 gzip; `wasm-opt -Oz` in CI reduces that to 1.52 MB / ~541 KB gzip,
@@ -95,7 +94,7 @@ by the tool instead of by hand.
 
 ## Phase 4 — VS Code deep link
 
-**Status (2026-12-25): built locally, not yet shipped.** The Playground
+**Status: SHIPPED 2026-12-25.** The Playground
 has a "Keep coding in VS Code" card (EN/MM) linking to the Marketplace
 listing (verified live, HTTP 200) plus a `vscode:extension/...` deep
 link labelled "if installed", with honest text: highlighting/snippets
@@ -120,7 +119,7 @@ shortens the path from "tried it" to "set up properly".
 
 ## Phase 5 — Examples growth
 
-**Status (2026-12-25): 12 examples locally, not yet shipped.** Six new
+**Status: SHIPPED 2026-12-25 (12 examples live).** Six new
 examples (strings, walking a map, handling bad input, recursion/
 Fibonacci, sorting a list, JSON) join the original six; every example
 has an EN/MM title and one-line description shown in the Playground, and
