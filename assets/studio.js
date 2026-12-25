@@ -7,6 +7,12 @@
 import { runZepa, EXAMPLES } from "./zepa-eval.mjs";
 import { loadWasmEngine } from "./wasm-loader.mjs";
 import { loadWasmWorkerEngine, RUN_TIMEOUT_MS } from "./wasm-runner.mjs";
+import {
+  parseRegistryIndex,
+  listKinds,
+  filterPackages,
+  cardData,
+} from "./registry.mjs";
 
 const STRINGS = {
   en: {
@@ -40,6 +46,33 @@ const STRINGS = {
       "The ZepaLang for VS Code extension adds syntax highlighting and snippets for .zp files, plus diagnostics, completion, hover and formatting from the Zepa language server. The language-server features and run/check commands need the zepa binary installed; highlighting and snippets work without it.",
     vscodeMarketplace: "Get it on the Marketplace",
     vscodeOpen: "Open in VS Code (if installed)",
+    packagesNav: "Packages",
+    registryTitle: "Packages",
+    registryNote:
+      "This is a static index file — there is no registry backend and no install command yet. Open a repository link and follow that repository's own instructions.",
+    registrySearchLabel: "Search packages",
+    registrySearchPlaceholder: "Search by name or description",
+    registryKindsAria: "Filter by kind",
+    registryAllKinds: "All",
+    registryKinds: {
+      starter: "Starter",
+      samples: "Samples",
+      collection: "Collection",
+      library: "Library",
+      tool: "Tool",
+    },
+    registryOfficial: "Official",
+    registryLoading: "Loading packages…",
+    registryError:
+      "Could not load the package index. Check your connection and try again.",
+    registryRetry: "Try again",
+    registryEmptyIndex: "No packages are listed in the index yet.",
+    registryNoResults: "No packages match your search.",
+    registryClearFilters: "Clear search and filters",
+    registryCount: (shown, total) =>
+      shown === total
+        ? `${total} package${total === 1 ? "" : "s"}`
+        : `${shown} of ${total} packages`,
     run: "Run",
     copyCode: "Copy code",
     copyLink: "Copy link",
@@ -111,6 +144,31 @@ const STRINGS = {
       "ZepaLang for VS Code extension သည် .zp file များအတွက် syntax highlighting နှင့် snippet များ၊ ထို့အပြင် Zepa language server မှ diagnostics၊ completion၊ hover နှင့် formatting တို့ကို ထည့်ပေးပါသည်။ Language-server feature များနှင့် run/check command များအတွက် zepa binary တပ်ဆင်ထားရန် လိုအပ်ပြီး highlighting နှင့် snippet များကတော့ မရှိဘဲလည်း အလုပ်လုပ်ပါသည်။",
     vscodeMarketplace: "Marketplace တွင် ရယူပါ",
     vscodeOpen: "VS Code တွင် ဖွင့်ပါ (တပ်ဆင်ထားလျှင်)",
+    packagesNav: "Package များ",
+    registryTitle: "Package များ",
+    registryNote:
+      "ဒါသည် static index ဖိုင်တစ်ခုသာ ဖြစ်ပါသည် — registry backend မရှိသေးသလို install command လည်း မရှိသေးပါ။ Repository လင့်ခ်ကို ဖွင့်ပြီး ထို repository ၏ ညွှန်ကြားချက်များအတိုင်း လုပ်ဆောင်ပါ။",
+    registrySearchLabel: "Package ရှာပါ",
+    registrySearchPlaceholder: "အမည် သို့မဟုတ် ဖော်ပြချက်ဖြင့် ရှာပါ",
+    registryKindsAria: "အမျိုးအစားဖြင့် စစ်ပါ",
+    registryAllKinds: "အားလုံး",
+    registryKinds: {
+      starter: "စတင် project",
+      samples: "ဥပမာ program များ",
+      collection: "စုစည်းမှု",
+      library: "Library",
+      tool: "ကိရိယာ",
+    },
+    registryOfficial: "တရားဝင်",
+    registryLoading: "Package များကို ဖွင့်နေပါသည်…",
+    registryError:
+      "Package index ကို ဖွင့်၍ မရပါ။ Internet ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
+    registryRetry: "ထပ်ကြိုးစားပါ",
+    registryEmptyIndex: "Index တွင် package မရှိသေးပါ။",
+    registryNoResults: "ရှာဖွေမှုနှင့် ကိုက်ညီသော package မရှိပါ။",
+    registryClearFilters: "ရှာဖွေမှုနှင့် စစ်ထုတ်မှုများကို ရှင်းပါ",
+    registryCount: (shown, total) =>
+      shown === total ? `package ${total} ခု` : `package ${total} ခုအနက် ${shown} ခု`,
     run: "Run လုပ်ပါ",
     copyCode: "ကုဒ်ကူးပါ",
     copyLink: "လင့်ခ်ကူးပါ",
@@ -176,6 +234,10 @@ const limitSyntax = document.getElementById("limitSyntax");
 const limitTypes = document.getElementById("limitTypes");
 const limitCaps = document.getElementById("limitCaps");
 const footerNote = document.getElementById("footerNote");
+const registrySearch = document.getElementById("registrySearch");
+const registryKindsEl = document.getElementById("registryKinds");
+const registryCount = document.getElementById("registryCount");
+const registryBody = document.getElementById("registryBody");
 
 // Engine behind the Run button. Starts as "pending": Run uses the subset
 // preview until the loader proves the WASM evaluator works (smoke test),
@@ -226,6 +288,7 @@ function applyLang(next) {
   renderEngine();
   renderStatus();
   renderResult();
+  renderRegistry();
 }
 
 // Banner, badge, supports section, footer and title all follow the engine
@@ -530,6 +593,191 @@ function download() {
 
 document.getElementById("downloadBtn").addEventListener("click", download);
 
+// --- Registry browse --------------------------------------------------------------
+//
+// Fetches the static registry/index.json next to this page. It is a plain
+// file, not a backend: no install command exists yet, and cards show only
+// name / description / kind / official / repository (registry.mjs strips
+// anything else). All index text is inserted with textContent, never
+// innerHTML, because the index is edited by pull request.
+
+let registry = { status: "loading", packages: [] }; // loading | ready | error
+let registryKind = "all";
+let registryLoading = false;
+
+function svgIcon(paths) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  for (const d of paths) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+  }
+  return svg;
+}
+
+function registryStateBox(message, { error = false, actionLabel = "", onAction = null } = {}) {
+  const box = document.createElement("div");
+  box.className = error ? "registry-state is-error" : "registry-state";
+  if (error) box.setAttribute("role", "alert");
+  const text = document.createElement("p");
+  text.textContent = message;
+  box.appendChild(text);
+  if (actionLabel && onAction) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn-small";
+    button.textContent = actionLabel;
+    button.addEventListener("click", onAction);
+    box.appendChild(button);
+  }
+  return box;
+}
+
+function packageCard(pkg) {
+  const card = cardData(pkg);
+  const article = document.createElement("article");
+  article.className = "package-card";
+
+  const top = document.createElement("div");
+  top.className = "package-top";
+  const name = document.createElement("span");
+  name.className = "package-name";
+  name.textContent = card.name;
+  top.appendChild(name);
+  if (card.official) {
+    const badge = document.createElement("span");
+    badge.className = "package-badge badge-official";
+    badge.textContent = t().registryOfficial;
+    top.appendChild(badge);
+  }
+  const kind = document.createElement("span");
+  kind.className = "package-badge badge-kind";
+  kind.textContent = t().registryKinds[card.kind] ?? card.kind;
+  top.appendChild(kind);
+  article.appendChild(top);
+
+  const desc = document.createElement("p");
+  desc.className = "package-desc";
+  desc.textContent = card.description;
+  article.appendChild(desc);
+
+  const link = document.createElement("a");
+  link.className = "package-repo";
+  link.href = card.repository;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.appendChild(svgIcon(["M14 5h5v5", "M19 5l-8 8", "M19 14v5H5V5h5"]));
+  const label = document.createElement("span");
+  label.textContent = card.repoLabel;
+  link.appendChild(label);
+  article.appendChild(link);
+  return article;
+}
+
+function renderRegistryList() {
+  registryBody.textContent = "";
+  if (registry.status === "loading") {
+    registryCount.textContent = "";
+    registryBody.appendChild(registryStateBox(t().registryLoading));
+    return;
+  }
+  if (registry.status === "error") {
+    registryCount.textContent = "";
+    registryBody.appendChild(
+      registryStateBox(t().registryError, {
+        error: true,
+        actionLabel: t().registryRetry,
+        onAction: loadRegistry,
+      }),
+    );
+    return;
+  }
+  if (registry.packages.length === 0) {
+    registryCount.textContent = "";
+    registryBody.appendChild(registryStateBox(t().registryEmptyIndex));
+    return;
+  }
+  const shown = filterPackages(registry.packages, {
+    query: registrySearch.value,
+    kind: registryKind,
+  });
+  registryCount.textContent = t().registryCount(shown.length, registry.packages.length);
+  if (shown.length === 0) {
+    registryBody.appendChild(
+      registryStateBox(t().registryNoResults, {
+        actionLabel: t().registryClearFilters,
+        onAction: () => {
+          registrySearch.value = "";
+          registryKind = "all";
+          renderRegistry();
+          registrySearch.focus();
+        },
+      }),
+    );
+    return;
+  }
+  const grid = document.createElement("div");
+  grid.className = "registry-grid";
+  for (const pkg of shown) grid.appendChild(packageCard(pkg));
+  registryBody.appendChild(grid);
+}
+
+function renderRegistry() {
+  registrySearch.placeholder = t().registrySearchPlaceholder;
+  registrySearch.setAttribute("aria-label", t().registrySearchLabel);
+  registryKindsEl.setAttribute("aria-label", t().registryKindsAria);
+  registryKindsEl.textContent = "";
+  if (registry.status === "ready" && registry.packages.length > 0) {
+    const kinds = ["all", ...listKinds(registry.packages)];
+    if (!kinds.includes(registryKind)) registryKind = "all";
+    for (const kind of kinds) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "kind-chip";
+      chip.dataset.kind = kind;
+      chip.textContent =
+        kind === "all" ? t().registryAllKinds : (t().registryKinds[kind] ?? kind);
+      chip.setAttribute("aria-pressed", String(registryKind === kind));
+      chip.addEventListener("click", () => {
+        registryKind = kind;
+        for (const other of registryKindsEl.querySelectorAll(".kind-chip")) {
+          other.setAttribute("aria-pressed", String(other.dataset.kind === kind));
+        }
+        renderRegistryList();
+      });
+      registryKindsEl.appendChild(chip);
+    }
+  }
+  renderRegistryList();
+}
+
+async function loadRegistry() {
+  if (registryLoading) return;
+  registryLoading = true;
+  registry = { status: "loading", packages: [] };
+  renderRegistry();
+  try {
+    const response = await fetch("registry/index.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const { packages, invalidCount } = parseRegistryIndex(await response.json());
+    if (invalidCount > 0) {
+      console.warn(`Zepa Studio: skipped ${invalidCount} malformed registry entr${invalidCount === 1 ? "y" : "ies"}.`);
+    }
+    registry = { status: "ready", packages };
+  } catch (error) {
+    console.warn("Zepa Studio: could not load registry/index.json.", error);
+    registry = { status: "error", packages: [] };
+  } finally {
+    registryLoading = false;
+  }
+  renderRegistry();
+}
+
+registrySearch.addEventListener("input", renderRegistryList);
+
 // --- Start ------------------------------------------------------------------------
 
 function initialSource() {
@@ -573,3 +821,4 @@ if (initial.custom) {
   exampleSelect.value = CUSTOM_ID;
   renderExampleDesc();
 }
+loadRegistry();

@@ -545,6 +545,213 @@ a.btn svg {
   gap: 0.6rem;
 }
 
+/* Registry browse ----------------------------------------------------------- */
+
+.registry {
+  margin-top: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+.registry-head h2 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+.registry-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  max-width: 72ch;
+}
+
+.registry-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.registry-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  flex: 1 1 220px;
+  max-width: 360px;
+  min-width: 0;
+}
+.registry-search-box {
+  position: relative;
+  display: block;
+}
+.registry-search-box svg {
+  position: absolute;
+  left: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.registry-search input {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--editor-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 0.45rem 0.6rem 0.45rem 2.1rem;
+  width: 100%;
+  min-width: 0;
+}
+.registry-search input::placeholder {
+  color: var(--muted);
+}
+
+.registry-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.kind-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  min-height: 42px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.kind-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+.kind-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.registry-count {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  min-height: 1.4rem;
+}
+
+.registry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+.package-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: var(--editor-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  min-width: 0;
+}
+.package-card:hover {
+  border-color: var(--accent);
+}
+.package-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+.package-name {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.package-badge {
+  flex: none;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.badge-official {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.badge-kind {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--muted);
+}
+.package-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  flex: 1;
+}
+.package-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.package-repo:hover {
+  text-decoration: underline;
+}
+.package-repo svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.registry-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 0.4rem;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.registry-state p {
+  margin: 0;
+  flex: 1 1 240px;
+}
+.registry-state.is-error {
+  border-style: solid;
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -583,6 +790,10 @@ a.btn svg {
     min-height: 140px;
   }
   .example-picker {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .registry-search {
     max-width: none;
     flex-basis: 100%;
   }
