@@ -1,0 +1,111 @@
+{
+  "comment": "Parity programs. expectedOutput = subset preview; expectedWasmOutput (when present) = real evaluator, verified 2026-12-25 against zepa-native 2.12.0 WASM. Known subset-vs-real divergences found by this harness: integer division (17/5: subset 3.4, real 3), float literals rejected by real parser, string indexing invalid in real, type() names (subset string/boolean, real text/bool), map keys() rendering/order (subset insertion+quoted, real sorted+unquoted). Fixtures avoid divergences except arithmetic, which pins both outputs explicitly.",
+  "fixtures": [
+    {
+      "expectedOutput": [
+        "55"
+      ],
+      "id": "recursion-fib",
+      "source": "fn fib(n):\n    if n < 2:\n        return n\n    else:\n        return fib(n - 1) + fib(n - 2)\n\nsay fib(10)"
+    },
+    {
+      "expectedOutput": [
+        "1",
+        "2"
+      ],
+      "id": "closure-counter",
+      "source": "fn make_counter():\n    let count = 0\n    fn step():\n        count = count + 1\n        return count\n    return step\n\nlet next = make_counter()\nsay next()\nsay next()"
+    },
+    {
+      "expectedOutput": [
+        "4",
+        "abc",
+        "hi"
+      ],
+      "id": "string-ops",
+      "source": "let word = \"Zepa\"\nsay len(word)\nsay \"a\" + \"b\" + \"c\"\nsay join([\"h\", \"i\"], \"\")"
+    },
+    {
+      "expectedOutput": [
+        "3",
+        "true",
+        "false",
+        "[3, 1, 2, 4]",
+        "[3, 1, 2]",
+        "x-y"
+      ],
+      "id": "list-builtins",
+      "source": "let nums = [3, 1, 2]\nsay len(nums)\nsay contains(nums, 2)\nsay contains(nums, 9)\nsay append(nums, 4)\nsay nums\nsay join([\"x\", \"y\"], \"-\")"
+    },
+    {
+      "expectedOutput": [
+        "22",
+        "2",
+        "map"
+      ],
+      "id": "map-builtins",
+      "source": "let ages = {\"Mya\": 20, \"Aung\": 22}\nsay ages[\"Aung\"]\nsay len(keys(ages))\nsay type(ages)"
+    },
+    {
+      "expectedOutput": [
+        "1",
+        "2",
+        "4"
+      ],
+      "id": "while-break-continue",
+      "source": "let i = 0\nwhile i < 6:\n    i = i + 1\n    if i == 3:\n        continue\n    if i == 5:\n        break\n    say i"
+    },
+    {
+      "expectedOutput": [
+        "14",
+        "20",
+        "3",
+        "4",
+        "1",
+        "3.4"
+      ],
+      "id": "arithmetic",
+      "source": "say 2 + 3 * 4\nsay (2 + 3) * 4\nsay 10 - 4 - 3\nsay 8 / 2\nsay 7 % 3\nsay 17 / 5",
+      "expectedWasmOutput": [
+        "14",
+        "20",
+        "3",
+        "4",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "expectedOutput": [
+        "true",
+        "true",
+        "false",
+        "false",
+        "true",
+        "false",
+        "false"
+      ],
+      "id": "comparisons-logic",
+      "source": "say 3 > 2\nsay 3 == 3\nsay 3 != 3\nsay true and false\nsay true or false\nsay not true\nsay 2 <= 2 and 5 >= 6"
+    },
+    {
+      "expectedOutput": [
+        "110",
+        "120",
+        "210",
+        "220"
+      ],
+      "id": "nested-loops",
+      "source": "for row in [1, 2]:\n    for col in [10, 20]:\n        say row * 100 + col"
+    },
+    {
+      "expectedOutput": [
+        "number",
+        "list",
+        "done"
+      ],
+      "id": "assert-and-types",
+      "source": "assert(1 + 1 == 2)\nsay type(42)\nsay type([1, 2])\nsay \"done\""
+    }
+  ]
+}
