@@ -11,6 +11,35 @@ the Zepa compiler), project templates with a stopgap Node generator
 
 ## Phase 1 — WASM compiler Playground
 
+**Status (2026-12-25): real evaluator built to WASM locally, parity
+passing locally, not yet shipped.** The language-side batch (lib target +
+`host` feature gate + `native/wasm` crate in hidecard/zepa, base
+cedaa19) compiles the real evaluator to WebAssembly (1.9 MB, ~597 KB
+gzip; `wasm-opt -Oz` in CI reduces that to 1.52 MB / ~541 KB gzip,
+measured locally with parity still passing); host capabilities fail
+closed. Programs run in a Web Worker with a 5-second terminate timeout
+(verified locally in Chromium: a spinning program was stopped at ~5.1s,
+the page stayed responsive, and the next run respawned and succeeded).
+Locally, `npm test` passes 114/114
+with the bundle present, including WASM parity on all 12 examples and 10
+fixtures, and 9/10 official example programs run (the filesystem one
+fails closed, correctly). Parity found real subset divergences, now
+pinned in `tests/parity-fixtures.json`: integer division, no float
+literals, no string indexing, `type()` names text/bool, sorted unquoted
+map keys. Remaining before "done": the batch lands on zepa master, CI
+builds the bundle and parity passes there, and the live page shows the
+WASM marker. Until then the subset-preview labelling stays the honest
+default. The Studio
+side is built: `assets/wasm-runner.mjs` + `assets/wasm-worker.mjs` load
+a CI-built bundle from
+`assets/wasm/`, smoke-tests it, and the page only labels itself "WASM
+compiler" after that passes; otherwise it runs and labels the subset
+preview, with the load failure named. The Pages and CI workflows build
+the bundle from the language repository, and `tests/parity.test.mjs`
+compares the examples and parity fixtures against the real evaluator
+when the bundle exists (explicit skip when it does not; required in the
+CI parity job). None of the "done when" items below is claimed as shipped yet.
+
 **Why.** The V1 preview evaluator only understands a subset of Zepa, so it
 can disagree with the real toolchain. Compiling the real Zepa compiler to
 WebAssembly and running it in the browser removes that gap: what runs in the
@@ -66,6 +95,15 @@ by the tool instead of by hand.
 
 ## Phase 4 — VS Code deep link
 
+**Status (2026-12-25): built locally, not yet shipped.** The Playground
+has a "Keep coding in VS Code" card (EN/MM) linking to the Marketplace
+listing (verified live, HTTP 200) plus a `vscode:extension/...` deep
+link labelled "if installed", with honest text: highlighting/snippets
+work without the `zepa` binary, language-server and run/check features
+need it. Screenshot-verified locally at phone/desktop widths in light
+and dark. Remaining: test the link from the deployed Pages site after
+upload.
+
 **Why.** Trying Zepa in the browser is a good first step, but real work
 happens in an editor. A deep link from the Playground to the ZepaLang for
 VS Code extension
@@ -81,6 +119,19 @@ shortens the path from "tried it" to "set up properly".
   it.
 
 ## Phase 5 — Examples growth
+
+**Status (2026-12-25): 12 examples locally, not yet shipped.** Six new
+examples (strings, walking a map, handling bad input, recursion/
+Fibonacci, sorting a list, JSON) join the original six; every example
+has an EN/MM title and one-line description shown in the Playground, and
+all 12 run with identical output in the subset preview and the real
+WASM evaluator (parity harness, `npm test` 114/114 with the bundle).
+Candidates that diverged were rejected or reshaped: index assignment
+(sorting) is subset-unsupported, multi-key `json(map)` key order
+differs, and `try`/`catch` did not catch division by zero in the real
+evaluator, so error handling is taught as check-before-you-divide.
+More constructs (class, import, try) still wait on verified syntax and
+Phase 1 shipping.
 
 **Why.** Examples are how new users learn what Zepa feels like. More small,
 correct, well-chosen examples — covering more of the documented language —
