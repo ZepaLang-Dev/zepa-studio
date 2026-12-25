@@ -246,3 +246,41 @@ mechanical:
    currently allows both.)
 7. Should scaffolding write anything else by default — `.gitignore`,
    editor settings, a `LICENSE` — or keep the four-file minimum?
+
+## 9. Decisions locked 2026-12-25 (patch prepared, not yet landed)
+
+Patch: `~/workspace/zepa-studio/zepa-new/zepa-new.patch` (19 files,
++1078 lines) against the post-WASM master structure
+(`native/src/lib.rs` + host feature gating). **Discovery:** `zepa new
+<dir>` already exists in the CLI as the complete Web-project scaffold,
+and `zepa init <dir>` as the generic scaffold — this spec's premise was
+wrong. The patch therefore extends, never replaces:
+
+- Bare `zepa new <dir>` keeps its legacy Web-project meaning.
+- Template mode is entered by any flag: `zepa new <name> --template
+  hello|cli|api|library [--path <dir>] [--json]`, `zepa new --list
+  [--json]`, `zepa new --help`. Unknown flags are usage errors (exit 2),
+  never a directory named `--bogus`.
+
+Answers to §8, locked as defaults (Smith can override):
+
+1. Default template in template mode: `hello`. Bare `zepa new <dir>`
+   stays the legacy Web project for compatibility.
+2. No `git init` — files only.
+3. Local path templates: later. Unknown names error with the list.
+4. Registry templates: later; `registry:` prefix is reserved and
+   currently errors "not available yet" with the bundled list.
+5. `--json` uses the CLI envelope style: one document with
+   `ok`, `schema: "zepa.new"`, `schema_version: 1`, `command: "new"`,
+   plus the §6 fields and stable error codes.
+6. Name cap 64; single-letter and all-digit names allowed (slug regex
+   unchanged from the stopgap).
+7. Four-file minimum only (README.md, src/main.zp, tests/main_test.zp,
+   zepa.toml) — no .gitignore/LICENSE/editor files in V1.
+
+Templates are embedded via `include_str!` from `native/templates/`
+(copied from Studio `templates/`); the module is host-only, so the WASM
+build is unaffected. Verified locally: 5 new unit tests, all four
+templates scaffold + `zepa run` + tests pass on the real binary,
+`zepa check` valid, refusal/invalid/usage exit codes 1/1/2, legacy
+bare `zepa new` unchanged, `--no-default-features` check clean.
