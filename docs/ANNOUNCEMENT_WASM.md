@@ -3,7 +3,7 @@
 Drafts only — nothing here has been posted. Pick one variant, copy the block,
 post it. Facts are limited to what is verified: WASM Playground live, real
 evaluator in the browser, subset-preview fallback if the WASM bundle fails to
-load, 12 examples, 5-second Worker timeout, `zepa new --template
+load, 18 examples, 5-second Worker timeout, `zepa new --template
 hello|cli|api|library`, static registry index (no install command yet),
 test suite including WASM parity checks passing 114/114. No user counts or
 other stats are claimed.
@@ -30,7 +30,7 @@ evaluator compiled to WebAssembly — in your browser, with nothing to install:
   the real evaluator. If the bundle cannot load, the page falls back to a
   small subset-preview evaluator and the banner says so — it never claims to
   be running the real thing when it isn't.
-- **12 built-in examples** you can load, edit, and run, with English and
+- **18 built-in examples** you can load, edit, and run, with English and
   Myanmar titles and descriptions.
 - **Safe to experiment.** Programs run in a Web Worker with a 5-second time
   limit. A program that runs longer (for example an infinite loop) is
@@ -89,7 +89,7 @@ Zepa Studio Playground ကို ဖွင့်ထားပါပြီ။ Run 
   အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု [review] evaluator သို့ ပြန်သွားပြီး
   banner [review] မှာ အဲဒီအတိုင်း ဖော်ပြပါတယ်။ အစစ်မဟုတ်တာကို
   အစစ်လို့ မပြောပါ။
-- **ဥပမာ ၁၂ ခု** ပါပါတယ်။ ဖွင့်ပြီး ပြင်၊ run လို့ ရပြီး ခေါင်းစဉ်နဲ့
+- **ဥပမာ ၁၈ ခု** ပါပါတယ်။ ဖွင့်ပြီး ပြင်၊ run လို့ ရပြီး ခေါင်းစဉ်နဲ့
   ရှင်းလင်းချက်တွေကို English နဲ့ မြန်မာ နှစ်မျိုးလုံး ပေးထားပါတယ်။
 - **စိတ်ချလက်ချ စမ်းနိုင်ပါတယ်။** ပရိုဂရမ်တွေကို Web Worker [review]
   ထဲမှာ ၅ စက္ကန့် အချိန်ကန့်သတ်ချက်နဲ့ လည်ပတ်စေပါတယ်။ ထို့ထက် ကြာတဲ့
@@ -138,7 +138,7 @@ Zepa evaluator, compiled to WebAssembly, with nothing to install.
 
 Try it: https://zepalang-dev.github.io/zepa-studio/
 
-12 built-in examples (English + Myanmar), share links, .zp download, and a
+18 built-in examples (English + Myanmar), share links, .zp download, and a
 5-second Worker time limit so an infinite loop can't freeze the page. If
 the WASM bundle can't load, the page falls back to a subset preview and
 says so in the banner.
@@ -161,7 +161,7 @@ evaluator [review] ဖြစ်ပြီး ဘာမှ တပ်ဆင်စ�
 
 စမ်းကြည့်ရန်: https://zepalang-dev.github.io/zepa-studio/
 
-ဥပမာ ၁၂ ခု (English + မြန်မာ)၊ မျှဝေလင့်ခ်၊ .zp ဒေါင်းလုဒ် ပါပါတယ်။
+ဥပမာ ၁၈ ခု (English + မြန်မာ)၊ မျှဝေလင့်ခ်၊ .zp ဒေါင်းလုဒ် ပါပါတယ်။
 အဆုံးမရှိ loop [review] က စာမျက်နှာကို ရပ်မသွားအောင် Web Worker
 [review] မှာ ၅ စက္ကန့် အချိန်ကန့်သတ်ချက် ထားပါတယ်။ WASM bundle
 [review] ကို ဖွင့်လို့ မရရင် အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု [review] သို့

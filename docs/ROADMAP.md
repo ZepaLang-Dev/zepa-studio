@@ -20,7 +20,7 @@ closed. Programs run in a Web Worker with a 5-second terminate timeout
 (verified locally in Chromium: a spinning program was stopped at ~5.1s,
 the page stayed responsive, and the next run respawned and succeeded).
 Locally, `npm test` passes 114/114
-with the bundle present, including WASM parity on all 12 examples and 10
+with the bundle present, including WASM parity on all 18 examples and 10
 fixtures, and 9/10 official example programs run (the filesystem one
 fails closed, correctly). Parity found real subset divergences, now
 pinned in `tests/parity-fixtures.json`: integer division, no float
@@ -119,12 +119,14 @@ shortens the path from "tried it" to "set up properly".
 
 ## Phase 5 — Examples growth
 
-**Status: SHIPPED 2026-12-25 (12 examples live).** Six new
-examples (strings, walking a map, handling bad input, recursion/
-Fibonacci, sorting a list, JSON) join the original six; every example
+**Status: SHIPPED (18 examples).** The set grew in two steps of six:
+strings, walking a map, handling bad input, recursion/Fibonacci,
+sorting a list and JSON joined the original six (12), then six more
+(cart total, nested data, building text, ticket prices, list transform,
+counting votes) brought it to 18; every example
 has an EN/MM title and one-line description shown in the Playground, and
-all 12 run with identical output in the subset preview and the real
-WASM evaluator (parity harness, `npm test` 114/114 with the bundle).
+all 18 run with identical output in the subset preview and the real
+WASM evaluator (parity harness, `npm test` with the bundle).
 Candidates that diverged were rejected or reshaped: index assignment
 (sorting) is subset-unsupported, multi-key `json(map)` key order
 differs, and `try`/`catch` did not catch division by zero in the real
