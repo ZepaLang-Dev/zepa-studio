@@ -86,7 +86,9 @@ test("studio.js wires embed options, lang pin and registry skip", () => {
   assert.ok(js.includes("parseEmbedOptions(window.location.search)"));
   assert.ok(js.includes("shouldLoadRegistry(window.location.search)"));
   // Copy link keeps the query string, so ?embed=1 survives sharing, and
-  // the #code= share hash is appended after it.
-  assert.ok(js.includes('window.location.href.split("#")[0]'));
-  assert.ok(js.includes("#code=${encodeSource(editor.value)}"));
+  // the #code= share hash is appended after it. The URL building lives in
+  // share.mjs (buildShareUrl, unit-tested in share.test.mjs); studio.js
+  // must wire the Copy link button through it.
+  assert.ok(js.includes('from "./share.mjs"'));
+  assert.ok(js.includes("buildShareUrl(window.location.href, editor.value)"));
 });
