@@ -1,0 +1,26 @@
+diff --git a/assets/studio.js b/assets/studio.js
+index cc6bce1..c3ec605 100644
+--- a/assets/studio.js
++++ b/assets/studio.js
+@@ -95,7 +95,7 @@ const STRINGS = {
+     limitCompiler:
+       "This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.",
+     limitSyntax:
+-      "class, import, try, elif and other syntax outside the subset stop with a line-numbered error. Nothing is faked.",
++      "class, import, try and other syntax outside the subset (elif is master/v2.13.0; Studio WASM rebuild pending) stop with a line-numbered error. Nothing is faked.",
+     limitTypes:
+       "Type annotations such as list<number> are read but not checked in this preview.",
+     limitCaps:
+diff --git a/index.html b/index.html
+index 1dbeaba..337e971 100644
+--- a/index.html
++++ b/index.html
+@@ -130,7 +130,7 @@
+         <p id="supportsIntro">Supported here: let, say, fn with return, if / else, for, while, break, continue, lists, maps, indexing, + - * / %, comparisons, and / or / not, and the builtins len, append, join, json, type, assert, contains and keys.</p>
+         <ul>
+           <li id="limitCompiler">This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.</li>
+-          <li id="limitSyntax">class, import, try, elif and other syntax outside the subset stop with a line-numbered error. Nothing is faked.</li>
++          <li id="limitSyntax">class, import, try and other syntax outside the subset (elif is master/v2.13.0; Studio WASM rebuild pending) stop with a line-numbered error. Nothing is faked.</li>
+           <li id="limitTypes" data-i18n="limitTypes">Type annotations such as list&lt;number&gt; are read but not checked in this preview.</li>
+           <li id="limitCaps" data-i18n="limitCaps">Safety caps: 100,000 loop iterations, 500 nested function calls and 10,000 output lines.</li>
+         </ul>
