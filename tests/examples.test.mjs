@@ -6,9 +6,9 @@ import assert from "node:assert/strict";
 
 import { runZepa, EXAMPLES } from "../assets/zepa-eval.mjs";
 
-test("there are exactly 12 examples with unique ids and EN/MM titles/descriptions", () => {
-  assert.equal(EXAMPLES.length, 12);
-  assert.equal(new Set(EXAMPLES.map((e) => e.id)).size, 12);
+test("there are exactly 18 examples with unique ids and EN/MM titles/descriptions", () => {
+  assert.equal(EXAMPLES.length, 18);
+  assert.equal(new Set(EXAMPLES.map((e) => e.id)).size, 18);
   for (const example of EXAMPLES) {
     assert.ok(example.titleEn.length > 0, `${example.id} needs titleEn`);
     assert.ok(example.titleMm.length > 0, `${example.id} needs titleMm`);

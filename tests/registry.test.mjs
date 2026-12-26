@@ -45,7 +45,7 @@ const LIBRARY = {
 };
 const ALL = [STARTER, SAMPLES, COLLECTION, LIBRARY];
 
-test("the real registry/index.json parses to exactly the 3 official packages", () => {
+test("the real registry/index.json parses to exactly the 9 official packages", () => {
   const data = JSON.parse(
     readFileSync(new URL("../registry/index.json", import.meta.url), "utf8"),
   );
@@ -57,6 +57,12 @@ test("the real registry/index.json parses to exactly the 3 official packages", (
       ["zepa-starter", "starter", true],
       ["zepa-samples", "samples", true],
       ["zepa-packages", "collection", true],
+      ["zepa-grammar", "tool", true],
+      ["zepa-sdk-go", "library", true],
+      ["zepa-sdk-js", "library", true],
+      ["zepa-sdk-python", "library", true],
+      ["zepa-sdk-rust", "library", true],
+      ["zepa-vscode-extension", "tool", true],
     ],
   );
   // No invented popularity/version data may ride along into the UI.
