@@ -1368,4 +1368,119 @@ say json(user)
 say len(tags)`,
     expectedOutput: ['["web","mobile","ai"]', '{"name":"Mya"}', "3"],
   },
+  {
+    id: "cart-total",
+    titleEn: "Adding up a cart",
+    titleMm: "ဈေးခြင်းတောင်း ပေါင်းခြင်း",
+    descriptionEn: "Total a cart, count the items, and find the biggest price and the average.",
+    descriptionMm: "ခြင်းတောင်းစုစုပေါင်း၊ ပစ္စည်းအရေအတွက်၊ အကြီးဆုံးဈေးနှင့် ပျမ်းမျှကို ရှာပါ။",
+    source: `# Add up a shopping cart
+let prices = [1200, 800, 2500, 500]
+let total = 0
+let biggest = 0
+for price in prices:
+    total = total + price
+    if price > biggest:
+        biggest = price
+say total
+say len(prices)
+say biggest
+say total / len(prices)`,
+    expectedOutput: ["5000", "4", "2500", "1250"],
+  },
+  {
+    id: "nested-data",
+    titleEn: "Nested data",
+    titleMm: "List ထဲက Map များ",
+    descriptionEn: "A list of student maps: read the names and total the scores.",
+    descriptionMm: "ကျောင်းသား map များပါသော list မှ အမည်ဖတ်ပြီး အမှတ်ပေါင်းပါ။",
+    source: `# Students are maps inside a list
+let students = [{"name": "Mya", "score": 90}, {"name": "Aung", "score": 75}, {"name": "Su", "score": 85}]
+let total = 0
+for student in students:
+    say student["name"]
+    total = total + student["score"]
+say total
+say students[0]["score"]
+say len(students)`,
+    expectedOutput: ["Mya", "Aung", "Su", "250", "90", "3"],
+  },
+  {
+    id: "building-text",
+    titleEn: "Building text",
+    titleMm: "စာသား တည်ဆောက်ခြင်း",
+    descriptionEn: "Grow a row of stars and join words into a line.",
+    descriptionMm: "ကြယ်တန်းကို တစ်ဆင့်ချင်း တိုးပြီး စကားလုံးများကို စာကြောင်းအဖြစ် ဆက်ပါ။",
+    source: `# Build a row of stars, one step at a time
+let row = ""
+let size = 1
+while size <= 4:
+    row = row + "*"
+    say row
+    size = size + 1
+let words = ["Zepa", "Studio", "rocks"]
+say join(words, " - ")
+say len(join(words, " "))`,
+    expectedOutput: ["*", "**", "***", "****", "Zepa - Studio - rocks", "17"],
+  },
+  {
+    id: "ticket-prices",
+    titleEn: "Ticket prices",
+    titleMm: "လက်မှတ်ဈေးနှုန်းများ",
+    descriptionEn: "Pick a price by age, then apply a member discount.",
+    descriptionMm: "အသက်အလိုက် ဈေးရွေးပြီး member လျှော့ဈေး ထည့်ပါ။",
+    source: `# Ticket price by age
+# Members save 500, except on child tickets
+fn ticket(age, member):
+    let price = 5000
+    if age < 12:
+        price = 2000
+    else:
+        if age >= 60:
+            price = 3000
+    if member and price > 2000:
+        price = price - 500
+    return price
+
+say ticket(8, false)
+say ticket(30, false)
+say ticket(30, true)
+say ticket(65, true)`,
+    expectedOutput: ["2000", "5000", "4500", "2500"],
+  },
+  {
+    id: "list-transform",
+    titleEn: "Transforming a list",
+    titleMm: "List ပြောင်းလဲခြင်း",
+    descriptionEn: "Build a new list with the even numbers doubled.",
+    descriptionMm: "စုံဂဏန်းများကို နှစ်ဆလုပ်ပြီး list အသစ် တည်ဆောက်ပါ။",
+    source: `# Double the even numbers into a new list
+let nums = [1, 2, 3, 4, 5, 6]
+let doubled = []
+for n in nums:
+    if n % 2 == 0:
+        doubled = append(doubled, n * 2)
+say doubled
+say nums
+say len(doubled)`,
+    expectedOutput: ["[4, 8, 12]", "[1, 2, 3, 4, 5, 6]", "3"],
+  },
+  {
+    id: "counting-votes",
+    titleEn: "Counting votes",
+    titleMm: "မဲရေတွက်ခြင်း",
+    descriptionEn: "Count how many votes each name in a map received.",
+    descriptionMm: "Map ထဲက အမည်တစ်ခုချင်း မဲဘယ်နှစ်မဲ ရလဲ ရေတွက်ပါ။",
+    source: `# Count votes for each name in the map
+# Keys are listed in alphabetical order
+let votes = ["Mya", "Aung", "Mya", "Su", "Mya", "Aung"]
+let candidates = {"Aung": 0, "Mya": 0, "Su": 0}
+for name in keys(candidates):
+    let count = 0
+    for vote in votes:
+        if vote == name:
+            count = count + 1
+    say join([name, count], ": ")`,
+    expectedOutput: ["Aung: 2", "Mya: 3", "Su: 1"],
+  },
 ];

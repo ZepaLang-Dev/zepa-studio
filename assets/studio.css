@@ -777,6 +777,45 @@ a.btn svg {
   text-decoration: underline;
 }
 
+/* Embed mode (?embed=1) ----------------------------------------------------- */
+/* Minimal Playground for iframes: nav links, VS Code card, registry and
+   footer are hidden (assets/embed.mjs EMBED_HIDDEN_SELECTORS). Brand,
+   EN/MM toggle, engine notice, toolbar, editor and output stay. */
+
+html.embed .top-links,
+html.embed .vscode-card,
+html.embed .registry,
+html.embed .footer {
+  display: none;
+}
+html.embed .topbar {
+  padding: 0.6rem 0.75rem 0;
+}
+html.embed .brand-mark {
+  width: 32px;
+  height: 32px;
+}
+html.embed .brand-text h1 {
+  font-size: 1.1rem;
+}
+html.embed .brand-text p {
+  display: none;
+}
+html.embed .notice {
+  margin-top: 0.5rem;
+  width: calc(100% - 1.5rem);
+  padding: 0.55rem 0.75rem;
+}
+html.embed .layout {
+  padding: 0.75rem;
+}
+html.embed .editor-wrap {
+  min-height: 300px;
+}
+html.embed .output {
+  min-height: 120px;
+}
+
 /* Phone --------------------------------------------------------------------- */
 
 @media (max-width: 860px) {
@@ -785,6 +824,9 @@ a.btn svg {
   }
   .editor-wrap {
     min-height: 320px;
+  }
+  html.embed .editor-wrap {
+    min-height: 260px;
   }
   .output {
     min-height: 140px;

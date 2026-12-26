@@ -13,6 +13,13 @@ import {
   filterPackages,
   cardData,
 } from "./registry.mjs";
+import { parseEmbedOptions, shouldLoadRegistry } from "./embed.mjs";
+
+// ?embed=1 minimal mode for iframes (see embed.mjs). The inline bootstrap
+// in index.html already added the `embed` class before first paint; add
+// it here too so the mode holds even if that script is ever removed.
+const embedOptions = parseEmbedOptions(window.location.search);
+if (embedOptions.embed) document.documentElement.classList.add("embed");
 
 const STRINGS = {
   en: {
@@ -254,6 +261,9 @@ const t = () => STRINGS[lang];
 // --- Language ---------------------------------------------------------------
 
 function loadLang() {
+  // ?lang=en|mm pins the starting language (mainly for embeds); the
+  // EN/MM toggle still works and the visitor's choice is saved as usual.
+  if (embedOptions.lang) return embedOptions.lang;
   try {
     const saved = window.localStorage.getItem("zepa-studio-lang");
     if (saved === "en" || saved === "mm") return saved;
@@ -271,9 +281,11 @@ function saveLang() {
   }
 }
 
-function applyLang(next) {
+function applyLang(next, { save = true } = {}) {
   lang = next;
-  saveLang();
+  // A ?lang= pin (embed) must not overwrite the visitor's saved choice
+  // for the normal page; only an actual toggle click saves.
+  if (save) saveLang();
   document.documentElement.lang = lang === "mm" ? "my" : "en";
   langEnBtn.setAttribute("aria-pressed", String(lang === "en"));
   langMmBtn.setAttribute("aria-pressed", String(lang === "mm"));
@@ -816,9 +828,10 @@ buildExampleOptions();
 if (initial.custom) exampleSelect.value = CUSTOM_ID;
 setEditorSource(initial.source);
 resetResult(initial.status);
-applyLang(lang);
+applyLang(lang, { save: !embedOptions.lang });
 if (initial.custom) {
   exampleSelect.value = CUSTOM_ID;
   renderExampleDesc();
 }
-loadRegistry();
+// The registry section is hidden in embed mode; don't fetch its index.
+if (shouldLoadRegistry(window.location.search)) loadRegistry();
