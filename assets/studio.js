@@ -95,7 +95,7 @@ const STRINGS = {
     limitCompiler:
       "This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.",
     limitSyntax:
-      "class, import, try, elif and other syntax outside the subset stop with a line-numbered error. Nothing is faked.",
+      "class, import, try and other syntax outside the subset (elif is master/v2.13.0; Studio WASM rebuild pending) stop with a line-numbered error. Nothing is faked.",
     limitTypes:
       "Type annotations such as list<number> are read but not checked in this preview.",
     limitCaps:
