@@ -853,3 +853,16 @@ html.embed .output {
     animation: none !important;
   }
 }
+
+/* As-you-type preview syntax hint (2026-12-26 audit fix round) */
+.syntax-hint {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--notice-border);
+  border-radius: var(--radius);
+  background: var(--notice-bg);
+  color: var(--notice-text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.syntax-hint[hidden] { display: none; }

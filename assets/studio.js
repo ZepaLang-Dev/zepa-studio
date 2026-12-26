@@ -4,7 +4,8 @@
 // otherwise it uses the subset-preview evaluator next to this file and the
 // banner says so. The "WASM compiler" label is shown only in the first
 // case — never on hope (see wasm-loader.mjs).
-import { runZepa, EXAMPLES } from "./zepa-eval.mjs";
+import { runZepa, checkZepa, EXAMPLES } from "./zepa-eval.mjs";
+import { buildShareUrl, parseShareHash } from "./share.mjs";
 import { loadWasmEngine } from "./wasm-loader.mjs";
 import { loadWasmWorkerEngine, RUN_TIMEOUT_MS } from "./wasm-runner.mjs";
 import {
@@ -114,6 +115,7 @@ const STRINGS = {
     copyFailed: "Copy failed — select the code and copy it manually.",
     copyLinkFailed: "Copy failed — the share link is in the address bar; copy it from there.",
     sharedLoaded: "Loaded code from the share link. Press Run.",
+    syntaxHint: (line, message) => `Preview syntax check — line ${line}: ${message}`,
     badLink: "That share link could not be read, so the Hello example was loaded instead.",
     custom: "Custom code",
     editorAria: "Zepa code editor",
@@ -210,6 +212,7 @@ const STRINGS = {
     copyFailed: "ကူးယူ၍ မရပါ။ ကုဒ်ကို ရွေးပြီး ကိုယ်တိုင် ကူးယူပါ။",
     copyLinkFailed: "ကူးယူ၍ မရပါ။ မျှဝေလင့်ခ်သည် address bar တွင် ရှိပါသည်။ ထိုနေရာမှ ကူးယူပါ။",
     sharedLoaded: "မျှဝေလင့်ခ်မှ ကုဒ်ကို ဖွင့်ထားပါသည်။ Run နှိပ်ပါ။",
+    syntaxHint: (line, message) => `Preview syntax စစ်ဆေးချက် — စာကြောင်း ${line}: ${message}`,
     badLink: "ထိုမျှဝေလင့်ခ်ကို ဖတ်၍ မရသဖြင့် Hello ဥပမာကို ဖွင့်ထားပါသည်။",
     custom: "ကိုယ်ပိုင်ကုဒ်",
     editorAria: "Zepa ကုဒ် ရေးရန်နေရာ",
@@ -219,7 +222,6 @@ const STRINGS = {
 };
 
 const CUSTOM_ID = "__custom";
-const MAX_SHARED_CHARS = 200000;
 
 const editor = document.getElementById("editor");
 const lineNumbers = document.getElementById("lineNumbers");
@@ -228,6 +230,7 @@ const exampleDesc = document.getElementById("exampleDesc");
 const outputEl = document.getElementById("output");
 const errorBox = document.getElementById("errorBox");
 const statusText = document.getElementById("statusText");
+const syntaxHint = document.getElementById("syntaxHint");
 const langToggle = document.getElementById("langToggle");
 const langEnBtn = document.getElementById("langEnBtn");
 const langMmBtn = document.getElementById("langMmBtn");
@@ -300,6 +303,7 @@ function applyLang(next, { save = true } = {}) {
   renderEngine();
   renderStatus();
   renderResult();
+  renderSyntaxHint();
   renderRegistry();
 }
 
@@ -370,6 +374,7 @@ function renderExampleDesc() {
 function setEditorSource(source) {
   editor.value = source;
   updateLineNumbers();
+  scheduleSyntaxCheck();
 }
 
 function resetResult(status = "ready") {
@@ -420,6 +425,7 @@ editor.addEventListener("input", () => {
     renderExampleDesc();
   }
   updateLineNumbers();
+  scheduleSyntaxCheck();
 });
 
 editor.addEventListener("keydown", (event) => {
@@ -459,6 +465,29 @@ document.addEventListener("keydown", (event) => {
     download();
   }
 });
+
+
+// --- As-you-type preview syntax check (debounced, parse-only) ---------------
+// checkZepa never executes code. It uses the subset-preview parser, so the
+// hint is labelled "preview" — valid full-Zepa code outside the subset can
+// be flagged here while still running on the WASM engine. Run remains the
+// authority; this only shortens the edit -> error loop.
+let syntaxCheckTimer = null;
+function renderSyntaxHint() {
+  if (!syntaxHint) return;
+  const { error } = checkZepa(editor.value);
+  if (error) {
+    syntaxHint.textContent = t().syntaxHint(error.line, error.message);
+    syntaxHint.hidden = false;
+  } else {
+    syntaxHint.textContent = "";
+    syntaxHint.hidden = true;
+  }
+}
+function scheduleSyntaxCheck() {
+  if (syntaxCheckTimer) clearTimeout(syntaxCheckTimer);
+  syntaxCheckTimer = setTimeout(renderSyntaxHint, 400);
+}
 
 // --- Run / output ---------------------------------------------------------------
 
@@ -562,31 +591,12 @@ async function copyText(text, successKey, failureKey = "copyFailed") {
   renderStatus();
 }
 
-function encodeSource(source) {
-  const bytes = new TextEncoder().encode(source);
-  let binary = "";
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function decodeSource(encoded) {
-  const base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
-  const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
-  const binary = atob(padded);
-  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-}
-
 document.getElementById("copyCodeBtn").addEventListener("click", () => {
   copyText(editor.value, "copiedCode");
 });
 
 document.getElementById("copyLinkBtn").addEventListener("click", () => {
-  const base = window.location.href.split("#")[0];
-  const url = `${base}#code=${encodeSource(editor.value)}`;
+  const url = buildShareUrl(window.location.href, editor.value);
   window.history.replaceState(null, "", url);
   copyText(url, "copiedLink", "copyLinkFailed");
 });
@@ -793,11 +803,9 @@ registrySearch.addEventListener("input", renderRegistryList);
 // --- Start ------------------------------------------------------------------------
 
 function initialSource() {
-  const hash = window.location.hash;
-  if (hash.startsWith("#code=")) {
+  if (window.location.hash.startsWith("#code=")) {
     try {
-      const source = decodeSource(hash.slice("#code=".length));
-      if (source.length > MAX_SHARED_CHARS) throw new Error("shared code too large");
+      const { source } = parseShareHash(window.location.hash);
       return { source, status: "sharedLoaded", custom: true };
     } catch {
       return { source: EXAMPLES[0].source, status: "badLink", custom: false };

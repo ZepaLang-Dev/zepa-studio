@@ -1132,6 +1132,34 @@ export function runZepa(source) {
   }
 }
 
+// Parse-only syntax check for as-you-type feedback in Studio. This NEVER
+// executes the program: it tokenizes/parses with the subset-preview parser
+// and reports the first syntax error, if any. It is a preview check only —
+// code outside the subset (class/import/try/...) is reported here even
+// though the real Zepa compiler / WASM engine may accept it, so callers
+// must label it as a preview check, not a verdict on the code.
+export function checkZepa(source) {
+  if (typeof source !== "string") {
+    throw new TypeError("checkZepa(source) needs a string");
+  }
+  try {
+    new ProgramParser(source).parseProgram();
+    return { error: null };
+  } catch (e) {
+    if (e instanceof ZepaError) {
+      return { error: { line: e.line, message: e.message } };
+    }
+    if (e instanceof RangeError) {
+      return {
+        error: { line: 1, message: "the code is nested too deeply for this preview" },
+      };
+    }
+    return {
+      error: { line: 1, message: `internal preview error: ${e && e.message ? e.message : e}` },
+    };
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Examples (verified syntax only; expectedOutput is pinned by tests)
 // ---------------------------------------------------------------------------
