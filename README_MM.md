@@ -3,41 +3,70 @@
 [English](README.md)
 
 Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ စမ်းသုံးဖို့၊ template
-တွေကနေ Zepa project အသစ် စဖို့နဲ့ Zepa package တွေ ရှာဖွေဖို့ နေရာပါ။
+[review] တွေကနေ Zepa project အသစ် စဖို့နဲ့ Zepa package တွေ ရှာဖွေဖို့
+နေရာပါ။
 
-> **V1 အခြေအနေ — ကျေးဇူးပြုပြီး ဖတ်ပါ**
+> **အခြေအနေ (2026-12-25) — WASM Playground [review] ဖွင့်ထားပါပြီ**
 >
-> V1 မှာ browser Playground က **subset preview evaluator** ကို သုံးပါတယ်။
-> တကယ့် Zepa compiler မဟုတ်ပါ။ Browser ထဲမှာ language ကို မြန်မြန်
-> စမ်းနိုင်အောင် Zepa ရဲ့ အစိတ်အပိုင်းတစ်ခုကိုပဲ နားလည်ပါတယ်။ ဒါက compiler
-> မဟုတ်တဲ့အတွက် preview မှာ run လို့ ရတဲ့ code က တကယ့် `zepa` toolchain
-> မှာလည်း အတူတူ အလုပ်လုပ်မယ်လို့ အာမမခံနိုင်ပါ။ ပြောင်းပြန်လည်း
-> အတူတူပါပဲ။
+> Browser Playground မှာ Run နှိပ်လိုက်ရင် **WebAssembly အဖြစ်
+> ပြောင်းထားတဲ့ တကယ့် Zepa evaluator [review]** ကို browser ထဲမှာပဲ
+> လည်ပတ်စေပါတယ် (badge [review]: "WASM compiler") —
+> https://zepalang-dev.github.io/zepa-studio/
+> ပရိုဂရမ်တွေကို Web Worker [review] ထဲမှာ ၅ စက္ကန့် အချိန်ကန့်သတ်ချက်နဲ့
+> လည်ပတ်စေပါတယ်။ WASM bundle [review] ကို ဖွင့်၍ မရပါက စာမျက်နှာသည်
+> အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု [review] evaluator သို့ ပြန်သွားပြီး
+> banner [review] မှာ အဲဒီအတိုင်း ဖော်ပြပါတယ် — အစစ်မဟုတ်တာကို
+> အစစ်လို့ မပြောပါ။
 >
-> တကယ့် Zepa compiler ကို browser ထဲမှာ run နိုင်အောင် (WebAssembly အဖြစ်
-> compile လုပ်ပြီး) လုပ်ဖို့ [roadmap](docs/ROADMAP.md) ထဲမှာ ရှိပါတယ်။
-> V1 မှာ မပါသေးပါ။ ရက်စွဲ အတိအကျ ကတိမပေးထားပါ။
+> `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
+> Package registry [review] ကတော့ လောလောဆယ် static index [review]
+> သာ ဖြစ်ပါတယ် (Playground စာမျက်နှာမှာ ကြည့်ရှုနိုင်ပြီး install
+> command မရှိသေးပါ)။
+>
+> ကြေညာချက်: https://github.com/hidecard/zepa/discussions/48
 >
 > တကယ့် language အတွက် language repository ကို ကြည့်ပါ:
 > https://github.com/hidecard/zepa
 
+> မှတ်ချက်: `[review]` လို့ မှတ်ထားတဲ့ နည်းပညာဝေါဟာရတွေက native
+> စစ်ဆေးမှု လိုအပ်နေဆဲ ဖြစ်ပါတယ် (ကြည့်ပါ:
+> [`docs/MM_REVIEW.md`](docs/MM_REVIEW.md))။ အတည်ပြုပြီးရင်
+> အမှတ်အသားတွေကို ဖြုတ်နိုင်ပါတယ်။
+
 ## Features
 
-- **Playground** — browser ထဲမှာ Zepa (`.zp`) code ရေးပြီး subset preview
-  evaluator နဲ့ run နိုင်ပါတယ်။ Indentation block တွေ၊ `say`၊ `fn`၊ `let`၊
-  `for`၊ `if`/`else` ပုံစံ code တွေက official docs နဲ့ example တွေက
-  လာပါတယ်။
-- **Examples** — ဖွင့်ပြီး ပြင်၊ run လို့ ရတဲ့ နမူနာ program တွေ ပါပါတယ်။
-- **Share link** — ကိုယ့် Playground code ကို link နဲ့ မျှဝေနိုင်ပါတယ်။
-- **Templates + generator (ယာယီ)** — [`templates/`](templates/) ထဲမှာ
-  project template တွေ ရှိပြီး၊ template ကနေ project အသစ် ဆောက်ပေးတဲ့
-  Node generator သေးသေးလေး `tools/zepa-new.mjs` ရှိပါတယ်။ ဒါက ယာယီ
-  ဖြေရှင်းချက်ပါ။ `zepa new` က Zepa CLI ထဲမှာ မရှိသေးပါ။ စီစဉ်ထားတဲ့
-  CLI command ကို [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ
-  သတ်မှတ်ထားပါတယ်။
-- **Registry index** — [`registry/`](registry/) ထဲမှာ တကယ်ရှိတဲ့ Zepa
-  repository တွေရဲ့ static index ရှိပါတယ်။ လက်နဲ့ ထိန်းသိမ်းပါတယ်။
-  V1 မှာ registry backend မရှိပါ၊ install command လည်း မရှိပါ။
+- **Playground [review]** — browser ထဲမှာ Zepa (`.zp`) ကုဒ် ရေးပြီး
+  evaluator အစစ် (WASM) ကို လည်ပတ်နိုင်ပါတယ်။ Indentation block တွေ၊
+  `say`၊ `fn`၊ `let`၊ `for`၊ `if`/`else` ပုံစံ ကုဒ်တွေက official
+  docs နဲ့ ဥပမာတွေက လာပါတယ်။
+- **ဥပမာများ** — ဖွင့်ပြီး ပြင်၊ run လို့ ရတဲ့ နမူနာ ပရိုဂရမ် ၁၈ ခု
+  ပါပါတယ် (ခေါင်းစဉ်နဲ့ ရှင်းလင်းချက်တွေ English + မြန်မာ)။ တစ်ခုချင်းစီကို
+  evaluator အစစ်နဲ့ တူညီမှု [review] စစ်ဆေးထားပါတယ်။
+- **VS Code လင့်ခ်** — Marketplace ပေါ်က ZepaLang for VS Code extension
+  သို့ လင့်ခ်ချိတ်ထားတဲ့ card [review] ပါပါတယ် ("Open in VS Code"
+  deep link [review] အပါအဝင်)။ ဘာတွေ ထပ်ရမလဲနဲ့ language-server
+  feature တွေအတွက် `zepa` binary တပ်ဆင်ထားရန် လိုအပ်ကြောင်း
+  ရှင်းပြထားပါတယ်။
+- **မျှဝေလင့်ခ်** — ကိုယ့် Playground ကုဒ်ကို လင့်ခ်နဲ့ မျှဝေနိုင်ပါတယ်။
+  `.zp` file အဖြစ်လည်း ဒေါင်းလုဒ် လုပ်နိုင်ပါတယ်။
+- **Embed [review] (`?embed=1`)** — Playground ကို တခြား စာမျက်နှာထဲမှာ
+  iframe [review] နဲ့ ထည့်သုံးနိုင်ပါတယ်။ Navigation လင့်ခ်တွေ၊
+  VS Code card၊ registry နဲ့ footer ကို ဖျောက်ထားပြီး ကုဒ်
+  ရေးရန်နေရာ [review]၊ Run နဲ့ ရလဒ် [review] ပဲ ပြပါတယ်။
+  မျှဝေလင့်ခ် (`#code=...`) နဲ့လည်း အတူ သုံးလို့ ရပြီး EN/MM
+  ပြောင်းလဲနိုင်ဆဲ ဖြစ်ပါတယ် (`?lang=mm` နဲ့ စတင်ဘာသာစကားကိုလည်း
+  သတ်မှတ်နိုင်ပါတယ်)။ နမူနာ ကုဒ်ကို [English README](README.md#embed-the-playground)
+  မှာ ကြည့်ပါ။
+- **Templates [review] + generator (ယာယီ)** — [`templates/`](templates/)
+  ထဲမှာ project template တွေ ရှိပြီး၊ template ကနေ project အသစ်
+  ဆောက်ပေးတဲ့ Node generator သေးသေးလေး `tools/zepa-new.mjs`
+  ရှိပါတယ်။ `zepa new --template hello|cli|api|library` က Zepa CLI
+  ထဲမှာလည်း ရှိပါပြီ။ CLI command ရဲ့ သတ်မှတ်ချက်ကို
+  [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ ကြည့်နိုင်ပါတယ်။
+- **Registry index [review]** — [`registry/`](registry/) ထဲမှာ
+  တကယ်ရှိတဲ့ Zepa repository တွေရဲ့ static index ရှိပါတယ်။ လက်နဲ့
+  ထိန်းသိမ်းပါတယ်။ Playground စာမျက်နှာမှာ ရှာဖွေပြီး ကြည့်ရှုနိုင်ပါတယ်။
+  Registry backend မရှိသေးပါ၊ install command လည်း မရှိသေးပါ။
   [`registry/README_MM.md`](registry/README_MM.md) ကို ကြည့်ပါ။
 
 ## မြန်မြန် စတင်နည်း
@@ -48,8 +77,14 @@ https://zepalang-dev.github.io/zepa-studio/
 
 ### Template ကနေ project ဆောက်ရန်
 
-Node.js 18 ဒါမှမဟုတ် အသစ်ပိုတဲ့ version လိုပါတယ်။ ဒီ repository ကို clone
-လုပ်ထားတဲ့ နေရာကနေ:
+Zepa CLI နဲ့:
+
+```sh
+zepa new --template hello
+```
+
+ဒါမှမဟုတ် ဒီ repository ကနေ (Node.js 18 ဒါမှမဟုတ် အသစ်ပိုတဲ့
+version လိုပါတယ်):
 
 ```sh
 node tools/zepa-new.mjs --list
@@ -69,17 +104,19 @@ npm test
 
 | Path | ဘာရှိလဲ |
 | --- | --- |
-| `index.html`, `assets/` | Playground web page (subset preview evaluator၊ examples၊ share link)။ |
+| `index.html`, `assets/` | Playground web page (WASM loader [review]၊ အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု fallback [review]၊ ဥပမာများ၊ မျှဝေလင့်ခ်၊ embed mode [review])။ `assets/wasm/` ထဲက bundle ကို CI က ဆောက်ပြီး commit မလုပ်ပါ။ |
 | `templates/` | Zepa project အသစ်တွေအတွက် project template များ။ |
 | `tools/` | `zepa-new.mjs` — ယာယီ project generator။ |
 | `registry/` | Static package registry index၊ schema နဲ့ တင်သွင်းနည်း လမ်းညွှန်။ |
-| `docs/` | Roadmap နဲ့ `zepa new` CLI specification။ |
-| `tests/` | Node test suite (`npm test`)။ |
+| `docs/` | Roadmap၊ `zepa new` CLI specification နဲ့ မြန်မာဘာသာ စစ်ဆေးရန် စာရင်း။ |
+| `tests/` | Node test suite (`npm test`)၊ WASM တူညီမှု စစ်ဆေးချက်များ အပါအဝင်။ |
 | `.github/workflows/` | CI နဲ့ GitHub Pages deployment။ |
 
 ## Links
 
 - Playground: https://zepalang-dev.github.io/zepa-studio/
+- ကြေညာချက် (Discussion #48):
+  https://github.com/hidecard/zepa/discussions/48
 - Zepa documentation: https://zepalang-dev.github.io/Zepa-Docs/
 - Zepa language repository: https://github.com/hidecard/zepa
 - ZepaLang-Dev organization: https://github.com/ZepaLang-Dev
@@ -90,11 +127,13 @@ npm test
 
 ## ပါဝင်ကူညီရန်
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) ကို ကြည့်ပါ။ စည်းကမ်း နှစ်ခု အရေးအကြီးဆုံးပါ။
-Example တွေမှာ official docs ဒါမှမဟုတ် official example တွေကနေ
-စစ်ဆေးထားတဲ့ syntax ပဲ သုံးရပါမယ်။ ဒီ repository ထဲက ဘာကမှ Playground က
-တကယ့် compiler ဖြစ်တယ်လို့၊ ဒါမှမဟုတ် WebAssembly support ရှိပြီးသားလို့
-မပြောရပါ။
+[`CONTRIBUTING.md`](CONTRIBUTING.md) ကို ကြည့်ပါ။ စည်းကမ်း နှစ်ခု
+အရေးအကြီးဆုံးပါ။ ဥပမာတွေမှာ official docs ဒါမှမဟုတ် official
+ဥပမာတွေကနေ စစ်ဆေးထားတဲ့ syntax ပဲ သုံးရပါမယ်။ ဒီ repository ထဲက
+ဘာကမှ Playground က တကယ့် compiler ဖြစ်တယ်လို့ WASM bundle ကို
+တကယ် ဖွင့်လို့ရပြီး စစ်ဆေးမှု အောင်မှသာ ပြောရပါမယ် — စာမျက်နှာက
+ကိုယ့်အခြေအနေကို ကိုယ်တိုင် ဖော်ပြသလို စာရွက်စာတမ်းတွေလည်း
+အဲဒီအတိုင်း ရိုးသားရပါမယ်။
 
 ## License
 

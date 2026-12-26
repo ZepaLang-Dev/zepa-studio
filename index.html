@@ -9,6 +9,18 @@
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M18 18h28L26 42h20v6H16l20-24H18z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/studio.css">
+  <script>
+    // Embed mode (?embed=1): add the class before first paint so an
+    // iframed Playground never flashes the full page chrome. Keep this
+    // check in sync with parseEmbedOptions in assets/embed.mjs.
+    try {
+      var embedValue = (new URLSearchParams(window.location.search).get("embed") || "")
+        .trim().toLowerCase();
+      if (embedValue === "1" || embedValue === "true") {
+        document.documentElement.classList.add("embed");
+      }
+    } catch (e) { /* normal page */ }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#editor" data-i18n="skipToEditor">Skip to the code editor</a>

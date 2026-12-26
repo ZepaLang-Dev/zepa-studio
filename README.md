@@ -22,22 +22,28 @@ new Zepa projects from templates, and discovering Zepa packages.
 
 - **Playground** — write Zepa (`.zp`) code in the browser and run the real evaluator (WASM). Indentation blocks, `say`, `fn`, `let`, `for`, and
   `if`/`else` style code from the official docs and examples.
-- **Examples** — 12 built-in example programs (EN/MM titles and
+- **Examples** — 18 built-in example programs (EN/MM titles and
   descriptions) you can load, edit, and run; each is parity-tested against
   the real evaluator.
 - **VS Code link** — a card linking to the ZepaLang for VS Code extension
   on the Marketplace (plus an "Open in VS Code" deep link), explaining
   what it adds and that its language-server features need the `zepa`
   binary.
-- **Share link** — share your Playground code through a link.
+- **Share link** — share your Playground code through a link, or download
+  it as a `.zp` file.
+- **Embed mode (`?embed=1`)** — a minimal Playground for `<iframe>`
+  embedding in docs, lessons and blog posts: navigation links, the VS Code
+  card, the registry and the footer are hidden; the editor, Run and output
+  stay (see [Embed the Playground](#embed-the-playground)).
 - **Templates + generator (stopgap)** — project templates in
   [`templates/`](templates/) and a small Node generator,
-  `tools/zepa-new.mjs`, that creates a new project from a template. This is a
-  stopgap: `zepa new` is not in the Zepa CLI yet. The planned CLI command is
-  specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
+  `tools/zepa-new.mjs`, that creates a new project from a template.
+  `zepa new --template hello|cli|api|library` is also in the Zepa CLI; the
+  CLI command is specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
 - **Registry index** — a static, hand-maintained index of real Zepa
-  repositories in [`registry/`](registry/). V1 has no registry backend and
-  no install command; see [`registry/README.md`](registry/README.md).
+  repositories in [`registry/`](registry/), browsable (search + kind
+  filter) on the Playground page. There is no registry backend and no
+  install command yet; see [`registry/README.md`](registry/README.md).
 
 ## Quick start
 
@@ -62,6 +68,36 @@ That lists the available templates. Follow the generator's own help output
 npm test
 ```
 
+## Embed the Playground
+
+Add `?embed=1` to the Playground URL to get a minimal version for
+`<iframe>` embedding: the navigation links, VS Code card, package registry
+and footer are hidden, while the brand, EN/MM language toggle, engine
+notice, toolbar, editor, Run button and output stay.
+
+```html
+<iframe
+  src="https://zepalang-dev.github.io/zepa-studio/?embed=1"
+  title="Zepa Studio Playground"
+  width="100%"
+  height="640"
+  loading="lazy"
+  style="border: 1px solid #d8e0e7; border-radius: 12px;"
+></iframe>
+```
+
+Embed mode composes with the other URL parts:
+
+- **Preload code** with the share hash:
+  `https://zepalang-dev.github.io/zepa-studio/?embed=1#code=<shared-code>`
+  (use the Playground's Copy link button to produce the `#code=...` part;
+  a link copied from an embed keeps `?embed=1`).
+- **Pin the starting language** with `?embed=1&lang=mm` (or `lang=en`).
+  Visitors can still switch with the EN/MM toggle; the pin does not
+  overwrite their saved language choice for the normal page.
+
+Dark mode follows the visitor's system setting, as on the normal page.
+
 ## Repository layout
 
 | Path | What is there |
@@ -77,6 +113,8 @@ npm test
 ## Links
 
 - Playground: https://zepalang-dev.github.io/zepa-studio/
+- Announcement (Discussion #48):
+  https://github.com/hidecard/zepa/discussions/48
 - Zepa documentation: https://zepalang-dev.github.io/Zepa-Docs/
 - Zepa language repository: https://github.com/hidecard/zepa
 - ZepaLang-Dev organization: https://github.com/ZepaLang-Dev
