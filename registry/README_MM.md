@@ -39,6 +39,12 @@ Index ထဲမှာ လက်ရှိ official ZepaLang-Dev repository တွ
 | `zepa-starter` | starter | https://github.com/ZepaLang-Dev/zepa-starter |
 | `zepa-samples` | samples | https://github.com/ZepaLang-Dev/zepa-samples |
 | `zepa-packages` | collection | https://github.com/ZepaLang-Dev/zepa-packages |
+| `zepa-grammar` | tool | https://github.com/ZepaLang-Dev/zepa-grammar |
+| `zepa-sdk-go` | library | https://github.com/ZepaLang-Dev/zepa-sdk-go |
+| `zepa-sdk-js` | library | https://github.com/ZepaLang-Dev/zepa-sdk-js |
+| `zepa-sdk-python` | library | https://github.com/ZepaLang-Dev/zepa-sdk-python |
+| `zepa-sdk-rust` | library | https://github.com/ZepaLang-Dev/zepa-sdk-rust |
+| `zepa-vscode-extension` | tool | https://github.com/ZepaLang-Dev/zepa-vscode-extension |
 
 ## Entry တင်သွင်းနည်း
 

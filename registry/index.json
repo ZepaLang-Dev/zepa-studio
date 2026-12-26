@@ -21,6 +21,48 @@
       "name": "zepa-packages",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages"
+    },
+    {
+      "description": "TextMate grammar and GitHub Linguist preparation for the Zepa programming language (.zp).",
+      "kind": "tool",
+      "name": "zepa-grammar",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-grammar"
+    },
+    {
+      "description": "Zero-dependency Go (>=1.22) SDK for the Zepa programming language: CLI client with structured JSON diagnostics and AI-agent tool SDK.",
+      "kind": "library",
+      "name": "zepa-sdk-go",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-sdk-go"
+    },
+    {
+      "description": "Zero-dependency Node (>=18) SDK for the Zepa programming language: CLI client with structured JSON diagnostics and AI-agent tool SDK.",
+      "kind": "library",
+      "name": "zepa-sdk-js",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-sdk-js"
+    },
+    {
+      "description": "Stdlib-only Python (>=3.10) SDK for the Zepa programming language: CLI client with structured JSON diagnostics and AI-agent tool SDK.",
+      "kind": "library",
+      "name": "zepa-sdk-python",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-sdk-python"
+    },
+    {
+      "description": "Zero-dependency Rust SDK for the Zepa programming language: CLI client with structured JSON diagnostics and AI-agent tool SDK.",
+      "kind": "library",
+      "name": "zepa-sdk-rust",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-sdk-rust"
+    },
+    {
+      "description": "Syntax highlighting, snippets, LSP diagnostics, completion, hover, formatting, and run/check commands for the Zepa programming language (.zp) in Visual Studio Code.",
+      "kind": "tool",
+      "name": "zepa-vscode-extension",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-vscode-extension"
     }
   ],
   "schemaVersion": 1
