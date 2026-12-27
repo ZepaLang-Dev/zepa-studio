@@ -19,9 +19,12 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 > အစစ်လို့ မပြောပါ။
 >
 > `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
-> Package registry [review] ကတော့ လောလောဆယ် static index [review]
-> သာ ဖြစ်ပါတယ် (Playground စာမျက်နှာမှာ ကြည့်ရှုနိုင်ပြီး install
-> command မရှိသေးပါ)။
+> Package registry ကို ဖွင့်ထားပါပြီ
+> (https://zepalang-dev.github.io/zepa-packages/index.json): official
+> library package ၁၀ ခု (0.1.0) ကို `zepa add <name>` ဖြင့် install
+> လုပ်နိုင်ပါတယ်။ Playground ရဲ့ Packages အပိုင်းသည် ထို registry ကို
+> ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နဲ့ tool
+> repository များလည်း ပါဝင်ပါတယ် (entry ၁၉ ခု)။
 >
 > ကြေညာချက်: https://github.com/hidecard/zepa/discussions/48
 >
@@ -63,10 +66,15 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
   ရှိပါတယ်။ `zepa new --template hello|cli|api|library` က Zepa CLI
   ထဲမှာလည်း ရှိပါပြီ။ CLI command ရဲ့ သတ်မှတ်ချက်ကို
   [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ ကြည့်နိုင်ပါတယ်။
-- **Registry index [review]** — [`registry/`](registry/) ထဲမှာ
-  တကယ်ရှိတဲ့ Zepa repository တွေရဲ့ static index ရှိပါတယ်။ လက်နဲ့
-  ထိန်းသိမ်းပါတယ်။ Playground စာမျက်နှာမှာ ရှာဖွေပြီး ကြည့်ရှုနိုင်ပါတယ်။
-  Registry backend မရှိသေးပါ၊ install command လည်း မရှိသေးပါ။
+- **Package registry** — live registry
+  (https://zepalang-dev.github.io/zepa-packages/index.json) မှာ official
+  library package ၁၀ ခု (csv, datetime, env, http, json, jwt, log,
+  markdown, sqlite, test; အားလုံး 0.1.0) ရှိပြီး Zepa CLI ဖြင့် install
+  လုပ်နိုင်ပါတယ်: `zepa add <name>`။ [`registry/`](registry/) ထဲမှာ ထို
+  registry ကို လက်နဲ့ ထိန်းသိမ်းတဲ့ browse mirror နဲ့အတူ starter၊
+  samples၊ SDK နဲ့ tool repository ၉ ခု (entry ၁၉ ခု) ရှိပါတယ်။
+  Playground စာမျက်နှာမှာ ရှာဖွေပြီး ကြည့်ရှုနိုင်ပြီး registry package
+  card တွေမှာ version နဲ့ install hint ပြပါတယ်။
   [`registry/README_MM.md`](registry/README_MM.md) ကို ကြည့်ပါ။
 
 ## မြန်မြန် စတင်နည်း
@@ -107,7 +115,7 @@ npm test
 | `index.html`, `assets/` | Playground web page (WASM loader [review]၊ အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု fallback [review]၊ ဥပမာများ၊ မျှဝေလင့်ခ်၊ embed mode [review])။ `assets/wasm/` ထဲက bundle ကို CI က ဆောက်ပြီး commit မလုပ်ပါ။ |
 | `templates/` | Zepa project အသစ်တွေအတွက် project template များ။ |
 | `tools/` | `zepa-new.mjs` — ယာယီ project generator။ |
-| `registry/` | Static package registry index၊ schema နဲ့ တင်သွင်းနည်း လမ်းညွှန်။ |
+| `registry/` | Browse-mirror package registry index (entry ၁၉ ခု)၊ schema နဲ့ တင်သွင်းနည်း လမ်းညွှန်။ |
 | `docs/` | Roadmap၊ `zepa new` CLI specification နဲ့ မြန်မာဘာသာ စစ်ဆေးရန် စာရင်း။ |
 | `tests/` | Node test suite (`npm test`)၊ WASM တူညီမှု စစ်ဆေးချက်များ အပါအဝင်။ |
 | `.github/workflows/` | CI နဲ့ GitHub Pages deployment။ |

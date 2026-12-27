@@ -13,8 +13,11 @@ new Zepa projects from templates, and discovering Zepa packages.
 > Programs run in a Web Worker with a 5-second time limit. If the WASM
 > bundle fails to load, the page falls back to — and labels itself — the
 > subset preview evaluator. `zepa new --template hello|cli|api|library`
-> is in the CLI; the package registry is still a static index (browse UI
-> on the Playground page, no install command yet).
+> is in the CLI. The package registry is live
+> (https://zepalang-dev.github.io/zepa-packages/index.json): 10 official
+> library packages at 0.1.0 install with `zepa add <name>`; the
+> Playground Packages section is a browse mirror of that registry plus
+> starter, samples, SDK and tool repositories (19 entries).
 >
 > For the real language, see https://github.com/hidecard/zepa
 
@@ -40,10 +43,15 @@ new Zepa projects from templates, and discovering Zepa packages.
   `tools/zepa-new.mjs`, that creates a new project from a template.
   `zepa new --template hello|cli|api|library` is also in the Zepa CLI; the
   CLI command is specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
-- **Registry index** — a static, hand-maintained index of real Zepa
-  repositories in [`registry/`](registry/), browsable (search + kind
-  filter) on the Playground page. There is no registry backend and no
-  install command yet; see [`registry/README.md`](registry/README.md).
+- **Package registry** — the live registry
+  (https://zepalang-dev.github.io/zepa-packages/index.json) lists 10
+  official library packages (csv, datetime, env, http, json, jwt, log,
+  markdown, sqlite, test; all 0.1.0) that install with the Zepa CLI:
+  `zepa add <name>`. [`registry/`](registry/) holds a hand-maintained
+  browse mirror of that registry plus 9 starter, samples, SDK and tool
+  repositories (19 entries), browsable (search + kind filter) on the
+  Playground page, with version and install hint on registry-package
+  cards; see [`registry/README.md`](registry/README.md).
 
 ## Quick start
 
@@ -105,7 +113,7 @@ Dark mode follows the visitor's system setting, as on the normal page.
 | `index.html`, `assets/` | The Playground web page (WASM loader with subset-preview fallback, examples, share link). The built bundle in `assets/wasm/` is produced by CI and never committed. |
 | `templates/` | Project templates for new Zepa projects. |
 | `tools/` | `zepa-new.mjs`, the stopgap project generator. |
-| `registry/` | Static package registry index, schema, and submission guide. |
+| `registry/` | Browse-mirror package registry index (19 entries), schema, and submission guide. |
 | `docs/` | Roadmap and the `zepa new` CLI specification. |
 | `tests/` | Node test suite (`npm test`), including the WASM parity harness. |
 | `.github/workflows/` | CI and GitHub Pages deployment. |
