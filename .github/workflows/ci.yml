@@ -15,7 +15,7 @@ permissions:
 # values in sync with .github/workflows/pages.yml.
 env:
   ZEPA_REPO: hidecard/zepa
-  ZEPA_REF: f46b6b3fe88032897ade5557afa98f117f861734
+  ZEPA_REF: 5535c62dcc074c2bd56c39a8b635effbc9cf1406
   ZEPA_WASM_CRATE: native/wasm
   # Optional override; empty means "read the wasm-bindgen version from
   # the zepa repository's Cargo.lock" (the CLI must match the library).
