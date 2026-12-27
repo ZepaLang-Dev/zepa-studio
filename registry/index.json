@@ -1,5 +1,5 @@
 {
-  "generated": "Hand-maintained in V1. This is a static index file edited by pull request; there is no registry backend and no install command yet. Entries list only real, existing repositories. Version and download fields are intentionally omitted in V1 rather than filled with unverified values.",
+  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 10 official library packages are mirrored here with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other entries are starter, samples, SDK and tool repositories. No download or popularity fields are listed.",
   "packages": [
     {
       "description": "Official starter project for the Zepa programming language (.zp).",
@@ -63,6 +63,96 @@
       "name": "zepa-vscode-extension",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-vscode-extension"
+    },
+    {
+      "description": "RFC 4180 CSV parse/write, header maps, quoted cells. Text in, rows out.",
+      "kind": "library",
+      "name": "csv",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "UTC date/time: ISO-8601 parse/format, civil parts, add/diff, durations.",
+      "kind": "library",
+      "name": "datetime",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Typed environment config: require, int/bool/list getters, .env text parse.",
+      "kind": "library",
+      "name": "env",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "HTTP client helpers over http_request: get/post/JSON, query strings.",
+      "kind": "library",
+      "name": "http",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "JSON helpers: safe decode, dotted path lookup, merge, pretty print.",
+      "kind": "library",
+      "name": "json",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.12.0"
+    },
+    {
+      "description": "JWT HS256 sign and verify over guest crypto builtins, fail-closed.",
+      "kind": "library",
+      "name": "jwt",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Leveled structured logging in text and JSON lines, no permissions.",
+      "kind": "library",
+      "name": "log",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.12.0"
+    },
+    {
+      "description": "Markdown builders with escaping, headings/links extraction, safe HTML subset render.",
+      "kind": "library",
+      "name": "markdown",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "SQLite helpers over guest db_* builtins: open, exec, query, transactions.",
+      "kind": "library",
+      "name": "sqlite",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Assertion helpers and a small case runner for Zepa tests.",
+      "kind": "library",
+      "name": "test",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.12.0"
     }
   ],
   "schemaVersion": 1

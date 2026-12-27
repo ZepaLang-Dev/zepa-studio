@@ -2,7 +2,7 @@
   "$defs": {
     "packageEntry": {
       "additionalProperties": false,
-      "description": "One entry in the registry index. Do not add version, download-count, or popularity fields with values that cannot be verified from the linked repository.",
+      "description": "One entry in the Studio browse-mirror index. Registry library packages mirror the live zepa-packages registry (name, description, version and Zepa requirement verified there, installable with `zepa add <name>`); other entries list real repositories. Do not add download-count or popularity fields, or any value that cannot be verified from the live registry or the linked repository.",
       "properties": {
         "description": {
           "description": "One short, factual sentence describing what the package is. No marketing claims, no invented statistics.",
@@ -37,7 +37,7 @@
           ]
         },
         "name": {
-          "description": "Lowercase kebab-case package name: letters a-z, digits, and single hyphens between parts. Must match the repository name for official entries.",
+          "description": "Lowercase kebab-case package name: letters a-z, digits, and single hyphens between parts. For a package in the live zepa-packages registry this is the registry package name (for example csv), which need not match the repository name; for other official entries it matches the repository name.",
           "maxLength": 64,
           "minLength": 2,
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
@@ -54,7 +54,16 @@
           "type": "string"
         },
         "version": {
-          "description": "Optional version exactly as released in the repository. In V1 this is normally omitted or null; never invent a version number.",
+          "description": "Optional released version exactly as listed in the live zepa-packages registry (for example 0.1.0). Present together with `zepa` only for registry packages installable with `zepa add <name>`; omit or set to null otherwise. Never invent a version number.",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "zepa": {
+          "description": "Optional Zepa version requirement exactly as listed in the live zepa-packages registry (for example >=2.13.0). Present together with `version` only for registry packages installable with `zepa add <name>`; omit or set to null otherwise.",
+          "pattern": "^(>=|>|=|\\^|~)?\\d+\\.\\d+\\.\\d+$",
           "type": [
             "string",
             "null"
@@ -75,10 +84,10 @@
   "$id": "https://zepalang-dev.github.io/zepa-studio/registry/schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Schema for registry/index.json and for a single package manifest entry in the Zepa Studio static registry (V1).",
+  "description": "Schema for registry/index.json, the Zepa Studio browse mirror of the live zepa-packages registry plus starter, samples, SDK and tool repositories, and for a single package manifest entry.",
   "properties": {
     "generated": {
-      "description": "Human-readable note about how the index is maintained. In V1 the index is hand-maintained by pull request; there is no registry backend.",
+      "description": "Human-readable note about how the index is maintained. The Studio index is a hand-maintained browse mirror; the live registry itself is served from zepa-packages.",
       "type": "string"
     },
     "packages": {

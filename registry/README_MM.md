@@ -1,38 +1,44 @@
-# Zepa Package Registry (V1 static index)
+# Zepa Package Registry (Studio browse mirror)
 
 [English](README.md)
 
-ဒီ folder ထဲမှာ Zepa Studio V1 အတွက် Zepa package registry index ရှိပါတယ်။
+ဒီ folder ထဲမှာ Zepa package registry အတွက် Zepa Studio browse-mirror
+index ရှိပါတယ်။
 
-## V1 မှာ ဒါက ဘာလဲ
+## ဒါက ဘာလဲ
 
-- **Static index** တစ်ခုပါ။ လက်နဲ့ ထိန်းသိမ်းတဲ့ JSON file တစ်ခုဖြစ်တဲ့
-  [`index.json`](index.json) ထဲမှာ တကယ်ရှိတဲ့ Zepa repository တွေကို
-  စာရင်းပြုထားပါတယ်။
+- **Live package registry** ကို zepa-packages repository ကနေ ပေးထားပါတယ်:
+  https://zepalang-dev.github.io/zepa-packages/index.json — official
+  library package ၁၀ ခု (csv, datetime, env, http, json, jwt, log,
+  markdown, sqlite, test) ရှိပြီး တစ်ခုချင်းစီ version 0.1.0 ဖြစ်ပါတယ်။
+  Zepa CLI ဖြင့် install လုပ်နိုင်ပါတယ်: `zepa add <name>`
+  (ဥပမာ `zepa add csv`)။ CLI မှာ `zepa search` နဲ့ `zepa info` လည်း
+  ရှိပါတယ်။
+- **Browse mirror** တစ်ခုပါ။ လက်နဲ့ ထိန်းသိမ်းတဲ့ JSON file တစ်ခုဖြစ်တဲ့
+  [`index.json`](index.json) ထဲမှာ ထို registry package ၁၀ ခု (အမည်၊
+  ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
+  စစ်ဆေးထားပါတယ်) နဲ့အတူ starter၊ samples၊ SDK နဲ့ tool repository
+  ၉ ခု — စုစုပေါင်း entry ၁၉ ခု စာရင်းပြုထားပါတယ်။ Playground
+  စာမျက်နှာမှာ ရှာဖွေပြီး အမျိုးအစားဖြင့် စစ်ထုတ်ကြည့်ရှုနိုင်ပါတယ်။
 - **Schema** တစ်ခုပါ။ [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
   က index နဲ့ package entry တစ်ခုချင်းစီရဲ့ ပုံစံကို သတ်မှတ်ထားပါတယ်။
-- Official starter၊ samples နဲ့ package collection repository တွေကို
-  ရှာဖွေနိုင်တဲ့ နေရာတစ်ခုပါ။
 
-## အခုထိ မဟုတ်သေးတာတွေ
+## မဟုတ်တာတွေ
 
-- **Registry backend မရှိသေးပါ** — server မရှိ၊ database မရှိ၊ API မရှိပါ။
-- **Install command မရှိသေးပါ** — `zepa add` လို command မရှိသေးတဲ့အတွက်
-  ဒီနေရာကနေ အလိုအလျောက် install လုပ်လို့ မရသေးပါ။ Repository link ကို
-  ဖွင့်ပြီး အဲဒီ repository ရဲ့ ညွှန်ကြားချက်အတိုင်း လုပ်ပါ။
+- ဒီ folder သည် **registry ကိုယ်တိုင် မဟုတ်ပါ** — install လုပ်ခြင်းကို
+  CLI ကနေ အထက်ပါ live registry ဖြင့် လုပ်ပါတယ်။ Studio index က
+  ကြည့်ရှုရန်အတွက်သာ mirror လုပ်ထားသဖြင့် registry release အသစ်
+  ထွက်လျှင် pull request ဖြင့် update မလုပ်မီ နောက်ကျနိုင်ပါတယ်။
+- Starter၊ samples၊ SDK နဲ့ tool entry တွေကို `zepa add` ဖြင့် install
+  လုပ်၍ **မရပါ**။ Repository link ကို ဖွင့်ပြီး အဲဒီ repository ရဲ့
+  ညွှန်ကြားချက်အတိုင်း လုပ်ပါ။ `version` နဲ့ `zepa` နှစ်ခုလုံး ပါတဲ့
+  entry တွေသာ registry package ဖြစ်ပါတယ်။
 - **Download အရေအတွက်၊ rating၊ လူကြိုက်များမှု ကိန်းဂဏန်းတွေ မရှိပါ။**
-  V1 မှာ အဲဒါတွေကို မှတ်တမ်းမတင်ပါ။ Entry တွေထဲမှာ အဲဒီကိန်းဂဏန်းတွေကို
-  လုပ်ကြံထည့်ခွင့် မရှိပါ။
-- Version field ကို V1 မှာ မထည့်ပါ။ ဆက်စပ် repository ထဲမှာ တကယ်
-  ထုတ်ထားပြီး စစ်ဆေးလို့ ရတဲ့ version ရှိမှသာ ထည့်နိုင်ပါတယ်။
-
-Registry backend နဲ့ `zepa add` command က roadmap ထဲမှာ ရှိပါတယ်။
-[`../docs/ROADMAP.md`](../docs/ROADMAP.md) ကို ကြည့်ပါ။ ရက်စွဲ အတိအကျ
-ကတိမပေးထားပါ။
+  Entry တွေထဲမှာ အဲဒီကိန်းဂဏန်းတွေကို လုပ်ကြံထည့်ခွင့် မရှိပါ။
 
 ## လက်ရှိ entry များ
 
-Index ထဲမှာ လက်ရှိ official ZepaLang-Dev repository တွေပဲ ရှိပါတယ်။
+Index ထဲမှာ လက်ရှိ official entry ၁၉ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry library package ၁၀ ခု:
 
 | Name | Kind | Repository |
 | --- | --- | --- |
@@ -45,6 +51,22 @@ Index ထဲမှာ လက်ရှိ official ZepaLang-Dev repository တွ
 | `zepa-sdk-python` | library | https://github.com/ZepaLang-Dev/zepa-sdk-python |
 | `zepa-sdk-rust` | library | https://github.com/ZepaLang-Dev/zepa-sdk-rust |
 | `zepa-vscode-extension` | tool | https://github.com/ZepaLang-Dev/zepa-vscode-extension |
+
+Registry library package များ (repository က အားလုံးအတွက်
+https://github.com/ZepaLang-Dev/zepa-packages ဖြစ်ပါတယ်):
+
+| Name | Kind | Version | Zepa | Install |
+| --- | --- | --- | --- | --- |
+| `csv` | library | 0.1.0 | >=2.13.0 | `zepa add csv` |
+| `datetime` | library | 0.1.0 | >=2.13.0 | `zepa add datetime` |
+| `env` | library | 0.1.0 | >=2.13.0 | `zepa add env` |
+| `http` | library | 0.1.0 | >=2.13.0 | `zepa add http` |
+| `json` | library | 0.1.0 | >=2.12.0 | `zepa add json` |
+| `jwt` | library | 0.1.0 | >=2.13.0 | `zepa add jwt` |
+| `log` | library | 0.1.0 | >=2.12.0 | `zepa add log` |
+| `markdown` | library | 0.1.0 | >=2.13.0 | `zepa add markdown` |
+| `sqlite` | library | 0.1.0 | >=2.13.0 | `zepa add sqlite` |
+| `test` | library | 0.1.0 | >=2.12.0 | `zepa add test` |
 
 ## Entry တင်သွင်းနည်း
 
@@ -64,10 +86,14 @@ Entry တိုင်းမှာ [`schema.json`](schema.json) နဲ့ ကိ�
 | `kind` | `starter`၊ `samples`၊ `collection`၊ `library`၊ `tool` ထဲက တစ်ခု။ |
 | `official` | ZepaLang-Dev organization က ထိန်းသိမ်းတဲ့ repository တွေအတွက်သာ `true`။ Community entry တွေက `false` သုံးရပါမယ်။ |
 
-Optional field တွေ (`homepage`၊ `license`၊ `version`) ကို မထည့်ဘဲ
-ထားနိုင်ပါတယ်၊ ဒါမှမဟုတ် `null` ထားနိုင်ပါတယ်။ ဆက်စပ် repository ထဲမှာ
-စစ်ဆေးလို့ ရပြီး တကယ်မှန်တဲ့ တန်ဖိုးတွေပဲ ထည့်ပါ။ ဥပမာ `license`
-တန်ဖိုးက repository ကိုယ်တိုင် ဖော်ပြထားတဲ့ SPDX identifier ဖြစ်ရပါမယ်။
+Optional field တွေ (`homepage`၊ `license`) ကို မထည့်ဘဲ ထားနိုင်ပါတယ်၊
+ဒါမှမဟုတ် `null` ထားနိုင်ပါတယ်။ ဆက်စပ် repository ထဲမှာ စစ်ဆေးလို့
+ရပြီး တကယ်မှန်တဲ့ တန်ဖိုးတွေပဲ ထည့်ပါ။ ဥပမာ `license` တန်ဖိုးက
+repository ကိုယ်တိုင် ဖော်ပြထားတဲ့ SPDX identifier ဖြစ်ရပါမယ်။
+`version` နဲ့ `zepa` (Zepa version လိုအပ်ချက်၊ ဥပမာ `>=2.13.0`) ကို
+အတူတကွ ထည့်ရပြီး live zepa-packages registry ထဲမှာ တကယ်စာရင်းပါတဲ့
+package အတွက်သာ ထို live index က တန်ဖိုးအတိအကျဖြင့် ထည့်ရပါမယ်။
+၎င်းတို့ကပဲ card မှာ install hint ပြစေပါတယ်။
 
 ### နာမည်ပေးတဲ့ စည်းကမ်းများ
 
@@ -78,6 +104,9 @@ Optional field တွေ (`homepage`၊ `license`၊ `version`) ကို မထ
   မသုံးပါနဲ့။
 - နာမည်က index ထဲမှာ ရှိပြီးသား entry တစ်ခုရဲ့ နာမည်နဲ့ မထပ်ရပါ။
 - ကိုယ့် repository နာမည်နဲ့ တူတဲ့ နာမည်ကို ရွေးတာ ပိုကောင်းပါတယ်။
+  Registry package တွေက ခြွင်းချက်ဖြစ်ပါတယ်: ၎င်းတို့၏ နာမည်သည်
+  registry package နာမည် (ဥပမာ `csv`) ဖြစ်ပြီး repository က
+  zepa-packages ဖြစ်ပါတယ်။
 
 ### စစ်ဆေးတဲ့ စံနှုန်းများ
 
@@ -120,7 +149,7 @@ Index တစ်ခုလုံးရဲ့ ပုံစံ:
 ```json
 {
   "schemaVersion": 1,
-  "generated": "Hand-maintained in V1. ...",
+  "generated": "Hand-maintained browse mirror. ...",
   "packages": [
     {
       "name": "zepa-starter",

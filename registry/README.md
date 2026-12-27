@@ -1,35 +1,43 @@
-# Zepa Package Registry (V1 static index)
+# Zepa Package Registry (Studio browse mirror)
 
 [မြန်မာဘာသာ](README_MM.md)
 
-This folder holds the Zepa package registry index for Zepa Studio V1.
+This folder holds the Zepa Studio browse-mirror index of the Zepa package
+registry.
 
-## What this is in V1
+## What this is
 
-- A **static index**: one hand-maintained JSON file, [`index.json`](index.json),
-  listing real Zepa-related repositories.
+- The **live package registry** is served from the zepa-packages
+  repository: https://zepalang-dev.github.io/zepa-packages/index.json —
+  10 official library packages (csv, datetime, env, http, json, jwt, log,
+  markdown, sqlite, test), each at version 0.1.0. They install with the
+  Zepa CLI: `zepa add <name>` (for example `zepa add csv`); the CLI also
+  has `zepa search` and `zepa info`.
+- A **browse mirror**: one hand-maintained JSON file,
+  [`index.json`](index.json), listing those 10 registry packages (name,
+  description, version and Zepa requirement verified from the live index)
+  alongside 9 starter, samples, SDK and tool repositories — 19 entries in
+  total. The Playground page renders it with search and kind filters.
 - A **schema**: [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
   describing the index and each package manifest entry.
-- A place to discover official starter, samples, and package-collection
-  repositories.
 
-## What this is not (yet)
+## What this is not
 
-- There is **no registry backend** — no server, no database, no API.
-- There is **no install command** — there is no `zepa add` or equivalent yet,
-  so nothing here can be installed automatically. Open the repository link
-  and follow that repository's own instructions.
-- There are **no download counts, ratings, or popularity numbers**. V1 does
-  not track them, and entries must not invent them.
-- Version fields are omitted in V1 unless a version is really released in the
-  linked repository and can be verified there.
-
-A registry backend and a `zepa add` command are roadmap items; see
-[`../docs/ROADMAP.md`](../docs/ROADMAP.md). No dates are promised.
+- This folder is **not the registry itself** — installing happens through
+  the CLI against the live registry above; the Studio index only mirrors
+  it for browsing, so it can lag a new registry release until updated by
+  pull request.
+- Starter, samples, SDK and tool entries are **not installable** with
+  `zepa add`; open the repository link and follow that repository's own
+  instructions. Only entries carrying both `version` and `zepa` are
+  registry packages.
+- There are **no download counts, ratings, or popularity numbers**, and
+  entries must not invent them.
 
 ## Current entries
 
-The index currently lists only official ZepaLang-Dev repositories:
+The index currently lists 19 official entries — 9 repositories plus the
+10 live-registry library packages:
 
 | Name | Kind | Repository |
 | --- | --- | --- |
@@ -42,6 +50,22 @@ The index currently lists only official ZepaLang-Dev repositories:
 | `zepa-sdk-python` | library | https://github.com/ZepaLang-Dev/zepa-sdk-python |
 | `zepa-sdk-rust` | library | https://github.com/ZepaLang-Dev/zepa-sdk-rust |
 | `zepa-vscode-extension` | tool | https://github.com/ZepaLang-Dev/zepa-vscode-extension |
+
+Registry library packages (repository
+https://github.com/ZepaLang-Dev/zepa-packages for all of them):
+
+| Name | Kind | Version | Zepa | Install |
+| --- | --- | --- | --- | --- |
+| `csv` | library | 0.1.0 | >=2.13.0 | `zepa add csv` |
+| `datetime` | library | 0.1.0 | >=2.13.0 | `zepa add datetime` |
+| `env` | library | 0.1.0 | >=2.13.0 | `zepa add env` |
+| `http` | library | 0.1.0 | >=2.13.0 | `zepa add http` |
+| `json` | library | 0.1.0 | >=2.12.0 | `zepa add json` |
+| `jwt` | library | 0.1.0 | >=2.13.0 | `zepa add jwt` |
+| `log` | library | 0.1.0 | >=2.12.0 | `zepa add log` |
+| `markdown` | library | 0.1.0 | >=2.13.0 | `zepa add markdown` |
+| `sqlite` | library | 0.1.0 | >=2.13.0 | `zepa add sqlite` |
+| `test` | library | 0.1.0 | >=2.12.0 | `zepa add test` |
 
 ## Submitting an entry
 
@@ -60,10 +84,13 @@ Every entry must have all of these fields, matching [`schema.json`](schema.json)
 | `kind` | One of `starter`, `samples`, `collection`, `library`, `tool`. |
 | `official` | `true` only for repositories maintained by the ZepaLang-Dev organization; community entries use `false`. |
 
-Optional fields (`homepage`, `license`, `version`) may be omitted or set to
-`null`. Fill them only with values that are verifiably true in the linked
+Optional fields (`homepage`, `license`) may be omitted or set to `null`.
+Fill them only with values that are verifiably true in the linked
 repository — for example, a `license` value must be the SPDX identifier the
-repository itself states.
+repository itself states. `version` and `zepa` (the Zepa version
+requirement, for example `>=2.13.0`) are set together, only for a package
+actually listed in the live zepa-packages registry, with the exact values
+from that live index; they are what makes the card show an install hint.
 
 ### Naming rules
 
@@ -71,7 +98,9 @@ repository itself states.
 - A name must not impersonate an official project. Do not use names that
   suggest ZepaLang-Dev maintains your package when it does not.
 - A name must not already be taken by another entry in the index.
-- Prefer a name that matches your repository name.
+- Prefer a name that matches your repository name. Registry packages are
+  the exception: their name is the registry package name (for example
+  `csv`), while the repository is zepa-packages.
 
 ### Review criteria
 
@@ -111,7 +140,7 @@ The full index shape is:
 ```json
 {
   "schemaVersion": 1,
-  "generated": "Hand-maintained in V1. ...",
+  "generated": "Hand-maintained browse mirror. ...",
   "packages": [
     {
       "name": "zepa-starter",
