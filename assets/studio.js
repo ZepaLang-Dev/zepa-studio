@@ -57,7 +57,7 @@ const STRINGS = {
     packagesNav: "Packages",
     registryTitle: "Packages",
     registryNote:
-      "This is a static index file — there is no registry backend and no install command yet. Open a repository link and follow that repository's own instructions.",
+      "The package registry is live: the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those.",
     registrySearchLabel: "Search packages",
     registrySearchPlaceholder: "Search by name or description",
     registryKindsAria: "Filter by kind",
@@ -70,6 +70,10 @@ const STRINGS = {
       tool: "Tool",
     },
     registryOfficial: "Official",
+    registryVersion: (version, zepa) => `v${version} · Zepa ${zepa}`,
+    registryCopyInstall: "Copy",
+    registryCopyInstallAria: (command) => `Copy install command: ${command}`,
+    registryCopiedInstall: "Copied",
     registryLoading: "Loading packages…",
     registryError:
       "Could not load the package index. Check your connection and try again.",
@@ -112,6 +116,8 @@ const STRINGS = {
     errorLine: (n) => `Error (line ${n})`,
     copiedCode: "Code copied.",
     copiedLink: "Share link copied.",
+    copiedInstall: "Install command copied.",
+    copyInstallFailed: "Copy failed — select the install command and copy it manually.",
     copyFailed: "Copy failed — select the code and copy it manually.",
     copyLinkFailed: "Copy failed — the share link is in the address bar; copy it from there.",
     sharedLoaded: "Loaded code from the share link. Press Run.",
@@ -156,7 +162,7 @@ const STRINGS = {
     packagesNav: "Package များ",
     registryTitle: "Package များ",
     registryNote:
-      "ဒါသည် static index ဖိုင်တစ်ခုသာ ဖြစ်ပါသည် — registry backend မရှိသေးသလို install command လည်း မရှိသေးပါ။ Repository လင့်ခ်ကို ဖွင့်ပြီး ထို repository ၏ ညွှန်ကြားချက်များအတိုင်း လုပ်ဆောင်ပါ။",
+      "Package registry ကို ဖွင့်ထားပါပြီ — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။",
     registrySearchLabel: "Package ရှာပါ",
     registrySearchPlaceholder: "အမည် သို့မဟုတ် ဖော်ပြချက်ဖြင့် ရှာပါ",
     registryKindsAria: "အမျိုးအစားဖြင့် စစ်ပါ",
@@ -169,6 +175,10 @@ const STRINGS = {
       tool: "ကိရိယာ",
     },
     registryOfficial: "တရားဝင်",
+    registryVersion: (version, zepa) => `v${version} · Zepa ${zepa}`,
+    registryCopyInstall: "ကူးပါ",
+    registryCopyInstallAria: (command) => `Install command ကို ကူးပါ: ${command}`,
+    registryCopiedInstall: "ကူးပြီးပါပြီ",
     registryLoading: "Package များကို ဖွင့်နေပါသည်…",
     registryError:
       "Package index ကို ဖွင့်၍ မရပါ။ Internet ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
@@ -209,6 +219,8 @@ const STRINGS = {
     errorLine: (n) => `အမှား (စာကြောင်း ${n})`,
     copiedCode: "ကုဒ်ကို ကူးယူပြီးပါပြီ။",
     copiedLink: "မျှဝေရန် လင့်ခ်ကို ကူးယူပြီးပါပြီ။",
+    copiedInstall: "Install command ကို ကူးယူပြီးပါပြီ။",
+    copyInstallFailed: "ကူးယူ၍ မရပါ။ Install command ကို ရွေးပြီး ကိုယ်တိုင် ကူးယူပါ။",
     copyFailed: "ကူးယူ၍ မရပါ။ ကုဒ်ကို ရွေးပြီး ကိုယ်တိုင် ကူးယူပါ။",
     copyLinkFailed: "ကူးယူ၍ မရပါ။ မျှဝေလင့်ခ်သည် address bar တွင် ရှိပါသည်။ ထိုနေရာမှ ကူးယူပါ။",
     sharedLoaded: "မျှဝေလင့်ခ်မှ ကုဒ်ကို ဖွင့်ထားပါသည်။ Run နှိပ်ပါ။",
@@ -568,8 +580,10 @@ document.getElementById("clearBtn").addEventListener("click", () => resetResult(
 // --- Copy / share / download ----------------------------------------------------
 
 async function copyText(text, successKey, failureKey = "copyFailed") {
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
+    copied = true;
     statusKey = successKey;
   } catch {
     // Fallback for browsers/contexts without the async clipboard API.
@@ -579,7 +593,6 @@ async function copyText(text, successKey, failureKey = "copyFailed") {
     helper.style.opacity = "0";
     document.body.appendChild(helper);
     helper.select();
-    let copied = false;
     try {
       copied = document.execCommand("copy");
     } catch {
@@ -589,6 +602,7 @@ async function copyText(text, successKey, failureKey = "copyFailed") {
     statusKey = copied ? successKey : failureKey;
   }
   renderStatus();
+  return copied;
 }
 
 document.getElementById("copyCodeBtn").addEventListener("click", () => {
@@ -617,11 +631,14 @@ document.getElementById("downloadBtn").addEventListener("click", download);
 
 // --- Registry browse --------------------------------------------------------------
 //
-// Fetches the static registry/index.json next to this page. It is a plain
-// file, not a backend: no install command exists yet, and cards show only
-// name / description / kind / official / repository (registry.mjs strips
-// anything else). All index text is inserted with textContent, never
-// innerHTML, because the index is edited by pull request.
+// Fetches registry/index.json next to this page: a hand-maintained browse
+// mirror of the live zepa-packages registry (whose library packages
+// install with `zepa add <name>`) plus starter/samples/SDK/tool
+// repositories. Cards show name / description / kind / official /
+// repository, and version + install hint for registry packages only
+// (registry.mjs strips anything else). All index text is inserted with
+// textContent, never innerHTML, because the index is edited by pull
+// request.
 
 let registry = { status: "loading", packages: [] }; // loading | ready | error
 let registryKind = "all";
@@ -685,6 +702,38 @@ function packageCard(pkg) {
   desc.className = "package-desc";
   desc.textContent = card.description;
   article.appendChild(desc);
+
+  // Live-registry packages only: version + Zepa requirement and the
+  // `zepa add <name>` install hint with a copy button. Starter, samples,
+  // SDK and tool entries have no installCommand and show neither.
+  if (card.installCommand) {
+    const meta = document.createElement("p");
+    meta.className = "package-meta";
+    meta.textContent = t().registryVersion(card.version, card.zepa);
+    article.appendChild(meta);
+
+    const install = document.createElement("div");
+    install.className = "package-install";
+    const command = document.createElement("code");
+    command.className = "package-install-command";
+    command.textContent = card.installCommand;
+    install.appendChild(command);
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.className = "btn btn-small package-install-copy";
+    copyBtn.textContent = t().registryCopyInstall;
+    copyBtn.setAttribute("aria-label", t().registryCopyInstallAria(card.installCommand));
+    copyBtn.addEventListener("click", async () => {
+      const copied = await copyText(card.installCommand, "copiedInstall", "copyInstallFailed");
+      if (!copied) return;
+      copyBtn.textContent = t().registryCopiedInstall;
+      window.setTimeout(() => {
+        copyBtn.textContent = t().registryCopyInstall;
+      }, 2000);
+    });
+    install.appendChild(copyBtn);
+    article.appendChild(install);
+  }
 
   const link = document.createElement("a");
   link.className = "package-repo";

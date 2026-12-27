@@ -1,17 +1,23 @@
 // Zepa Studio registry browse — pure logic only (no DOM, no fetch).
 //
-// The registry is a static index (registry/index.json), hand-maintained by
-// pull request. There is no registry backend and no install command yet,
-// and entries carry only name / description / kind / official / repository.
-// Anything else in an entry (downloads, stars, versions, ...) is stripped
-// here so the UI can never display a number nobody verified. Malformed
-// entries are dropped and counted, never repaired into something plausible.
+// The Studio index (registry/index.json) is a hand-maintained browse
+// mirror: the live package registry is served from zepa-packages
+// (https://zepalang-dev.github.io/zepa-packages/index.json) and its
+// library packages install with `zepa add <name>` in the Zepa CLI.
+// Entries carry name / description / kind / official / repository, plus
+// version + zepa requirement for those registry packages only (verified
+// from the live index). Anything else in an entry (downloads, stars, ...)
+// is stripped here so the UI can never display a number nobody verified.
+// Malformed entries are dropped and counted, never repaired into
+// something plausible.
 
 export const PACKAGE_KINDS = ["starter", "samples", "collection", "library", "tool"];
 
 // Same rules as registry/schema.json.
 const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const REPOSITORY_PATTERN = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
+const ZEPA_REQUIREMENT_PATTERN = /^(>=|>|=|\^|~)?\d+\.\d+\.\d+$/;
 
 function cleanText(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -33,13 +39,24 @@ export function normalizePackage(entry) {
   // The pattern alone would allow a ".git" suffix (dots are legal in repo
   // names); the schema forbids it, so reject it explicitly.
   if (!REPOSITORY_PATTERN.test(repository) || repository.endsWith(".git")) return null;
-  return {
+  const pkg = {
     name,
     description,
     kind,
     official: entry.official === true,
     repository,
   };
+  // version + zepa requirement travel as a pair and mark a package in the
+  // live registry, installable with `zepa add <name>`. A lone or malformed
+  // value is stripped (the entry stays browsable) so a starter/SDK/tool
+  // entry can never gain a version or install hint it does not have.
+  const version = cleanText(entry.version);
+  const zepa = cleanText(entry.zepa);
+  if (VERSION_PATTERN.test(version) && ZEPA_REQUIREMENT_PATTERN.test(zepa)) {
+    pkg.version = version;
+    pkg.zepa = zepa;
+  }
+  return pkg;
 }
 
 // Parsed registry/index.json -> { packages, invalidCount }.
@@ -91,9 +108,14 @@ export function filterPackages(packages, { query = "", kind = "all" } = {}) {
 }
 
 // Render-data for one card: exactly the fields the card may show, plus the
-// short owner/repo label derived from the repository URL. No other entry
-// field can leak through, even if the index gains one later.
+// short owner/repo label derived from the repository URL. version, zepa
+// and installCommand are non-null only for live-registry packages (the
+// version + zepa pair from normalizePackage); starter, samples, SDK and
+// tool entries get nulls and therefore no version or install hint. No
+// other entry field can leak through, even if the index gains one later.
 export function cardData(pkg) {
+  const normalized = normalizePackage(pkg);
+  const installable = normalized !== null && normalized.version !== undefined;
   return {
     name: pkg.name,
     description: pkg.description,
@@ -101,5 +123,8 @@ export function cardData(pkg) {
     official: pkg.official === true,
     repository: pkg.repository,
     repoLabel: pkg.repository.replace("https://github.com/", ""),
+    version: installable ? normalized.version : null,
+    zepa: installable ? normalized.zepa : null,
+    installCommand: installable ? `zepa add ${normalized.name}` : null,
   };
 }

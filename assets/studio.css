@@ -705,6 +705,33 @@ a.btn svg {
   font-size: 0.93rem;
   flex: 1;
 }
+.package-meta {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.package-install {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.package-install-command {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+}
+.package-install-copy {
+  flex: none;
+}
 .package-repo {
   display: inline-flex;
   align-items: center;
