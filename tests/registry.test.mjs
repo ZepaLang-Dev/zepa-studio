@@ -1,7 +1,9 @@
-// Registry browse logic: parsing the static index, dropping malformed
-// entries, search/kind filtering, and the exact fields a card may show.
-// The index must never surface invented downloads/versions/stars, so
-// several tests pin that extra fields are stripped, not displayed.
+// Registry browse logic: parsing the browse-mirror index, dropping
+// malformed entries, search/kind filtering, and the exact fields a card
+// may show. The index must never surface invented downloads/stars, and a
+// version + install hint may appear only for live-registry packages
+// (version + zepa requirement pair), so several tests pin that extra or
+// lone fields are stripped, not displayed.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -43,9 +45,18 @@ const LIBRARY = {
   official: false,
   repository: "https://github.com/example/mm-text",
 };
+const REGISTRY_PKG = {
+  name: "csv",
+  description: "RFC 4180 CSV parse/write, header maps, quoted cells. Text in, rows out.",
+  kind: "library",
+  official: true,
+  repository: "https://github.com/ZepaLang-Dev/zepa-packages",
+  version: "0.1.0",
+  zepa: ">=2.13.0",
+};
 const ALL = [STARTER, SAMPLES, COLLECTION, LIBRARY];
 
-test("the real registry/index.json parses to exactly the 9 official packages", () => {
+test("the real registry/index.json parses to exactly the 19 official entries", () => {
   const data = JSON.parse(
     readFileSync(new URL("../registry/index.json", import.meta.url), "utf8"),
   );
@@ -63,10 +74,23 @@ test("the real registry/index.json parses to exactly the 9 official packages", (
       ["zepa-sdk-python", "library", true],
       ["zepa-sdk-rust", "library", true],
       ["zepa-vscode-extension", "tool", true],
+      ["csv", "library", true],
+      ["datetime", "library", true],
+      ["env", "library", true],
+      ["http", "library", true],
+      ["json", "library", true],
+      ["jwt", "library", true],
+      ["log", "library", true],
+      ["markdown", "library", true],
+      ["sqlite", "library", true],
+      ["test", "library", true],
     ],
   );
-  // No invented popularity/version data may ride along into the UI.
-  for (const pkg of packages) {
+  // The first 9 (starter/samples/collection/tools/SDKs) carry no version
+  // data; the 10 live-registry packages carry exactly the version + Zepa
+  // requirement mirrored from zepa-packages, and nothing else may ride
+  // along into the UI (no invented popularity data).
+  for (const pkg of packages.slice(0, 9)) {
     assert.deepEqual(Object.keys(pkg).sort(), [
       "description",
       "kind",
@@ -74,6 +98,40 @@ test("the real registry/index.json parses to exactly the 9 official packages", (
       "official",
       "repository",
     ]);
+    assert.equal(cardData(pkg).installCommand, null, pkg.name);
+    assert.equal(cardData(pkg).version, null, pkg.name);
+  }
+  assert.deepEqual(
+    packages.slice(9).map((p) => [p.name, p.version, p.zepa, p.repository]),
+    [
+      ["csv", "0.1.0", ">=2.13.0"],
+      ["datetime", "0.1.0", ">=2.13.0"],
+      ["env", "0.1.0", ">=2.13.0"],
+      ["http", "0.1.0", ">=2.13.0"],
+      ["json", "0.1.0", ">=2.12.0"],
+      ["jwt", "0.1.0", ">=2.13.0"],
+      ["log", "0.1.0", ">=2.12.0"],
+      ["markdown", "0.1.0", ">=2.13.0"],
+      ["sqlite", "0.1.0", ">=2.13.0"],
+      ["test", "0.1.0", ">=2.12.0"],
+    ].map(([name, version, zepa]) => [
+      name,
+      version,
+      zepa,
+      "https://github.com/ZepaLang-Dev/zepa-packages",
+    ]),
+  );
+  for (const pkg of packages.slice(9)) {
+    assert.deepEqual(Object.keys(pkg).sort(), [
+      "description",
+      "kind",
+      "name",
+      "official",
+      "repository",
+      "version",
+      "zepa",
+    ]);
+    assert.equal(cardData(pkg).installCommand, `zepa add ${pkg.name}`);
   }
 });
 
@@ -141,12 +199,11 @@ test("normalizePackage trims text and only boolean true counts as official", () 
   assert.equal(normalizePackage(STARTER).official, true);
 });
 
-test("extra fields (downloads, stars, version) are stripped, never carried", () => {
+test("extra fields (downloads, stars) are stripped, never carried", () => {
   const pkg = normalizePackage({
     ...STARTER,
     downloads: 123456,
     stars: 999,
-    version: "9.9.9",
     homepage: "https://example.com",
   });
   assert.deepEqual(Object.keys(pkg).sort(), [
@@ -156,6 +213,40 @@ test("extra fields (downloads, stars, version) are stripped, never carried", () 
     "official",
     "repository",
   ]);
+});
+
+test("version + zepa pair is kept only together and only when well-formed", () => {
+  const kept = normalizePackage({ ...REGISTRY_PKG, downloads: 5, stars: 5 });
+  assert.equal(kept.version, "0.1.0");
+  assert.equal(kept.zepa, ">=2.13.0");
+  assert.deepEqual(Object.keys(kept).sort(), [
+    "description",
+    "kind",
+    "name",
+    "official",
+    "repository",
+    "version",
+    "zepa",
+  ]);
+  // A lone or malformed value must not give a non-registry entry (starter,
+  // SDK, tool) a version or an install hint.
+  const stripped = [
+    { ...STARTER, version: "9.9.9" },
+    { ...STARTER, zepa: ">=2.13.0" },
+    { ...REGISTRY_PKG, version: "latest" },
+    { ...REGISTRY_PKG, version: "0.1" },
+    { ...REGISTRY_PKG, zepa: "any" },
+    { ...REGISTRY_PKG, zepa: ">=2.13" },
+    { ...REGISTRY_PKG, version: 1, zepa: null },
+  ];
+  for (const entry of stripped) {
+    const pkg = normalizePackage(entry);
+    assert.notEqual(pkg, null, JSON.stringify(entry));
+    assert.equal(pkg.version, undefined, JSON.stringify(entry));
+    assert.equal(pkg.zepa, undefined, JSON.stringify(entry));
+    assert.equal(cardData(entry).installCommand, null, JSON.stringify(entry));
+    assert.equal(cardData(entry).version, null, JSON.stringify(entry));
+  }
 });
 
 test("listKinds returns only present kinds, in schema enum order", () => {
@@ -204,15 +295,36 @@ test("cardData exposes exactly the card fields plus the owner/repo label", () =>
     official: true,
     repository: "https://github.com/ZepaLang-Dev/zepa-starter",
     repoLabel: "ZepaLang-Dev/zepa-starter",
+    version: null,
+    zepa: null,
+    installCommand: null,
   });
   const card = cardData({ ...LIBRARY, downloads: 5, stars: 5, version: "1.0.0" });
   assert.deepEqual(Object.keys(card).sort(), [
     "description",
+    "installCommand",
     "kind",
     "name",
     "official",
     "repoLabel",
     "repository",
+    "version",
+    "zepa",
   ]);
   assert.equal(card.official, false);
+  assert.equal(card.installCommand, null);
+});
+
+test("cardData gives registry packages version, requirement and install hint", () => {
+  assert.deepEqual(cardData(REGISTRY_PKG), {
+    name: "csv",
+    description: REGISTRY_PKG.description,
+    kind: "library",
+    official: true,
+    repository: "https://github.com/ZepaLang-Dev/zepa-packages",
+    repoLabel: "ZepaLang-Dev/zepa-packages",
+    version: "0.1.0",
+    zepa: ">=2.13.0",
+    installCommand: "zepa add csv",
+  });
 });
