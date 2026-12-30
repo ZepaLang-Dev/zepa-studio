@@ -4,7 +4,7 @@ Drafts only — nothing here has been posted. Pick one variant, copy the block,
 post it. Facts are limited to what is verified: WASM Playground live (WASM v2.14), real
 evaluator in the browser, subset-preview fallback if the WASM bundle fails to
 load, 18 examples, 5-second Worker timeout, `zepa new --template
-hello|cli|api|library|web`, registry index (88 entries; web 0.2.0; install with `zepa add`),
+hello|cli|api|library`, registry index (88 entries; web 0.2.0; install with `zepa add`),
 test suite including WASM parity checks passing 114/114. No user counts or
 other stats are claimed.
 
@@ -143,7 +143,7 @@ Try it: https://zepalang-dev.github.io/zepa-studio/
 the WASM bundle can't load, the page falls back to a subset preview and
 says so in the banner.
 
-Also landed: `zepa new --template hello|cli|api|library|web` for starting a
+Also landed: `zepa new --template hello|cli|api|library` for starting a
 project from a template. The package registry is a static index for now —
 install with `zepa add` (88 entries; web 0.2.0).
 
@@ -168,7 +168,7 @@ evaluator [review] ဖြစ်ပြီး ဘာမှ တပ်ဆင်စ�
 ပြန်သွားပြီး banner [review] မှာ အဲဒီအတိုင်း ပြပါတယ်။
 
 Template [review] ကနေ project စဖို့ `zepa new --template
-hello|cli|api|library|web` လည်း ရပါပြီ။ Package registry [review] က
+hello|cli|api|library` လည်း ရပါပြီ။ Package registry [review] က
 လောလောဆယ် static index [review] သာ ဖြစ်ပြီး install command
 မရှိသေးပါ။
 
