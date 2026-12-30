@@ -19,7 +19,7 @@ env:
   ZEPA_WASM_CRATE: native/wasm
   # Optional override; empty means "read the wasm-bindgen version from
   # the zepa repository's Cargo.lock" (the CLI must match the library).
-  ZEPA_WASM_BINDGEN_VERSION:  ""
+  ZEPA_WASM_BINDGEN_VERSION:  "0.2.100"
 
 jobs:
   test:
