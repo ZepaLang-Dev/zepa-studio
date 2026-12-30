@@ -1,0 +1,1405 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index ab4af5f..aa3a9a6 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -7,19 +7,16 @@ on:
+ permissions:
+   contents: read
+ 
+-# WASM parity job settings. NOTE: native/wasm lands on hidecard/zepa master with the WASM batch
+-# (base cedaa1973ab9453c2952f37d817fda99a2280cc7); until then this job
+-# fails at the crate build. After it lands, pin ZEPA_REF to that commit
+-# SHA of hidecard/zepa that carries the WASM crate, and confirm
+-# ZEPA_WASM_CRATE is that crate's path in the zepa repository. Keep these
+-# values in sync with .github/workflows/pages.yml.
++# WASM parity job settings. ZEPA_REF pins the hidecard/zepa release the
++# Playground evaluator is built from (v2.14.0, resynced 2026-12-30).
++# Keep these values in sync with .github/workflows/pages.yml.
+ env:
+   ZEPA_REPO: hidecard/zepa
+-  ZEPA_REF: 5535c62dcc074c2bd56c39a8b635effbc9cf1406
++  ZEPA_REF: v2.14.0
+   ZEPA_WASM_CRATE: native/wasm
+   # Optional override; empty means "read the wasm-bindgen version from
+   # the zepa repository's Cargo.lock" (the CLI must match the library).
+-  ZEPA_WASM_BINDGEN_VERSION: "0.2.100"
++  ZEPA_WASM_BINDGEN_VERSION: ""
+ 
+ jobs:
+   test:
+diff --git a/.github/workflows/pages.yml b/.github/workflows/pages.yml
+index 1f5337c..80795a2 100644
+--- a/.github/workflows/pages.yml
++++ b/.github/workflows/pages.yml
+@@ -24,18 +24,15 @@ concurrency:
+ # under a WASM label; the page itself still falls back honestly if the
+ # bundle cannot load in a visitor's browser.
+ #
+-# NOTE: native/wasm lands on hidecard/zepa master with the WASM batch
+-# (base cedaa1973ab9453c2952f37d817fda99a2280cc7); until then this job
+-# fails at the crate build. After it lands, pin ZEPA_REF to that commit SHA of hidecard/zepa that
+-# carries the WASM crate, and confirm ZEPA_WASM_CRATE is that crate's
+-# path in the zepa repository. Until then this tracks master.
++# ZEPA_REF pins the hidecard/zepa release the Playground evaluator is
++# built from (v2.14.0, resynced 2026-12-30). Keep in sync with ci.yml.
+ env:
+   ZEPA_REPO: hidecard/zepa
+-  ZEPA_REF: 5535c62dcc074c2bd56c39a8b635effbc9cf1406
++  ZEPA_REF: v2.14.0
+   ZEPA_WASM_CRATE: native/wasm
+   # Optional override; empty means "read the wasm-bindgen version from
+   # the zepa repository's Cargo.lock" (the CLI must match the library).
+-  ZEPA_WASM_BINDGEN_VERSION: "0.2.100"
++  ZEPA_WASM_BINDGEN_VERSION: ""
+ 
+ jobs:
+   deploy:
+@@ -184,6 +181,19 @@ jobs:
+           echo "After:  $(stat -c%s "$bundle") bytes raw, $(gzip -9 -c "$bundle" | wc -c) bytes gzip"
+       # --- End WASM build ---
+ 
++      # Gate the deploy on the same required-WASM parity suite CI runs,
++      # so a broken evaluator build can never reach the live page.
++      - name: Set up Node.js 20
++        uses: actions/setup-node@v4
++        with:
++          node-version: 20
++
++      - name: Run tests with WASM parity required
++        working-directory: studio
++        env:
++          ZEPA_REQUIRE_WASM: "1"
++        run: npm test
++
+       - name: Set up GitHub Pages
+         uses: actions/configure-pages@v5
+ 
+diff --git a/README.md b/README.md
+index 3395ec9..c85390e 100644
+--- a/README.md
++++ b/README.md
+@@ -5,19 +5,22 @@
+ Zepa Studio is the home for trying **Zepa** (`.zp`) in your browser, starting
+ new Zepa projects from templates, and discovering Zepa packages.
+ 
+-> **Status (2026-12-25) — WASM Playground live**
++> **Status (2026-12-30) — WASM Playground live, registry mirror resynced**
+ >
+ > The browser Playground runs the **real Zepa evaluator compiled to
+ > WebAssembly** (badge: "WASM compiler") at
+-> https://zepalang-dev.github.io/zepa-studio/ — CI parity 114/114.
++> https://zepalang-dev.github.io/zepa-studio/.
+ > Programs run in a Web Worker with a 5-second time limit. If the WASM
+ > bundle fails to load, the page falls back to — and labels itself — the
+-> subset preview evaluator. `zepa new --template hello|cli|api|library`
+-> is in the CLI. The package registry is live
+-> (https://zepalang-dev.github.io/zepa-packages/index.json): 10 official
+-> library packages at 0.1.0 install with `zepa add <name>`; the
+-> Playground Packages section is a browse mirror of that registry plus
+-> starter, samples, SDK and tool repositories (19 entries).
++> subset preview evaluator. The WASM bundle is built by CI/Pages from
++> the pinned Zepa **v2.14.0** ref (see `.github/workflows/`); it is
++> never committed to this repository. `zepa new --template
++> hello|cli|api|library` is in the CLI. The package registry is live
++> (https://zepalang-dev.github.io/zepa-packages/index.json): **79
++> official packages** (web 0.2.0, the other 78 at 0.1.0; signing
++> pending) install with `zepa add <name>`; the Playground Packages
++> section is a browse mirror of all 79 plus 9 starter, samples, SDK
++> and tool repositories (88 entries).
+ >
+ > For the real language, see https://github.com/hidecard/zepa
+ 
+@@ -44,12 +47,12 @@ new Zepa projects from templates, and discovering Zepa packages.
+   `zepa new --template hello|cli|api|library` is also in the Zepa CLI; the
+   CLI command is specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
+ - **Package registry** — the live registry
+-  (https://zepalang-dev.github.io/zepa-packages/index.json) lists 10
+-  official library packages (csv, datetime, env, http, json, jwt, log,
+-  markdown, sqlite, test; all 0.1.0) that install with the Zepa CLI:
+-  `zepa add <name>`. [`registry/`](registry/) holds a hand-maintained
+-  browse mirror of that registry plus 9 starter, samples, SDK and tool
+-  repositories (19 entries), browsable (search + kind filter) on the
++  (https://zepalang-dev.github.io/zepa-packages/index.json) lists 79
++  official packages (web 0.2.0, the other 78 at 0.1.0; signing
++  pending) that install with the Zepa CLI: `zepa add <name>`.
++  [`registry/`](registry/) holds a hand-maintained browse mirror of
++  all 79 plus 9 starter, samples, SDK and tool repositories (88
++  entries), browsable (search + kind filter) on the
+   Playground page, with version and install hint on registry-package
+   cards; see [`registry/README.md`](registry/README.md).
+ 
+@@ -113,7 +116,7 @@ Dark mode follows the visitor's system setting, as on the normal page.
+ | `index.html`, `assets/` | The Playground web page (WASM loader with subset-preview fallback, examples, share link). The built bundle in `assets/wasm/` is produced by CI and never committed. |
+ | `templates/` | Project templates for new Zepa projects. |
+ | `tools/` | `zepa-new.mjs`, the stopgap project generator. |
+-| `registry/` | Browse-mirror package registry index (19 entries), schema, and submission guide. |
++| `registry/` | Browse-mirror package registry index (88 entries: 79 registry packages + 9 repositories), schema, and submission guide. |
+ | `docs/` | Roadmap and the `zepa new` CLI specification. |
+ | `tests/` | Node test suite (`npm test`), including the WASM parity harness. |
+ | `.github/workflows/` | CI and GitHub Pages deployment. |
+diff --git a/README_MM.md b/README_MM.md
+index 40fca2b..db73a92 100644
+--- a/README_MM.md
++++ b/README_MM.md
+@@ -6,7 +6,7 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ 
+ [review] တွေကနေ Zepa project အသစ် စဖို့နဲ့ Zepa package တွေ ရှာဖွေဖို့
+ နေရာပါ။
+ 
+-> **အခြေအနေ (2026-12-25) — WASM Playground [review] ဖွင့်ထားပါပြီ**
++> **အခြေအနေ (2026-12-30) — WASM Playground [review] ဖွင့်ထားပါပြီ၊ registry mirror resync လုပ်ပြီး**
+ >
+ > Browser Playground မှာ Run နှိပ်လိုက်ရင် **WebAssembly အဖြစ်
+ > ပြောင်းထားတဲ့ တကယ့် Zepa evaluator [review]** ကို browser ထဲမှာပဲ
+@@ -19,12 +19,13 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ 
+ > အစစ်လို့ မပြောပါ။
+ >
+ > `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
++> WASM bundle ကို CI/Pages က Zepa **v2.14.0** pin မှ ဆောက်ပါတယ်။
+ > Package registry ကို ဖွင့်ထားပါပြီ
+ > (https://zepalang-dev.github.io/zepa-packages/index.json): official
+-> library package ၁၀ ခု (0.1.0) ကို `zepa add <name>` ဖြင့် install
+-> လုပ်နိုင်ပါတယ်။ Playground ရဲ့ Packages အပိုင်းသည် ထို registry ကို
+-> ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နဲ့ tool
+-> repository များလည်း ပါဝင်ပါတယ် (entry ၁၉ ခု)။
++> package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ကို `zepa add <name>`
++> ဖြင့် install လုပ်နိုင်ပါတယ်။ Playground ရဲ့ Packages အပိုင်းသည်
++> ထို ၇၉ ခုလုံးကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK
++> နဲ့ tool repository ၉ ခုလည်း ပါဝင်ပါတယ် (entry ၈၈ ခု)။
+ >
+ > ကြေညာချက်: https://github.com/hidecard/zepa/discussions/48
+ >
+@@ -68,11 +69,11 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ 
+   [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ ကြည့်နိုင်ပါတယ်။
+ - **Package registry** — live registry
+   (https://zepalang-dev.github.io/zepa-packages/index.json) မှာ official
+-  library package ၁၀ ခု (csv, datetime, env, http, json, jwt, log,
+-  markdown, sqlite, test; အားလုံး 0.1.0) ရှိပြီး Zepa CLI ဖြင့် install
+-  လုပ်နိုင်ပါတယ်: `zepa add <name>`။ [`registry/`](registry/) ထဲမှာ ထို
+-  registry ကို လက်နဲ့ ထိန်းသိမ်းတဲ့ browse mirror နဲ့အတူ starter၊
+-  samples၊ SDK နဲ့ tool repository ၉ ခု (entry ၁၉ ခု) ရှိပါတယ်။
++  package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ရှိပြီး Zepa CLI ဖြင့်
++  install လုပ်နိုင်ပါတယ်: `zepa add <name>`။ [`registry/`](registry/)
++  ထဲမှာ ထို ၇၉ ခုလုံးကို လက်နဲ့ ထိန်းသိမ်းတဲ့ browse mirror နဲ့အတူ
++  starter၊ samples၊ SDK နဲ့ tool repository ၉ ခု (entry ၈၈ ခု)
++  ရှိပါတယ်။
+   Playground စာမျက်နှာမှာ ရှာဖွေပြီး ကြည့်ရှုနိုင်ပြီး registry package
+   card တွေမှာ version နဲ့ install hint ပြပါတယ်။
+   [`registry/README_MM.md`](registry/README_MM.md) ကို ကြည့်ပါ။
+@@ -115,7 +116,7 @@ npm test
+ | `index.html`, `assets/` | Playground web page (WASM loader [review]၊ အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု fallback [review]၊ ဥပမာများ၊ မျှဝေလင့်ခ်၊ embed mode [review])။ `assets/wasm/` ထဲက bundle ကို CI က ဆောက်ပြီး commit မလုပ်ပါ။ |
+ | `templates/` | Zepa project အသစ်တွေအတွက် project template များ။ |
+ | `tools/` | `zepa-new.mjs` — ယာယီ project generator။ |
+-| `registry/` | Browse-mirror package registry index (entry ၁၉ ခု)၊ schema နဲ့ တင်သွင်းနည်း လမ်းညွှန်။ |
++| `registry/` | Browse-mirror package registry index (entry ၈၈ ခု: registry package ၇၉ + repository ၉)၊ schema နဲ့ တင်သွင်းနည်း လမ်းညွှန်။ |
+ | `docs/` | Roadmap၊ `zepa new` CLI specification နဲ့ မြန်မာဘာသာ စစ်ဆေးရန် စာရင်း။ |
+ | `tests/` | Node test suite (`npm test`)၊ WASM တူညီမှု စစ်ဆေးချက်များ အပါအဝင်။ |
+ | `.github/workflows/` | CI နဲ့ GitHub Pages deployment။ |
+diff --git a/assets/studio.js b/assets/studio.js
+index 5927d28..b4271fb 100644
+--- a/assets/studio.js
++++ b/assets/studio.js
+@@ -99,7 +99,7 @@ const STRINGS = {
+     limitCompiler:
+       "This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.",
+     limitSyntax:
+-      "class, import, try and other syntax outside the subset (elif is master/v2.13.0; Studio WASM rebuild pending) stop with a line-numbered error. Nothing is faked.",
++      "class, import, try, elif and other syntax outside the subset stop with a line-numbered error in this preview. Nothing is faked.",
+     limitTypes:
+       "Type annotations such as list<number> are read but not checked in this preview.",
+     limitCaps:
+diff --git a/docs/ROADMAP.md b/docs/ROADMAP.md
+index 8cb3211..d126dee 100644
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -5,14 +5,17 @@ direction, not a schedule: **no dates are promised**, and the order may
+ change. Nothing here should be described as existing until it has shipped
+ and been verified.
+ 
+-Today (2026-12-25): WASM Playground **live** (real evaluator, subset
++Today (2026-12-30): WASM Playground **live** (real evaluator, subset
+ fallback), `zepa new --template` in the CLI, registry browse UI over a
+-static index. Update (2026-12-27): the package registry is **live**
+-(https://zepalang-dev.github.io/zepa-packages/index.json, 10 official
+-library packages at 0.1.0) and `zepa add <name>` / `zepa search` /
+-`zepa info` are in the CLI; the Studio index is now a browse mirror of
+-that registry plus starter, samples, SDK and tool repositories
+-(19 entries), with version and install hint on registry-package cards.
++static index. The package registry is **live**
++(https://zepalang-dev.github.io/zepa-packages/index.json, 79 official
++packages — web 0.2.0, the other 78 at 0.1.0, signing pending) and
++`zepa add <name>` / `zepa search` / `zepa info` are in the CLI; the
++Studio index is a browse mirror of all 79 plus 9 starter, samples,
++SDK and tool repositories (88 entries, resynced 2026-12-30), with
++version and install hint on registry-package cards. The WASM bundle
++pin moves to Zepa v2.14.0 with this resync; CI parity and the Pages
++build are the proof, not this note.
+ 
+ ## Phase 1 — WASM compiler Playground
+ 
+@@ -80,15 +83,15 @@ The planned command is specified in [`ZEPA_NEW_SPEC.md`](ZEPA_NEW_SPEC.md).
+ 
+ ## Phase 3 — Registry backend and `zepa add`
+ 
+-**Status: SHIPPED (registry live, verified 2026-12-27).** The live
+-registry at https://zepalang-dev.github.io/zepa-packages/index.json
+-serves 10 official library packages (csv, datetime, env, http, json,
+-jwt, log, markdown, sqlite, test), all at 0.1.0 with Zepa requirements
+-(`>=2.12.0` for json/log/test, `>=2.13.0` for the rest), and the CLI
+-resolves, adds, locks and installs them with `zepa add <name>[@<req>]`
+-(plus `zepa search` and `zepa info`). The Studio index mirrors those
+-packages for browsing (19 entries with starter, samples, SDK and tool
+-repositories) and shows version + install hint on registry cards.
++**Status: SHIPPED (registry live; mirror resynced 2026-12-30).** The
++live registry at https://zepalang-dev.github.io/zepa-packages/index.json
++serves 79 official packages (web 0.2.0, the other 78 at 0.1.0; Zepa
++requirements `>=2.12.0` for json/log/test, `>=2.13.0` for the rest;
++signing pending), and the CLI resolves, adds, locks and installs them
++with `zepa add <name>[@<req>]` (plus `zepa search` and `zepa info`).
++The Studio index mirrors all 79 for browsing (88 entries with the 9
++starter, samples, SDK and tool repositories) and shows version +
++install hint on registry cards.
+ Remaining: keep the mirror in sync as registry releases land; community
+ submission/review beyond the official packages is not claimed here.
+ 
+diff --git a/index.html b/index.html
+index c52fb61..a4036fb 100644
+--- a/index.html
++++ b/index.html
+@@ -130,7 +130,7 @@
+         <p id="supportsIntro">Supported here: let, say, fn with return, if / else, for, while, break, continue, lists, maps, indexing, + - * / %, comparisons, and / or / not, and the builtins len, append, join, json, type, assert, contains and keys.</p>
+         <ul>
+           <li id="limitCompiler">This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.</li>
+-          <li id="limitSyntax">class, import, try and other syntax outside the subset (elif is master/v2.13.0; Studio WASM rebuild pending) stop with a line-numbered error. Nothing is faked.</li>
++          <li id="limitSyntax">class, import, try, elif and other syntax outside the subset stop with a line-numbered error in this preview. Nothing is faked.</li>
+           <li id="limitTypes" data-i18n="limitTypes">Type annotations such as list&lt;number&gt; are read but not checked in this preview.</li>
+           <li id="limitCaps" data-i18n="limitCaps">Safety caps: 100,000 loop iterations, 500 nested function calls and 10,000 output lines.</li>
+         </ul>
+diff --git a/registry/README.md b/registry/README.md
+index 53120d6..8967412 100644
+--- a/registry/README.md
++++ b/registry/README.md
+@@ -9,14 +9,14 @@ registry.
+ 
+ - The **live package registry** is served from the zepa-packages
+   repository: https://zepalang-dev.github.io/zepa-packages/index.json —
+-  10 official library packages (csv, datetime, env, http, json, jwt, log,
+-  markdown, sqlite, test), each at version 0.1.0. They install with the
++  **79 official packages** (web at 0.2.0, the other 78 at 0.1.0;
++  signing pending). They install with the
+   Zepa CLI: `zepa add <name>` (for example `zepa add csv`); the CLI also
+   has `zepa search` and `zepa info`.
+ - A **browse mirror**: one hand-maintained JSON file,
+-  [`index.json`](index.json), listing those 10 registry packages (name,
++  [`index.json`](index.json), listing all 79 registry packages (name,
+   description, version and Zepa requirement verified from the live index)
+-  alongside 9 starter, samples, SDK and tool repositories — 19 entries in
++  alongside 9 starter, samples, SDK and tool repositories — 88 entries in
+   total. The Playground page renders it with search and kind filters.
+ - A **schema**: [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
+   describing the index and each package manifest entry.
+@@ -36,8 +36,8 @@ registry.
+ 
+ ## Current entries
+ 
+-The index currently lists 19 official entries — 9 repositories plus the
+-10 live-registry library packages:
++The index currently lists 88 official entries — 9 repositories plus the
++79 live-registry packages (resynced 2026-12-30):
+ 
+ | Name | Kind | Repository |
+ | --- | --- | --- |
+@@ -56,16 +56,85 @@ https://github.com/ZepaLang-Dev/zepa-packages for all of them):
+ 
+ | Name | Kind | Version | Zepa | Install |
+ | --- | --- | --- | --- | --- |
++| `ai` | library | 0.1.0 | >=2.13.0 | `zepa add ai` |
++| `android` | library | 0.1.0 | >=2.13.0 | `zepa add android` |
++| `auth` | library | 0.1.0 | >=2.13.0 | `zepa add auth` |
++| `ble` | library | 0.1.0 | >=2.13.0 | `zepa add ble` |
++| `cache` | library | 0.1.0 | >=2.13.0 | `zepa add cache` |
++| `cli` | library | 0.1.0 | >=2.13.0 | `zepa add cli` |
++| `collections` | library | 0.1.0 | >=2.13.0 | `zepa add collections` |
++| `color` | library | 0.1.0 | >=2.13.0 | `zepa add color` |
++| `cookies` | library | 0.1.0 | >=2.13.0 | `zepa add cookies` |
++| `cors` | library | 0.1.0 | >=2.13.0 | `zepa add cors` |
++| `cron` | library | 0.1.0 | >=2.13.0 | `zepa add cron` |
+ | `csv` | library | 0.1.0 | >=2.13.0 | `zepa add csv` |
++| `dataset` | library | 0.1.0 | >=2.13.0 | `zepa add dataset` |
+ | `datetime` | library | 0.1.0 | >=2.13.0 | `zepa add datetime` |
++| `diff` | library | 0.1.0 | >=2.13.0 | `zepa add diff` |
++| `encoding` | library | 0.1.0 | >=2.13.0 | `zepa add encoding` |
+ | `env` | library | 0.1.0 | >=2.13.0 | `zepa add env` |
++| `faker` | library | 0.1.0 | >=2.13.0 | `zepa add faker` |
++| `geo` | library | 0.1.0 | >=2.13.0 | `zepa add geo` |
++| `geojson` | library | 0.1.0 | >=2.13.0 | `zepa add geojson` |
++| `glob` | library | 0.1.0 | >=2.13.0 | `zepa add glob` |
++| `headers` | library | 0.1.0 | >=2.13.0 | `zepa add headers` |
++| `html` | library | 0.1.0 | >=2.13.0 | `zepa add html` |
+ | `http` | library | 0.1.0 | >=2.13.0 | `zepa add http` |
++| `i18n` | library | 0.1.0 | >=2.13.0 | `zepa add i18n` |
++| `ini` | library | 0.1.0 | >=2.13.0 | `zepa add ini` |
++| `ios` | library | 0.1.0 | >=2.13.0 | `zepa add ios` |
++| `iot` | library | 0.1.0 | >=2.13.0 | `zepa add iot` |
+ | `json` | library | 0.1.0 | >=2.12.0 | `zepa add json` |
+ | `jwt` | library | 0.1.0 | >=2.13.0 | `zepa add jwt` |
+ | `log` | library | 0.1.0 | >=2.12.0 | `zepa add log` |
+ | `markdown` | library | 0.1.0 | >=2.13.0 | `zepa add markdown` |
++| `math` | library | 0.1.0 | >=2.13.0 | `zepa add math` |
++| `mime` | library | 0.1.0 | >=2.13.0 | `zepa add mime` |
++| `ml` | library | 0.1.0 | >=2.13.0 | `zepa add ml` |
++| `modbus` | library | 0.1.0 | >=2.13.0 | `zepa add modbus` |
++| `money` | library | 0.1.0 | >=2.13.0 | `zepa add money` |
++| `mongodb` | library | 0.1.0 | >=2.13.0 | `zepa add mongodb` |
++| `mqtt` | library | 0.1.0 | >=2.13.0 | `zepa add mqtt` |
++| `mysql` | library | 0.1.0 | >=2.13.0 | `zepa add mysql` |
++| `nlp` | library | 0.1.0 | >=2.13.0 | `zepa add nlp` |
++| `nmea` | library | 0.1.0 | >=2.13.0 | `zepa add nmea` |
++| `oauth` | library | 0.1.0 | >=2.13.0 | `zepa add oauth` |
++| `openapi` | library | 0.1.0 | >=2.13.0 | `zepa add openapi` |
++| `orm` | library | 0.1.0 | >=2.13.0 | `zepa add orm` |
++| `ota` | library | 0.1.0 | >=2.13.0 | `zepa add ota` |
++| `pagination` | library | 0.1.0 | >=2.13.0 | `zepa add pagination` |
++| `password` | library | 0.1.0 | >=2.13.0 | `zepa add password` |
++| `path` | library | 0.1.0 | >=2.13.0 | `zepa add path` |
++| `phone` | library | 0.1.0 | >=2.13.0 | `zepa add phone` |
++| `postgres` | library | 0.1.0 | >=2.13.0 | `zepa add postgres` |
++| `prompt` | library | 0.1.0 | >=2.13.0 | `zepa add prompt` |
++| `push` | library | 0.1.0 | >=2.13.0 | `zepa add push` |
++| `qr` | library | 0.1.0 | >=2.13.0 | `zepa add qr` |
++| `queue` | library | 0.1.0 | >=2.13.0 | `zepa add queue` |
++| `rag` | library | 0.1.0 | >=2.13.0 | `zepa add rag` |
++| `redis` | library | 0.1.0 | >=2.13.0 | `zepa add redis` |
++| `rest` | library | 0.1.0 | >=2.13.0 | `zepa add rest` |
++| `retry` | library | 0.1.0 | >=2.13.0 | `zepa add retry` |
++| `router` | library | 0.1.0 | >=2.13.0 | `zepa add router` |
++| `rss` | library | 0.1.0 | >=2.13.0 | `zepa add rss` |
++| `s3` | library | 0.1.0 | >=2.13.0 | `zepa add s3` |
++| `semver` | library | 0.1.0 | >=2.13.0 | `zepa add semver` |
++| `seo` | library | 0.1.0 | >=2.13.0 | `zepa add seo` |
++| `slug` | library | 0.1.0 | >=2.13.0 | `zepa add slug` |
+ | `sqlite` | library | 0.1.0 | >=2.13.0 | `zepa add sqlite` |
++| `stats` | library | 0.1.0 | >=2.13.0 | `zepa add stats` |
++| `template` | library | 0.1.0 | >=2.13.0 | `zepa add template` |
++| `terminal` | library | 0.1.0 | >=2.13.0 | `zepa add terminal` |
+ | `test` | library | 0.1.0 | >=2.12.0 | `zepa add test` |
++| `text` | library | 0.1.0 | >=2.13.0 | `zepa add text` |
++| `toml` | library | 0.1.0 | >=2.13.0 | `zepa add toml` |
++| `units` | library | 0.1.0 | >=2.13.0 | `zepa add units` |
++| `url` | library | 0.1.0 | >=2.13.0 | `zepa add url` |
++| `validate` | library | 0.1.0 | >=2.13.0 | `zepa add validate` |
++| `web` | library | 0.2.0 | >=2.13.0 | `zepa add web` |
++| `webhook` | library | 0.1.0 | >=2.13.0 | `zepa add webhook` |
++| `xml` | library | 0.1.0 | >=2.13.0 | `zepa add xml` |
++| `yaml` | library | 0.1.0 | >=2.13.0 | `zepa add yaml` |
+ 
+ ## Submitting an entry
+ 
+diff --git a/registry/README_MM.md b/registry/README_MM.md
+index 92274d6..eb0ab63 100644
+--- a/registry/README_MM.md
++++ b/registry/README_MM.md
+@@ -9,16 +9,15 @@ index ရှိပါတယ်။
+ 
+ - **Live package registry** ကို zepa-packages repository ကနေ ပေးထားပါတယ်:
+   https://zepalang-dev.github.io/zepa-packages/index.json — official
+-  library package ၁၀ ခု (csv, datetime, env, http, json, jwt, log,
+-  markdown, sqlite, test) ရှိပြီး တစ်ခုချင်းစီ version 0.1.0 ဖြစ်ပါတယ်။
++  package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ရှိပါတယ်။
+   Zepa CLI ဖြင့် install လုပ်နိုင်ပါတယ်: `zepa add <name>`
+   (ဥပမာ `zepa add csv`)။ CLI မှာ `zepa search` နဲ့ `zepa info` လည်း
+   ရှိပါတယ်။
+ - **Browse mirror** တစ်ခုပါ။ လက်နဲ့ ထိန်းသိမ်းတဲ့ JSON file တစ်ခုဖြစ်တဲ့
+-  [`index.json`](index.json) ထဲမှာ ထို registry package ၁၀ ခု (အမည်၊
+-  ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
++  [`index.json`](index.json) ထဲမှာ ထို registry package ၇၉ ခုလုံး
++  (အမည်၊ ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
+   စစ်ဆေးထားပါတယ်) နဲ့အတူ starter၊ samples၊ SDK နဲ့ tool repository
+-  ၉ ခု — စုစုပေါင်း entry ၁၉ ခု စာရင်းပြုထားပါတယ်။ Playground
++  ၉ ခု — စုစုပေါင်း entry ၈၈ ခု စာရင်းပြုထားပါတယ်။ Playground
+   စာမျက်နှာမှာ ရှာဖွေပြီး အမျိုးအစားဖြင့် စစ်ထုတ်ကြည့်ရှုနိုင်ပါတယ်။
+ - **Schema** တစ်ခုပါ။ [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
+   က index နဲ့ package entry တစ်ခုချင်းစီရဲ့ ပုံစံကို သတ်မှတ်ထားပါတယ်။
+@@ -38,7 +37,7 @@ index ရှိပါတယ်။
+ 
+ ## လက်ရှိ entry များ
+ 
+-Index ထဲမှာ လက်ရှိ official entry ၁၉ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry library package ၁၀ ခု:
++Index ထဲမှာ လက်ရှိ official entry ၈၈ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry package ၇၉ ခု (2026-12-30 resync):
+ 
+ | Name | Kind | Repository |
+ | --- | --- | --- |
+@@ -57,16 +56,85 @@ https://github.com/ZepaLang-Dev/zepa-packages ဖြစ်ပါတယ်):
+ 
+ | Name | Kind | Version | Zepa | Install |
+ | --- | --- | --- | --- | --- |
++| `ai` | library | 0.1.0 | >=2.13.0 | `zepa add ai` |
++| `android` | library | 0.1.0 | >=2.13.0 | `zepa add android` |
++| `auth` | library | 0.1.0 | >=2.13.0 | `zepa add auth` |
++| `ble` | library | 0.1.0 | >=2.13.0 | `zepa add ble` |
++| `cache` | library | 0.1.0 | >=2.13.0 | `zepa add cache` |
++| `cli` | library | 0.1.0 | >=2.13.0 | `zepa add cli` |
++| `collections` | library | 0.1.0 | >=2.13.0 | `zepa add collections` |
++| `color` | library | 0.1.0 | >=2.13.0 | `zepa add color` |
++| `cookies` | library | 0.1.0 | >=2.13.0 | `zepa add cookies` |
++| `cors` | library | 0.1.0 | >=2.13.0 | `zepa add cors` |
++| `cron` | library | 0.1.0 | >=2.13.0 | `zepa add cron` |
+ | `csv` | library | 0.1.0 | >=2.13.0 | `zepa add csv` |
++| `dataset` | library | 0.1.0 | >=2.13.0 | `zepa add dataset` |
+ | `datetime` | library | 0.1.0 | >=2.13.0 | `zepa add datetime` |
++| `diff` | library | 0.1.0 | >=2.13.0 | `zepa add diff` |
++| `encoding` | library | 0.1.0 | >=2.13.0 | `zepa add encoding` |
+ | `env` | library | 0.1.0 | >=2.13.0 | `zepa add env` |
++| `faker` | library | 0.1.0 | >=2.13.0 | `zepa add faker` |
++| `geo` | library | 0.1.0 | >=2.13.0 | `zepa add geo` |
++| `geojson` | library | 0.1.0 | >=2.13.0 | `zepa add geojson` |
++| `glob` | library | 0.1.0 | >=2.13.0 | `zepa add glob` |
++| `headers` | library | 0.1.0 | >=2.13.0 | `zepa add headers` |
++| `html` | library | 0.1.0 | >=2.13.0 | `zepa add html` |
+ | `http` | library | 0.1.0 | >=2.13.0 | `zepa add http` |
++| `i18n` | library | 0.1.0 | >=2.13.0 | `zepa add i18n` |
++| `ini` | library | 0.1.0 | >=2.13.0 | `zepa add ini` |
++| `ios` | library | 0.1.0 | >=2.13.0 | `zepa add ios` |
++| `iot` | library | 0.1.0 | >=2.13.0 | `zepa add iot` |
+ | `json` | library | 0.1.0 | >=2.12.0 | `zepa add json` |
+ | `jwt` | library | 0.1.0 | >=2.13.0 | `zepa add jwt` |
+ | `log` | library | 0.1.0 | >=2.12.0 | `zepa add log` |
+ | `markdown` | library | 0.1.0 | >=2.13.0 | `zepa add markdown` |
++| `math` | library | 0.1.0 | >=2.13.0 | `zepa add math` |
++| `mime` | library | 0.1.0 | >=2.13.0 | `zepa add mime` |
++| `ml` | library | 0.1.0 | >=2.13.0 | `zepa add ml` |
++| `modbus` | library | 0.1.0 | >=2.13.0 | `zepa add modbus` |
++| `money` | library | 0.1.0 | >=2.13.0 | `zepa add money` |
++| `mongodb` | library | 0.1.0 | >=2.13.0 | `zepa add mongodb` |
++| `mqtt` | library | 0.1.0 | >=2.13.0 | `zepa add mqtt` |
++| `mysql` | library | 0.1.0 | >=2.13.0 | `zepa add mysql` |
++| `nlp` | library | 0.1.0 | >=2.13.0 | `zepa add nlp` |
++| `nmea` | library | 0.1.0 | >=2.13.0 | `zepa add nmea` |
++| `oauth` | library | 0.1.0 | >=2.13.0 | `zepa add oauth` |
++| `openapi` | library | 0.1.0 | >=2.13.0 | `zepa add openapi` |
++| `orm` | library | 0.1.0 | >=2.13.0 | `zepa add orm` |
++| `ota` | library | 0.1.0 | >=2.13.0 | `zepa add ota` |
++| `pagination` | library | 0.1.0 | >=2.13.0 | `zepa add pagination` |
++| `password` | library | 0.1.0 | >=2.13.0 | `zepa add password` |
++| `path` | library | 0.1.0 | >=2.13.0 | `zepa add path` |
++| `phone` | library | 0.1.0 | >=2.13.0 | `zepa add phone` |
++| `postgres` | library | 0.1.0 | >=2.13.0 | `zepa add postgres` |
++| `prompt` | library | 0.1.0 | >=2.13.0 | `zepa add prompt` |
++| `push` | library | 0.1.0 | >=2.13.0 | `zepa add push` |
++| `qr` | library | 0.1.0 | >=2.13.0 | `zepa add qr` |
++| `queue` | library | 0.1.0 | >=2.13.0 | `zepa add queue` |
++| `rag` | library | 0.1.0 | >=2.13.0 | `zepa add rag` |
++| `redis` | library | 0.1.0 | >=2.13.0 | `zepa add redis` |
++| `rest` | library | 0.1.0 | >=2.13.0 | `zepa add rest` |
++| `retry` | library | 0.1.0 | >=2.13.0 | `zepa add retry` |
++| `router` | library | 0.1.0 | >=2.13.0 | `zepa add router` |
++| `rss` | library | 0.1.0 | >=2.13.0 | `zepa add rss` |
++| `s3` | library | 0.1.0 | >=2.13.0 | `zepa add s3` |
++| `semver` | library | 0.1.0 | >=2.13.0 | `zepa add semver` |
++| `seo` | library | 0.1.0 | >=2.13.0 | `zepa add seo` |
++| `slug` | library | 0.1.0 | >=2.13.0 | `zepa add slug` |
+ | `sqlite` | library | 0.1.0 | >=2.13.0 | `zepa add sqlite` |
++| `stats` | library | 0.1.0 | >=2.13.0 | `zepa add stats` |
++| `template` | library | 0.1.0 | >=2.13.0 | `zepa add template` |
++| `terminal` | library | 0.1.0 | >=2.13.0 | `zepa add terminal` |
+ | `test` | library | 0.1.0 | >=2.12.0 | `zepa add test` |
++| `text` | library | 0.1.0 | >=2.13.0 | `zepa add text` |
++| `toml` | library | 0.1.0 | >=2.13.0 | `zepa add toml` |
++| `units` | library | 0.1.0 | >=2.13.0 | `zepa add units` |
++| `url` | library | 0.1.0 | >=2.13.0 | `zepa add url` |
++| `validate` | library | 0.1.0 | >=2.13.0 | `zepa add validate` |
++| `web` | library | 0.2.0 | >=2.13.0 | `zepa add web` |
++| `webhook` | library | 0.1.0 | >=2.13.0 | `zepa add webhook` |
++| `xml` | library | 0.1.0 | >=2.13.0 | `zepa add xml` |
++| `yaml` | library | 0.1.0 | >=2.13.0 | `zepa add yaml` |
+ 
+ ## Entry တင်သွင်းနည်း
+ 
+diff --git a/registry/index.json b/registry/index.json
+index 9221efb..b06a02c 100644
+--- a/registry/index.json
++++ b/registry/index.json
+@@ -1,5 +1,5 @@
+ {
+-  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 10 official library packages are mirrored here with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other entries are starter, samples, SDK and tool repositories. No download or popularity fields are listed.",
++  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 79 official packages are mirrored here (web at 0.2.0, the other 78 at 0.1.0; signing pending) with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other 9 entries are starter, samples, SDK and tool repositories, for 88 entries in total. No download or popularity fields are listed.",
+   "packages": [
+     {
+       "description": "Official starter project for the Zepa programming language (.zp).",
+@@ -64,6 +64,105 @@
+       "official": true,
+       "repository": "https://github.com/ZepaLang-Dev/zepa-vscode-extension"
+     },
++    {
++      "description": "AI helpers: token estimate, text chunking, chat messages, embedding cosine/top-k (integer permille).",
++      "kind": "library",
++      "name": "ai",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Android helpers: dp/px, version code, permission names, deep links, FCM payload.",
++      "kind": "library",
++      "name": "android",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Auth helpers: password policy, salted iterated hash, session tokens, RBAC checks, lockout decision.",
++      "kind": "library",
++      "name": "auth",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "BLE helpers: advertising AD structure encode/parse as hex, UUID validation, service data.",
++      "kind": "library",
++      "name": "ble",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "LRU cache as pure data: get/put/evict, capacity bound.",
++      "kind": "library",
++      "name": "cache",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "CLI argument parsing over a list: flags, values, positionals, help.",
++      "kind": "library",
++      "name": "cli",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "List/map/set helpers: sort, unique, chunk, zip, pick/omit, set operations.",
++      "kind": "library",
++      "name": "collections",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Hex/RGB color helpers: parse, format, mix, lighten/darken, luminance.",
++      "kind": "library",
++      "name": "color",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Cookie header parse/build and Set-Cookie builder.",
++      "kind": "library",
++      "name": "cookies",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "CORS helpers: origin policy check, response headers, preflight validation. Fail-closed by default.",
++      "kind": "library",
++      "name": "cors",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Cron expression parse/match/next minute (5 fields).",
++      "kind": "library",
++      "name": "cron",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "RFC 4180 CSV parse/write, header maps, quoted cells. Text in, rows out.",
+       "kind": "library",
+@@ -73,6 +172,15 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "Dataset helpers: schema validation, deterministic split, dedupe, JSONL encode/decode, label counts.",
++      "kind": "library",
++      "name": "dataset",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "UTC date/time: ISO-8601 parse/format, civil parts, add/diff, durations.",
+       "kind": "library",
+@@ -82,6 +190,24 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "Line diff (LCS): unified-style output and similarity permille.",
++      "kind": "library",
++      "name": "diff",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Encoding/hash helpers: hex, base64url, SHA-256, HMAC, deterministic UUID.",
++      "kind": "library",
++      "name": "encoding",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "Typed environment config: require, int/bool/list getters, .env text parse.",
+       "kind": "library",
+@@ -91,6 +217,60 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "Faker helpers: deterministic seeded fake names (incl. Myanmar), email, city, company, uuid, numbers.",
++      "kind": "library",
++      "name": "faker",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Geo helpers in microdegrees: distance approx, bbox, midpoint.",
++      "kind": "library",
++      "name": "geo",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "GeoJSON helpers: scaled-integer points/features/collections, bbox, validation.",
++      "kind": "library",
++      "name": "geojson",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Glob matching: * ? and character-free patterns, match_any.",
++      "kind": "library",
++      "name": "glob",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "HTTP headers: case-insensitive map, parse/encode text block.",
++      "kind": "library",
++      "name": "headers",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "HTML helpers: escape, builders, strip tags.",
++      "kind": "library",
++      "name": "html",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "HTTP client helpers over http_request: get/post/JSON, query strings.",
+       "kind": "library",
+@@ -100,6 +280,42 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "i18n helpers: message format, plural rules EN/MM, number grouping.",
++      "kind": "library",
++      "name": "i18n",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "INI config text parse/encode: sections, key=value, comments.",
++      "kind": "library",
++      "name": "ini",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "iOS helpers: bundle id and version checks, Info.plist building, universal links, APNs payload.",
++      "kind": "library",
++      "name": "ios",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "IoT helpers: temperature x10, sensor ranges/alerts, telemetry, battery percent.",
++      "kind": "library",
++      "name": "iot",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "JSON helpers: safe decode, dotted path lookup, merge, pretty print.",
+       "kind": "library",
+@@ -136,6 +352,303 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "Integer math: clamp, gcd/lcm, pow, prime, factorial, percent permille.",
++      "kind": "library",
++      "name": "math",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "MIME type by file extension + category checks. Text only.",
++      "kind": "library",
++      "name": "mime",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Machine-learning metrics: accuracy/precision/recall/F1 permille, confusion, split, normalize.",
++      "kind": "library",
++      "name": "ml",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Modbus helpers: CRC16, RTU read-frame building/parsing over byte lists, register decoding.",
++      "kind": "library",
++      "name": "modbus",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Money in minor units: parse, grouped format, add/subtract, split.",
++      "kind": "library",
++      "name": "money",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "MongoDB pure builders: connection URI, filter/update documents, aggregation pipeline, index spec, BSON-ish JSON. No driver yet.",
++      "kind": "library",
++      "name": "mongodb",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "MQTT helpers: topic build/validate, +/# wildcard match, QoS, message envelope.",
++      "kind": "library",
++      "name": "mqtt",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "MySQL dialect SQL builder: DSN, placeholders, quoting, DDL, upsert. No driver yet.",
++      "kind": "library",
++      "name": "mysql",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "NLP helpers: tokenize, word frequency, top words, stopwords, simple sentiment.",
++      "kind": "library",
++      "name": "nlp",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "NMEA helpers: sentence checksum build/verify, field parsing, GGA/RMC position to microdegrees.",
++      "kind": "library",
++      "name": "nmea",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "OAuth helpers: authorization URL, PKCE verifier/challenge (S256), state check, token response parsing.",
++      "kind": "library",
++      "name": "oauth",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "OpenAPI helpers: 3.1 spec skeleton, path/operation building, required-field validation, JSON output.",
++      "kind": "library",
++      "name": "openapi",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Pure SQL builder: models, relations, querysets, additive migrations; ? binds only.",
++      "kind": "library",
++      "name": "orm",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "OTA helpers: update manifest validation, version compare, chunk plan, SHA-256 verify, rollback decision.",
++      "kind": "library",
++      "name": "ota",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Pagination: page slice, meta, page window.",
++      "kind": "library",
++      "name": "pagination",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Password strength and policy checks. Generation needs CSPRNG (not included).",
++      "kind": "library",
++      "name": "password",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Path text helpers: join, basename, dirname, extension, normalize. No filesystem access.",
++      "kind": "library",
++      "name": "path",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Myanmar phone normalize/format/operator prefix, international form.",
++      "kind": "library",
++      "name": "phone",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "PostgreSQL dialect SQL builder: DSN, placeholders, quoting, DDL, upsert. No driver yet.",
++      "kind": "library",
++      "name": "postgres",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Prompt helpers: strict {{var}} templates, few-shot/chat building, message budget trimming.",
++      "kind": "library",
++      "name": "prompt",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Push helpers: FCM/APNs/WebPush payload builders and token validation. Sending needs a network driver.",
++      "kind": "library",
++      "name": "push",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "QR payload helpers: Wi-Fi/vCard/URL/SMS/email/geo payload text and capacity estimate. Matrix rendering not included.",
++      "kind": "library",
++      "name": "qr",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Queue and stack as pure data.",
++      "kind": "library",
++      "name": "queue",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "RAG helpers: document chunking with ids, keyword retrieval scoring (permille), cited context building.",
++      "kind": "library",
++      "name": "rag",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Redis RESP2 protocol encode/decode and command builders. No TCP builtin yet: pure text, no socket.",
++      "kind": "library",
++      "name": "redis",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "REST helpers: resource route table, status text, error envelope, content negotiation, pagination links.",
++      "kind": "library",
++      "name": "rest",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Retry backoff schedules: exponential, capped, deterministic jitter.",
++      "kind": "library",
++      "name": "retry",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Path router: /users/:id pattern match and path building.",
++      "kind": "library",
++      "name": "router",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "RSS/Atom helpers: feed and item XML building with escaping, item counting and title extraction.",
++      "kind": "library",
++      "name": "rss",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "S3 helpers: bucket/key validation, URL building, key encoding, multipart part plan, ETag compare.",
++      "kind": "library",
++      "name": "s3",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Semantic Versioning parse, compare, bump, and CLI-style requirements.",
++      "kind": "library",
++      "name": "semver",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Web SEO helpers: meta/OpenGraph tags, robots.txt, sitemap.xml, slug.",
++      "kind": "library",
++      "name": "seo",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Slugify, slug check, unique slug.",
++      "kind": "library",
++      "name": "slug",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "SQLite helpers over guest db_* builtins: open, exec, query, transactions.",
+       "kind": "library",
+@@ -145,6 +658,33 @@
+       "version": "0.1.0",
+       "zepa": ">=2.13.0"
+     },
++    {
++      "description": "Statistics over integer lists: mean, median, mode, variance, percentile.",
++      "kind": "library",
++      "name": "stats",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Tiny {{key}} template render + HTML escaping. No code execution.",
++      "kind": "library",
++      "name": "template",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Terminal ANSI colors/styles, strip, visible width pad.",
++      "kind": "library",
++      "name": "terminal",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
+     {
+       "description": "Assertion helpers and a small case runner for Zepa tests.",
+       "kind": "library",
+@@ -153,6 +693,87 @@
+       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+       "version": "0.1.0",
+       "zepa": ">=2.12.0"
++    },
++    {
++      "description": "Text helpers: pad, repeat, reverse, truncate, title, case conversion, wrap.",
++      "kind": "library",
++      "name": "text",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "TOML subset parse/encode: sections, strings, integers, booleans, string lists.",
++      "kind": "library",
++      "name": "toml",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Units: bytes/duration/length format+parse, temperature permille.",
++      "kind": "library",
++      "name": "units",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "URL parse/build, query strings, origin. Text in, parts out, no network.",
++      "kind": "library",
++      "name": "url",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Input checks: email, URL, Myanmar mobile, slug, UUID, IPv4, required fields.",
++      "kind": "library",
++      "name": "validate",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Zepa Web framework core (Shape/Action/Screen): routing, ORM/migrations, admin, auth/session/CSRF, templates, forms, SPA/Inertia protocol. Dispatch core; http_serve handler pending.",
++      "kind": "library",
++      "name": "web",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.2.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "Webhook helpers: HMAC-SHA256 sign/verify payloads, event envelope.",
++      "kind": "library",
++      "name": "webhook",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "XML subset: escape, element builder, simple parse to maps.",
++      "kind": "library",
++      "name": "xml",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
++    },
++    {
++      "description": "YAML subset parse/encode: nested maps by indent, lists, scalars.",
++      "kind": "library",
++      "name": "yaml",
++      "official": true,
++      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
++      "version": "0.1.0",
++      "zepa": ">=2.13.0"
+     }
+   ],
+   "schemaVersion": 1
+diff --git a/tests/registry.test.mjs b/tests/registry.test.mjs
+index b7bb897..d9b31db 100644
+--- a/tests/registry.test.mjs
++++ b/tests/registry.test.mjs
+@@ -56,12 +56,13 @@ const REGISTRY_PKG = {
+ };
+ const ALL = [STARTER, SAMPLES, COLLECTION, LIBRARY];
+ 
+-test("the real registry/index.json parses to exactly the 19 official entries", () => {
++test("the real registry/index.json parses to exactly the 88 official entries", () => {
+   const data = JSON.parse(
+     readFileSync(new URL("../registry/index.json", import.meta.url), "utf8"),
+   );
+   const { packages, invalidCount } = parseRegistryIndex(data);
+   assert.equal(invalidCount, 0);
++  assert.equal(packages.length, 88);
+   assert.deepEqual(
+     packages.map((p) => [p.name, p.kind, p.official]),
+     [
+@@ -74,22 +75,92 @@ test("the real registry/index.json parses to exactly the 19 official entries", (
+       ["zepa-sdk-python", "library", true],
+       ["zepa-sdk-rust", "library", true],
+       ["zepa-vscode-extension", "tool", true],
++      ["ai", "library", true],
++      ["android", "library", true],
++      ["auth", "library", true],
++      ["ble", "library", true],
++      ["cache", "library", true],
++      ["cli", "library", true],
++      ["collections", "library", true],
++      ["color", "library", true],
++      ["cookies", "library", true],
++      ["cors", "library", true],
++      ["cron", "library", true],
+       ["csv", "library", true],
++      ["dataset", "library", true],
+       ["datetime", "library", true],
++      ["diff", "library", true],
++      ["encoding", "library", true],
+       ["env", "library", true],
++      ["faker", "library", true],
++      ["geo", "library", true],
++      ["geojson", "library", true],
++      ["glob", "library", true],
++      ["headers", "library", true],
++      ["html", "library", true],
+       ["http", "library", true],
++      ["i18n", "library", true],
++      ["ini", "library", true],
++      ["ios", "library", true],
++      ["iot", "library", true],
+       ["json", "library", true],
+       ["jwt", "library", true],
+       ["log", "library", true],
+       ["markdown", "library", true],
++      ["math", "library", true],
++      ["mime", "library", true],
++      ["ml", "library", true],
++      ["modbus", "library", true],
++      ["money", "library", true],
++      ["mongodb", "library", true],
++      ["mqtt", "library", true],
++      ["mysql", "library", true],
++      ["nlp", "library", true],
++      ["nmea", "library", true],
++      ["oauth", "library", true],
++      ["openapi", "library", true],
++      ["orm", "library", true],
++      ["ota", "library", true],
++      ["pagination", "library", true],
++      ["password", "library", true],
++      ["path", "library", true],
++      ["phone", "library", true],
++      ["postgres", "library", true],
++      ["prompt", "library", true],
++      ["push", "library", true],
++      ["qr", "library", true],
++      ["queue", "library", true],
++      ["rag", "library", true],
++      ["redis", "library", true],
++      ["rest", "library", true],
++      ["retry", "library", true],
++      ["router", "library", true],
++      ["rss", "library", true],
++      ["s3", "library", true],
++      ["semver", "library", true],
++      ["seo", "library", true],
++      ["slug", "library", true],
+       ["sqlite", "library", true],
++      ["stats", "library", true],
++      ["template", "library", true],
++      ["terminal", "library", true],
+       ["test", "library", true],
++      ["text", "library", true],
++      ["toml", "library", true],
++      ["units", "library", true],
++      ["url", "library", true],
++      ["validate", "library", true],
++      ["web", "library", true],
++      ["webhook", "library", true],
++      ["xml", "library", true],
++      ["yaml", "library", true],
+     ],
+   );
+   // The first 9 (starter/samples/collection/tools/SDKs) carry no version
+-  // data; the 10 live-registry packages carry exactly the version + Zepa
+-  // requirement mirrored from zepa-packages, and nothing else may ride
+-  // along into the UI (no invented popularity data).
++  // data; the 79 live-registry packages carry exactly the version + Zepa
++  // requirement mirrored from zepa-packages (web 0.2.0, the other 78 at
++  // 0.1.0), and nothing else may ride along into the UI (no invented
++  // popularity data).
+   for (const pkg of packages.slice(0, 9)) {
+     assert.deepEqual(Object.keys(pkg).sort(), [
+       "description",
+@@ -104,16 +175,85 @@ test("the real registry/index.json parses to exactly the 19 official entries", (
+   assert.deepEqual(
+     packages.slice(9).map((p) => [p.name, p.version, p.zepa, p.repository]),
+     [
++      ["ai", "0.1.0", ">=2.13.0"],
++      ["android", "0.1.0", ">=2.13.0"],
++      ["auth", "0.1.0", ">=2.13.0"],
++      ["ble", "0.1.0", ">=2.13.0"],
++      ["cache", "0.1.0", ">=2.13.0"],
++      ["cli", "0.1.0", ">=2.13.0"],
++      ["collections", "0.1.0", ">=2.13.0"],
++      ["color", "0.1.0", ">=2.13.0"],
++      ["cookies", "0.1.0", ">=2.13.0"],
++      ["cors", "0.1.0", ">=2.13.0"],
++      ["cron", "0.1.0", ">=2.13.0"],
+       ["csv", "0.1.0", ">=2.13.0"],
++      ["dataset", "0.1.0", ">=2.13.0"],
+       ["datetime", "0.1.0", ">=2.13.0"],
++      ["diff", "0.1.0", ">=2.13.0"],
++      ["encoding", "0.1.0", ">=2.13.0"],
+       ["env", "0.1.0", ">=2.13.0"],
++      ["faker", "0.1.0", ">=2.13.0"],
++      ["geo", "0.1.0", ">=2.13.0"],
++      ["geojson", "0.1.0", ">=2.13.0"],
++      ["glob", "0.1.0", ">=2.13.0"],
++      ["headers", "0.1.0", ">=2.13.0"],
++      ["html", "0.1.0", ">=2.13.0"],
+       ["http", "0.1.0", ">=2.13.0"],
++      ["i18n", "0.1.0", ">=2.13.0"],
++      ["ini", "0.1.0", ">=2.13.0"],
++      ["ios", "0.1.0", ">=2.13.0"],
++      ["iot", "0.1.0", ">=2.13.0"],
+       ["json", "0.1.0", ">=2.12.0"],
+       ["jwt", "0.1.0", ">=2.13.0"],
+       ["log", "0.1.0", ">=2.12.0"],
+       ["markdown", "0.1.0", ">=2.13.0"],
++      ["math", "0.1.0", ">=2.13.0"],
++      ["mime", "0.1.0", ">=2.13.0"],
++      ["ml", "0.1.0", ">=2.13.0"],
++      ["modbus", "0.1.0", ">=2.13.0"],
++      ["money", "0.1.0", ">=2.13.0"],
++      ["mongodb", "0.1.0", ">=2.13.0"],
++      ["mqtt", "0.1.0", ">=2.13.0"],
++      ["mysql", "0.1.0", ">=2.13.0"],
++      ["nlp", "0.1.0", ">=2.13.0"],
++      ["nmea", "0.1.0", ">=2.13.0"],
++      ["oauth", "0.1.0", ">=2.13.0"],
++      ["openapi", "0.1.0", ">=2.13.0"],
++      ["orm", "0.1.0", ">=2.13.0"],
++      ["ota", "0.1.0", ">=2.13.0"],
++      ["pagination", "0.1.0", ">=2.13.0"],
++      ["password", "0.1.0", ">=2.13.0"],
++      ["path", "0.1.0", ">=2.13.0"],
++      ["phone", "0.1.0", ">=2.13.0"],
++      ["postgres", "0.1.0", ">=2.13.0"],
++      ["prompt", "0.1.0", ">=2.13.0"],
++      ["push", "0.1.0", ">=2.13.0"],
++      ["qr", "0.1.0", ">=2.13.0"],
++      ["queue", "0.1.0", ">=2.13.0"],
++      ["rag", "0.1.0", ">=2.13.0"],
++      ["redis", "0.1.0", ">=2.13.0"],
++      ["rest", "0.1.0", ">=2.13.0"],
++      ["retry", "0.1.0", ">=2.13.0"],
++      ["router", "0.1.0", ">=2.13.0"],
++      ["rss", "0.1.0", ">=2.13.0"],
++      ["s3", "0.1.0", ">=2.13.0"],
++      ["semver", "0.1.0", ">=2.13.0"],
++      ["seo", "0.1.0", ">=2.13.0"],
++      ["slug", "0.1.0", ">=2.13.0"],
+       ["sqlite", "0.1.0", ">=2.13.0"],
++      ["stats", "0.1.0", ">=2.13.0"],
++      ["template", "0.1.0", ">=2.13.0"],
++      ["terminal", "0.1.0", ">=2.13.0"],
+       ["test", "0.1.0", ">=2.12.0"],
++      ["text", "0.1.0", ">=2.13.0"],
++      ["toml", "0.1.0", ">=2.13.0"],
++      ["units", "0.1.0", ">=2.13.0"],
++      ["url", "0.1.0", ">=2.13.0"],
++      ["validate", "0.1.0", ">=2.13.0"],
++      ["web", "0.2.0", ">=2.13.0"],
++      ["webhook", "0.1.0", ">=2.13.0"],
++      ["xml", "0.1.0", ">=2.13.0"],
++      ["yaml", "0.1.0", ">=2.13.0"],
+     ].map(([name, version, zepa]) => [
+       name,
+       version,
