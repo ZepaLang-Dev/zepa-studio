@@ -33,7 +33,7 @@ const STRINGS = {
     noticeLoading:
       "Loading the WASM compiler… Until it is ready, Run uses the subset preview evaluator, not the Zepa compiler.",
     noticeWasm:
-      "WASM compiler — Run executes the real Zepa evaluator compiled to WebAssembly in your browser. Parity with the zepa CLI is still being verified, so check important code with the real compiler too.",
+      "WASM compiler (v2.14) — Run executes the real Zepa evaluator compiled to WebAssembly in your browser. Parity with the zepa CLI is still being verified, so check important code with the real compiler too.",
     noticeWasmFailed: (reason) =>
       ` The WASM compiler could not be loaded (${reason}), so the subset preview is running instead.`,
     supportsSummaryWasm: "What this WASM playground supports — and its limits",
@@ -57,7 +57,7 @@ const STRINGS = {
     packagesNav: "Packages",
     registryTitle: "Packages",
     registryNote:
-      "The package registry is live: the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those.",
+      "The package registry is live (88 entries; web 0.2.0): the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those.",
     registrySearchLabel: "Search packages",
     registrySearchPlaceholder: "Search by name or description",
     registryKindsAria: "Filter by kind",
@@ -138,7 +138,7 @@ const STRINGS = {
     noticeLoading:
       "WASM compiler ကို ဖွင့်နေပါသည်… အဆင်သင့်မဖြစ်သေးမီ Run သည် Zepa compiler မဟုတ်သော အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ သုံးပါမည်။",
     noticeWasm:
-      "WASM compiler — Run သည် browser ထဲတွင် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို လည်ပတ်စေပါသည်။ zepa CLI နှင့် တူညီမှုကို စစ်ဆေးနေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့်လည်း စစ်ဆေးပါ။",
+      "WASM compiler (v2.14) — Run သည် browser ထဲတွင် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို လည်ပတ်စေပါသည်။ zepa CLI နှင့် တူညီမှုကို စစ်ဆေးနေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့်လည်း စစ်ဆေးပါ။",
     noticeWasmFailed: (reason) =>
       ` WASM compiler ကို ဖွင့်၍ မရသဖြင့် (${reason}) အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ လည်ပတ်စေပါသည်။`,
     supportsSummaryWasm: "ဒီ WASM playground တွင် ပါဝင်သည်များနှင့် ကန့်သတ်ချက်များ",
@@ -162,7 +162,7 @@ const STRINGS = {
     packagesNav: "Package များ",
     registryTitle: "Package များ",
     registryNote:
-      "Package registry ကို ဖွင့်ထားပါပြီ — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။",
+      "Package registry ကို ဖွင့်ထားပါပြီ (88 entries; web 0.2.0) — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။",
     registrySearchLabel: "Package ရှာပါ",
     registrySearchPlaceholder: "အမည် သို့မဟုတ် ဖော်ပြချက်ဖြင့် ရှာပါ",
     registryKindsAria: "အမျိုးအစားဖြင့် စစ်ပါ",
