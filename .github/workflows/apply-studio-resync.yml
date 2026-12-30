@@ -13,7 +13,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git apply --binary zepa-studio-resync.patch
-          rm zepa-studio-resync.patch .github/workflows/apply-studio-resync.yml
+          echo '--- workflow diff excluded from bot push (no workflows permission) ---'
+          git diff -- .github/workflows/ || true
+          git checkout HEAD -- .github/workflows/
+          rm zepa-studio-resync.patch
           git add -A
           git commit -m "studio: registry mirror 79 packages (88 entries), WASM pin v2.14.0"
           git push
