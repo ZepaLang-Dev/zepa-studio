@@ -1,10 +1,10 @@
 # Announcement — Zepa Studio WASM Playground (ready to post)
 
 Drafts only — nothing here has been posted. Pick one variant, copy the block,
-post it. Facts are limited to what is verified: WASM Playground live, real
+post it. Facts are limited to what is verified: WASM Playground live (WASM v2.14), real
 evaluator in the browser, subset-preview fallback if the WASM bundle fails to
 load, 18 examples, 5-second Worker timeout, `zepa new --template
-hello|cli|api|library`, static registry index (no install command yet),
+hello|cli|api|library|web`, registry index (88 entries; web 0.2.0; install with `zepa add`),
 test suite including WASM parity checks passing 114/114. No user counts or
 other stats are claimed.
 
@@ -54,7 +54,7 @@ You can now start a new Zepa project from a template:
 ## Registry: static index for now
 
 The package registry is currently a static, hand-maintained index of real
-Zepa repositories. There is no registry backend and no install command yet —
+Zepa repositories. There is no registry backend and install with `zepa add` (88 entries; web 0.2.0) —
 that part is still to come, and we would rather say so plainly than pretend
 otherwise.
 
@@ -143,9 +143,9 @@ Try it: https://zepalang-dev.github.io/zepa-studio/
 the WASM bundle can't load, the page falls back to a subset preview and
 says so in the banner.
 
-Also landed: `zepa new --template hello|cli|api|library` for starting a
+Also landed: `zepa new --template hello|cli|api|library|web` for starting a
 project from a template. The package registry is a static index for now —
-no install command yet.
+install with `zepa add` (88 entries; web 0.2.0).
 
 Docs: https://zepalang-dev.github.io/Zepa-Docs/
 Repo: https://github.com/ZepaLang-Dev/zepa-studio
@@ -168,7 +168,7 @@ evaluator [review] ဖြစ်ပြီး ဘာမှ တပ်ဆင်စ�
 ပြန်သွားပြီး banner [review] မှာ အဲဒီအတိုင်း ပြပါတယ်။
 
 Template [review] ကနေ project စဖို့ `zepa new --template
-hello|cli|api|library` လည်း ရပါပြီ။ Package registry [review] က
+hello|cli|api|library|web` လည်း ရပါပြီ။ Package registry [review] က
 လောလောဆယ် static index [review] သာ ဖြစ်ပြီး install command
 မရှိသေးပါ။
 
