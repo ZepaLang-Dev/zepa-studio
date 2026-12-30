@@ -5,14 +5,17 @@ direction, not a schedule: **no dates are promised**, and the order may
 change. Nothing here should be described as existing until it has shipped
 and been verified.
 
-Today (2026-12-25): WASM Playground **live** (real evaluator, subset
+Today (2026-12-30): WASM Playground **live** (real evaluator, subset
 fallback), `zepa new --template` in the CLI, registry browse UI over a
-static index. Update (2026-12-27): the package registry is **live**
-(https://zepalang-dev.github.io/zepa-packages/index.json, 10 official
-library packages at 0.1.0) and `zepa add <name>` / `zepa search` /
-`zepa info` are in the CLI; the Studio index is now a browse mirror of
-that registry plus starter, samples, SDK and tool repositories
-(19 entries), with version and install hint on registry-package cards.
+static index. The package registry is **live**
+(https://zepalang-dev.github.io/zepa-packages/index.json, 79 official
+packages — web 0.2.0, the other 78 at 0.1.0, signing pending) and
+`zepa add <name>` / `zepa search` / `zepa info` are in the CLI; the
+Studio index is a browse mirror of all 79 plus 9 starter, samples,
+SDK and tool repositories (88 entries, resynced 2026-12-30), with
+version and install hint on registry-package cards. The WASM bundle
+pin moves to Zepa v2.14.0 with this resync; CI parity and the Pages
+build are the proof, not this note.
 
 ## Phase 1 — WASM compiler Playground
 
@@ -80,15 +83,15 @@ The planned command is specified in [`ZEPA_NEW_SPEC.md`](ZEPA_NEW_SPEC.md).
 
 ## Phase 3 — Registry backend and `zepa add`
 
-**Status: SHIPPED (registry live, verified 2026-12-27).** The live
-registry at https://zepalang-dev.github.io/zepa-packages/index.json
-serves 10 official library packages (csv, datetime, env, http, json,
-jwt, log, markdown, sqlite, test), all at 0.1.0 with Zepa requirements
-(`>=2.12.0` for json/log/test, `>=2.13.0` for the rest), and the CLI
-resolves, adds, locks and installs them with `zepa add <name>[@<req>]`
-(plus `zepa search` and `zepa info`). The Studio index mirrors those
-packages for browsing (19 entries with starter, samples, SDK and tool
-repositories) and shows version + install hint on registry cards.
+**Status: SHIPPED (registry live; mirror resynced 2026-12-30).** The
+live registry at https://zepalang-dev.github.io/zepa-packages/index.json
+serves 79 official packages (web 0.2.0, the other 78 at 0.1.0; Zepa
+requirements `>=2.12.0` for json/log/test, `>=2.13.0` for the rest;
+signing pending), and the CLI resolves, adds, locks and installs them
+with `zepa add <name>[@<req>]` (plus `zepa search` and `zepa info`).
+The Studio index mirrors all 79 for browsing (88 entries with the 9
+starter, samples, SDK and tool repositories) and shows version +
+install hint on registry cards.
 Remaining: keep the mirror in sync as registry releases land; community
 submission/review beyond the official packages is not claimed here.
 

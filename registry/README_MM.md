@@ -9,16 +9,15 @@ index ရှိပါတယ်။
 
 - **Live package registry** ကို zepa-packages repository ကနေ ပေးထားပါတယ်:
   https://zepalang-dev.github.io/zepa-packages/index.json — official
-  library package ၁၀ ခု (csv, datetime, env, http, json, jwt, log,
-  markdown, sqlite, test) ရှိပြီး တစ်ခုချင်းစီ version 0.1.0 ဖြစ်ပါတယ်။
+  package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ရှိပါတယ်။
   Zepa CLI ဖြင့် install လုပ်နိုင်ပါတယ်: `zepa add <name>`
   (ဥပမာ `zepa add csv`)။ CLI မှာ `zepa search` နဲ့ `zepa info` လည်း
   ရှိပါတယ်။
 - **Browse mirror** တစ်ခုပါ။ လက်နဲ့ ထိန်းသိမ်းတဲ့ JSON file တစ်ခုဖြစ်တဲ့
-  [`index.json`](index.json) ထဲမှာ ထို registry package ၁၀ ခု (အမည်၊
-  ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
+  [`index.json`](index.json) ထဲမှာ ထို registry package ၇၉ ခုလုံး
+  (အမည်၊ ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
   စစ်ဆေးထားပါတယ်) နဲ့အတူ starter၊ samples၊ SDK နဲ့ tool repository
-  ၉ ခု — စုစုပေါင်း entry ၁၉ ခု စာရင်းပြုထားပါတယ်။ Playground
+  ၉ ခု — စုစုပေါင်း entry ၈၈ ခု စာရင်းပြုထားပါတယ်။ Playground
   စာမျက်နှာမှာ ရှာဖွေပြီး အမျိုးအစားဖြင့် စစ်ထုတ်ကြည့်ရှုနိုင်ပါတယ်။
 - **Schema** တစ်ခုပါ။ [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
   က index နဲ့ package entry တစ်ခုချင်းစီရဲ့ ပုံစံကို သတ်မှတ်ထားပါတယ်။
@@ -38,7 +37,7 @@ index ရှိပါတယ်။
 
 ## လက်ရှိ entry များ
 
-Index ထဲမှာ လက်ရှိ official entry ၁၉ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry library package ၁၀ ခု:
+Index ထဲမှာ လက်ရှိ official entry ၈၈ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry package ၇၉ ခု (2026-12-30 resync):
 
 | Name | Kind | Repository |
 | --- | --- | --- |
@@ -57,16 +56,85 @@ https://github.com/ZepaLang-Dev/zepa-packages ဖြစ်ပါတယ်):
 
 | Name | Kind | Version | Zepa | Install |
 | --- | --- | --- | --- | --- |
+| `ai` | library | 0.1.0 | >=2.13.0 | `zepa add ai` |
+| `android` | library | 0.1.0 | >=2.13.0 | `zepa add android` |
+| `auth` | library | 0.1.0 | >=2.13.0 | `zepa add auth` |
+| `ble` | library | 0.1.0 | >=2.13.0 | `zepa add ble` |
+| `cache` | library | 0.1.0 | >=2.13.0 | `zepa add cache` |
+| `cli` | library | 0.1.0 | >=2.13.0 | `zepa add cli` |
+| `collections` | library | 0.1.0 | >=2.13.0 | `zepa add collections` |
+| `color` | library | 0.1.0 | >=2.13.0 | `zepa add color` |
+| `cookies` | library | 0.1.0 | >=2.13.0 | `zepa add cookies` |
+| `cors` | library | 0.1.0 | >=2.13.0 | `zepa add cors` |
+| `cron` | library | 0.1.0 | >=2.13.0 | `zepa add cron` |
 | `csv` | library | 0.1.0 | >=2.13.0 | `zepa add csv` |
+| `dataset` | library | 0.1.0 | >=2.13.0 | `zepa add dataset` |
 | `datetime` | library | 0.1.0 | >=2.13.0 | `zepa add datetime` |
+| `diff` | library | 0.1.0 | >=2.13.0 | `zepa add diff` |
+| `encoding` | library | 0.1.0 | >=2.13.0 | `zepa add encoding` |
 | `env` | library | 0.1.0 | >=2.13.0 | `zepa add env` |
+| `faker` | library | 0.1.0 | >=2.13.0 | `zepa add faker` |
+| `geo` | library | 0.1.0 | >=2.13.0 | `zepa add geo` |
+| `geojson` | library | 0.1.0 | >=2.13.0 | `zepa add geojson` |
+| `glob` | library | 0.1.0 | >=2.13.0 | `zepa add glob` |
+| `headers` | library | 0.1.0 | >=2.13.0 | `zepa add headers` |
+| `html` | library | 0.1.0 | >=2.13.0 | `zepa add html` |
 | `http` | library | 0.1.0 | >=2.13.0 | `zepa add http` |
+| `i18n` | library | 0.1.0 | >=2.13.0 | `zepa add i18n` |
+| `ini` | library | 0.1.0 | >=2.13.0 | `zepa add ini` |
+| `ios` | library | 0.1.0 | >=2.13.0 | `zepa add ios` |
+| `iot` | library | 0.1.0 | >=2.13.0 | `zepa add iot` |
 | `json` | library | 0.1.0 | >=2.12.0 | `zepa add json` |
 | `jwt` | library | 0.1.0 | >=2.13.0 | `zepa add jwt` |
 | `log` | library | 0.1.0 | >=2.12.0 | `zepa add log` |
 | `markdown` | library | 0.1.0 | >=2.13.0 | `zepa add markdown` |
+| `math` | library | 0.1.0 | >=2.13.0 | `zepa add math` |
+| `mime` | library | 0.1.0 | >=2.13.0 | `zepa add mime` |
+| `ml` | library | 0.1.0 | >=2.13.0 | `zepa add ml` |
+| `modbus` | library | 0.1.0 | >=2.13.0 | `zepa add modbus` |
+| `money` | library | 0.1.0 | >=2.13.0 | `zepa add money` |
+| `mongodb` | library | 0.1.0 | >=2.13.0 | `zepa add mongodb` |
+| `mqtt` | library | 0.1.0 | >=2.13.0 | `zepa add mqtt` |
+| `mysql` | library | 0.1.0 | >=2.13.0 | `zepa add mysql` |
+| `nlp` | library | 0.1.0 | >=2.13.0 | `zepa add nlp` |
+| `nmea` | library | 0.1.0 | >=2.13.0 | `zepa add nmea` |
+| `oauth` | library | 0.1.0 | >=2.13.0 | `zepa add oauth` |
+| `openapi` | library | 0.1.0 | >=2.13.0 | `zepa add openapi` |
+| `orm` | library | 0.1.0 | >=2.13.0 | `zepa add orm` |
+| `ota` | library | 0.1.0 | >=2.13.0 | `zepa add ota` |
+| `pagination` | library | 0.1.0 | >=2.13.0 | `zepa add pagination` |
+| `password` | library | 0.1.0 | >=2.13.0 | `zepa add password` |
+| `path` | library | 0.1.0 | >=2.13.0 | `zepa add path` |
+| `phone` | library | 0.1.0 | >=2.13.0 | `zepa add phone` |
+| `postgres` | library | 0.1.0 | >=2.13.0 | `zepa add postgres` |
+| `prompt` | library | 0.1.0 | >=2.13.0 | `zepa add prompt` |
+| `push` | library | 0.1.0 | >=2.13.0 | `zepa add push` |
+| `qr` | library | 0.1.0 | >=2.13.0 | `zepa add qr` |
+| `queue` | library | 0.1.0 | >=2.13.0 | `zepa add queue` |
+| `rag` | library | 0.1.0 | >=2.13.0 | `zepa add rag` |
+| `redis` | library | 0.1.0 | >=2.13.0 | `zepa add redis` |
+| `rest` | library | 0.1.0 | >=2.13.0 | `zepa add rest` |
+| `retry` | library | 0.1.0 | >=2.13.0 | `zepa add retry` |
+| `router` | library | 0.1.0 | >=2.13.0 | `zepa add router` |
+| `rss` | library | 0.1.0 | >=2.13.0 | `zepa add rss` |
+| `s3` | library | 0.1.0 | >=2.13.0 | `zepa add s3` |
+| `semver` | library | 0.1.0 | >=2.13.0 | `zepa add semver` |
+| `seo` | library | 0.1.0 | >=2.13.0 | `zepa add seo` |
+| `slug` | library | 0.1.0 | >=2.13.0 | `zepa add slug` |
 | `sqlite` | library | 0.1.0 | >=2.13.0 | `zepa add sqlite` |
+| `stats` | library | 0.1.0 | >=2.13.0 | `zepa add stats` |
+| `template` | library | 0.1.0 | >=2.13.0 | `zepa add template` |
+| `terminal` | library | 0.1.0 | >=2.13.0 | `zepa add terminal` |
 | `test` | library | 0.1.0 | >=2.12.0 | `zepa add test` |
+| `text` | library | 0.1.0 | >=2.13.0 | `zepa add text` |
+| `toml` | library | 0.1.0 | >=2.13.0 | `zepa add toml` |
+| `units` | library | 0.1.0 | >=2.13.0 | `zepa add units` |
+| `url` | library | 0.1.0 | >=2.13.0 | `zepa add url` |
+| `validate` | library | 0.1.0 | >=2.13.0 | `zepa add validate` |
+| `web` | library | 0.2.0 | >=2.13.0 | `zepa add web` |
+| `webhook` | library | 0.1.0 | >=2.13.0 | `zepa add webhook` |
+| `xml` | library | 0.1.0 | >=2.13.0 | `zepa add xml` |
+| `yaml` | library | 0.1.0 | >=2.13.0 | `zepa add yaml` |
 
 ## Entry တင်သွင်းနည်း
 

@@ -5,19 +5,22 @@
 Zepa Studio is the home for trying **Zepa** (`.zp`) in your browser, starting
 new Zepa projects from templates, and discovering Zepa packages.
 
-> **Status (2026-12-25) — WASM Playground live**
+> **Status (2026-12-30) — WASM Playground live, registry mirror resynced**
 >
 > The browser Playground runs the **real Zepa evaluator compiled to
 > WebAssembly** (badge: "WASM compiler") at
-> https://zepalang-dev.github.io/zepa-studio/ — CI parity 114/114.
+> https://zepalang-dev.github.io/zepa-studio/.
 > Programs run in a Web Worker with a 5-second time limit. If the WASM
 > bundle fails to load, the page falls back to — and labels itself — the
-> subset preview evaluator. `zepa new --template hello|cli|api|library`
-> is in the CLI. The package registry is live
-> (https://zepalang-dev.github.io/zepa-packages/index.json): 10 official
-> library packages at 0.1.0 install with `zepa add <name>`; the
-> Playground Packages section is a browse mirror of that registry plus
-> starter, samples, SDK and tool repositories (19 entries).
+> subset preview evaluator. The WASM bundle is built by CI/Pages from
+> the pinned Zepa **v2.14.0** ref (see `.github/workflows/`); it is
+> never committed to this repository. `zepa new --template
+> hello|cli|api|library` is in the CLI. The package registry is live
+> (https://zepalang-dev.github.io/zepa-packages/index.json): **79
+> official packages** (web 0.2.0, the other 78 at 0.1.0; signing
+> pending) install with `zepa add <name>`; the Playground Packages
+> section is a browse mirror of all 79 plus 9 starter, samples, SDK
+> and tool repositories (88 entries).
 >
 > For the real language, see https://github.com/hidecard/zepa
 
@@ -44,12 +47,12 @@ new Zepa projects from templates, and discovering Zepa packages.
   `zepa new --template hello|cli|api|library` is also in the Zepa CLI; the
   CLI command is specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
 - **Package registry** — the live registry
-  (https://zepalang-dev.github.io/zepa-packages/index.json) lists 10
-  official library packages (csv, datetime, env, http, json, jwt, log,
-  markdown, sqlite, test; all 0.1.0) that install with the Zepa CLI:
-  `zepa add <name>`. [`registry/`](registry/) holds a hand-maintained
-  browse mirror of that registry plus 9 starter, samples, SDK and tool
-  repositories (19 entries), browsable (search + kind filter) on the
+  (https://zepalang-dev.github.io/zepa-packages/index.json) lists 79
+  official packages (web 0.2.0, the other 78 at 0.1.0; signing
+  pending) that install with the Zepa CLI: `zepa add <name>`.
+  [`registry/`](registry/) holds a hand-maintained browse mirror of
+  all 79 plus 9 starter, samples, SDK and tool repositories (88
+  entries), browsable (search + kind filter) on the
   Playground page, with version and install hint on registry-package
   cards; see [`registry/README.md`](registry/README.md).
 
@@ -113,7 +116,7 @@ Dark mode follows the visitor's system setting, as on the normal page.
 | `index.html`, `assets/` | The Playground web page (WASM loader with subset-preview fallback, examples, share link). The built bundle in `assets/wasm/` is produced by CI and never committed. |
 | `templates/` | Project templates for new Zepa projects. |
 | `tools/` | `zepa-new.mjs`, the stopgap project generator. |
-| `registry/` | Browse-mirror package registry index (19 entries), schema, and submission guide. |
+| `registry/` | Browse-mirror package registry index (88 entries: 79 registry packages + 9 repositories), schema, and submission guide. |
 | `docs/` | Roadmap and the `zepa new` CLI specification. |
 | `tests/` | Node test suite (`npm test`), including the WASM parity harness. |
 | `.github/workflows/` | CI and GitHub Pages deployment. |

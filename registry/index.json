@@ -1,5 +1,5 @@
 {
-  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 10 official library packages are mirrored here with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other entries are starter, samples, SDK and tool repositories. No download or popularity fields are listed.",
+  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 79 official packages are mirrored here (web at 0.2.0, the other 78 at 0.1.0; signing pending) with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other 9 entries are starter, samples, SDK and tool repositories, for 88 entries in total. No download or popularity fields are listed.",
   "packages": [
     {
       "description": "Official starter project for the Zepa programming language (.zp).",
@@ -65,9 +65,117 @@
       "repository": "https://github.com/ZepaLang-Dev/zepa-vscode-extension"
     },
     {
+      "description": "AI helpers: token estimate, text chunking, chat messages, embedding cosine/top-k (integer permille).",
+      "kind": "library",
+      "name": "ai",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Android helpers: dp/px, version code, permission names, deep links, FCM payload.",
+      "kind": "library",
+      "name": "android",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Auth helpers: password policy, salted iterated hash, session tokens, RBAC checks, lockout decision.",
+      "kind": "library",
+      "name": "auth",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "BLE helpers: advertising AD structure encode/parse as hex, UUID validation, service data.",
+      "kind": "library",
+      "name": "ble",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "LRU cache as pure data: get/put/evict, capacity bound.",
+      "kind": "library",
+      "name": "cache",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "CLI argument parsing over a list: flags, values, positionals, help.",
+      "kind": "library",
+      "name": "cli",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "List/map/set helpers: sort, unique, chunk, zip, pick/omit, set operations.",
+      "kind": "library",
+      "name": "collections",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Hex/RGB color helpers: parse, format, mix, lighten/darken, luminance.",
+      "kind": "library",
+      "name": "color",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Cookie header parse/build and Set-Cookie builder.",
+      "kind": "library",
+      "name": "cookies",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "CORS helpers: origin policy check, response headers, preflight validation. Fail-closed by default.",
+      "kind": "library",
+      "name": "cors",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Cron expression parse/match/next minute (5 fields).",
+      "kind": "library",
+      "name": "cron",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
       "description": "RFC 4180 CSV parse/write, header maps, quoted cells. Text in, rows out.",
       "kind": "library",
       "name": "csv",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Dataset helpers: schema validation, deterministic split, dedupe, JSONL encode/decode, label counts.",
+      "kind": "library",
+      "name": "dataset",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
       "version": "0.1.0",
@@ -83,6 +191,24 @@
       "zepa": ">=2.13.0"
     },
     {
+      "description": "Line diff (LCS): unified-style output and similarity permille.",
+      "kind": "library",
+      "name": "diff",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Encoding/hash helpers: hex, base64url, SHA-256, HMAC, deterministic UUID.",
+      "kind": "library",
+      "name": "encoding",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
       "description": "Typed environment config: require, int/bool/list getters, .env text parse.",
       "kind": "library",
       "name": "env",
@@ -92,9 +218,99 @@
       "zepa": ">=2.13.0"
     },
     {
+      "description": "Faker helpers: deterministic seeded fake names (incl. Myanmar), email, city, company, uuid, numbers.",
+      "kind": "library",
+      "name": "faker",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Geo helpers in microdegrees: distance approx, bbox, midpoint.",
+      "kind": "library",
+      "name": "geo",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "GeoJSON helpers: scaled-integer points/features/collections, bbox, validation.",
+      "kind": "library",
+      "name": "geojson",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Glob matching: * ? and character-free patterns, match_any.",
+      "kind": "library",
+      "name": "glob",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "HTTP headers: case-insensitive map, parse/encode text block.",
+      "kind": "library",
+      "name": "headers",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "HTML helpers: escape, builders, strip tags.",
+      "kind": "library",
+      "name": "html",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
       "description": "HTTP client helpers over http_request: get/post/JSON, query strings.",
       "kind": "library",
       "name": "http",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "i18n helpers: message format, plural rules EN/MM, number grouping.",
+      "kind": "library",
+      "name": "i18n",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "INI config text parse/encode: sections, key=value, comments.",
+      "kind": "library",
+      "name": "ini",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "iOS helpers: bundle id and version checks, Info.plist building, universal links, APNs payload.",
+      "kind": "library",
+      "name": "ios",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "IoT helpers: temperature x10, sensor ranges/alerts, telemetry, battery percent.",
+      "kind": "library",
+      "name": "iot",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
       "version": "0.1.0",
@@ -137,9 +353,333 @@
       "zepa": ">=2.13.0"
     },
     {
+      "description": "Integer math: clamp, gcd/lcm, pow, prime, factorial, percent permille.",
+      "kind": "library",
+      "name": "math",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "MIME type by file extension + category checks. Text only.",
+      "kind": "library",
+      "name": "mime",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Machine-learning metrics: accuracy/precision/recall/F1 permille, confusion, split, normalize.",
+      "kind": "library",
+      "name": "ml",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Modbus helpers: CRC16, RTU read-frame building/parsing over byte lists, register decoding.",
+      "kind": "library",
+      "name": "modbus",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Money in minor units: parse, grouped format, add/subtract, split.",
+      "kind": "library",
+      "name": "money",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "MongoDB pure builders: connection URI, filter/update documents, aggregation pipeline, index spec, BSON-ish JSON. No driver yet.",
+      "kind": "library",
+      "name": "mongodb",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "MQTT helpers: topic build/validate, +/# wildcard match, QoS, message envelope.",
+      "kind": "library",
+      "name": "mqtt",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "MySQL dialect SQL builder: DSN, placeholders, quoting, DDL, upsert. No driver yet.",
+      "kind": "library",
+      "name": "mysql",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "NLP helpers: tokenize, word frequency, top words, stopwords, simple sentiment.",
+      "kind": "library",
+      "name": "nlp",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "NMEA helpers: sentence checksum build/verify, field parsing, GGA/RMC position to microdegrees.",
+      "kind": "library",
+      "name": "nmea",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "OAuth helpers: authorization URL, PKCE verifier/challenge (S256), state check, token response parsing.",
+      "kind": "library",
+      "name": "oauth",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "OpenAPI helpers: 3.1 spec skeleton, path/operation building, required-field validation, JSON output.",
+      "kind": "library",
+      "name": "openapi",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Pure SQL builder: models, relations, querysets, additive migrations; ? binds only.",
+      "kind": "library",
+      "name": "orm",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "OTA helpers: update manifest validation, version compare, chunk plan, SHA-256 verify, rollback decision.",
+      "kind": "library",
+      "name": "ota",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Pagination: page slice, meta, page window.",
+      "kind": "library",
+      "name": "pagination",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Password strength and policy checks. Generation needs CSPRNG (not included).",
+      "kind": "library",
+      "name": "password",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Path text helpers: join, basename, dirname, extension, normalize. No filesystem access.",
+      "kind": "library",
+      "name": "path",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Myanmar phone normalize/format/operator prefix, international form.",
+      "kind": "library",
+      "name": "phone",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "PostgreSQL dialect SQL builder: DSN, placeholders, quoting, DDL, upsert. No driver yet.",
+      "kind": "library",
+      "name": "postgres",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Prompt helpers: strict {{var}} templates, few-shot/chat building, message budget trimming.",
+      "kind": "library",
+      "name": "prompt",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Push helpers: FCM/APNs/WebPush payload builders and token validation. Sending needs a network driver.",
+      "kind": "library",
+      "name": "push",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "QR payload helpers: Wi-Fi/vCard/URL/SMS/email/geo payload text and capacity estimate. Matrix rendering not included.",
+      "kind": "library",
+      "name": "qr",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Queue and stack as pure data.",
+      "kind": "library",
+      "name": "queue",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "RAG helpers: document chunking with ids, keyword retrieval scoring (permille), cited context building.",
+      "kind": "library",
+      "name": "rag",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Redis RESP2 protocol encode/decode and command builders. No TCP builtin yet: pure text, no socket.",
+      "kind": "library",
+      "name": "redis",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "REST helpers: resource route table, status text, error envelope, content negotiation, pagination links.",
+      "kind": "library",
+      "name": "rest",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Retry backoff schedules: exponential, capped, deterministic jitter.",
+      "kind": "library",
+      "name": "retry",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Path router: /users/:id pattern match and path building.",
+      "kind": "library",
+      "name": "router",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "RSS/Atom helpers: feed and item XML building with escaping, item counting and title extraction.",
+      "kind": "library",
+      "name": "rss",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "S3 helpers: bucket/key validation, URL building, key encoding, multipart part plan, ETag compare.",
+      "kind": "library",
+      "name": "s3",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Semantic Versioning parse, compare, bump, and CLI-style requirements.",
+      "kind": "library",
+      "name": "semver",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Web SEO helpers: meta/OpenGraph tags, robots.txt, sitemap.xml, slug.",
+      "kind": "library",
+      "name": "seo",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Slugify, slug check, unique slug.",
+      "kind": "library",
+      "name": "slug",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
       "description": "SQLite helpers over guest db_* builtins: open, exec, query, transactions.",
       "kind": "library",
       "name": "sqlite",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Statistics over integer lists: mean, median, mode, variance, percentile.",
+      "kind": "library",
+      "name": "stats",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Tiny {{key}} template render + HTML escaping. No code execution.",
+      "kind": "library",
+      "name": "template",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Terminal ANSI colors/styles, strip, visible width pad.",
+      "kind": "library",
+      "name": "terminal",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
       "version": "0.1.0",
@@ -153,6 +693,87 @@
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
       "version": "0.1.0",
       "zepa": ">=2.12.0"
+    },
+    {
+      "description": "Text helpers: pad, repeat, reverse, truncate, title, case conversion, wrap.",
+      "kind": "library",
+      "name": "text",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "TOML subset parse/encode: sections, strings, integers, booleans, string lists.",
+      "kind": "library",
+      "name": "toml",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Units: bytes/duration/length format+parse, temperature permille.",
+      "kind": "library",
+      "name": "units",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "URL parse/build, query strings, origin. Text in, parts out, no network.",
+      "kind": "library",
+      "name": "url",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Input checks: email, URL, Myanmar mobile, slug, UUID, IPv4, required fields.",
+      "kind": "library",
+      "name": "validate",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Zepa Web framework core (Shape/Action/Screen): routing, ORM/migrations, admin, auth/session/CSRF, templates, forms, SPA/Inertia protocol. Dispatch core; http_serve handler pending.",
+      "kind": "library",
+      "name": "web",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.2.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "Webhook helpers: HMAC-SHA256 sign/verify payloads, event envelope.",
+      "kind": "library",
+      "name": "webhook",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "XML subset: escape, element builder, simple parse to maps.",
+      "kind": "library",
+      "name": "xml",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
+    },
+    {
+      "description": "YAML subset parse/encode: nested maps by indent, lists, scalars.",
+      "kind": "library",
+      "name": "yaml",
+      "official": true,
+      "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
+      "version": "0.1.0",
+      "zepa": ">=2.13.0"
     }
   ],
   "schemaVersion": 1
