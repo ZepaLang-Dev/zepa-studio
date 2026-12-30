@@ -18,7 +18,7 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 > banner [review] မှာ အဲဒီအတိုင်း ဖော်ပြပါတယ် — အစစ်မဟုတ်တာကို
 > အစစ်လို့ မပြောပါ။
 >
-> `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
+> `zepa new --template hello|cli|api|library|web` က CLI ထဲမှာ ရှိပါပြီ။
 > WASM bundle ကို CI/Pages က Zepa **v2.14.0** pin မှ ဆောက်ပါတယ်။
 > Package registry ကို ဖွင့်ထားပါပြီ
 > (https://zepalang-dev.github.io/zepa-packages/index.json): official
@@ -64,7 +64,7 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 - **Templates [review] + generator (ယာယီ)** — [`templates/`](templates/)
   ထဲမှာ project template တွေ ရှိပြီး၊ template ကနေ project အသစ်
   ဆောက်ပေးတဲ့ Node generator သေးသေးလေး `tools/zepa-new.mjs`
-  ရှိပါတယ်။ `zepa new --template hello|cli|api|library` က Zepa CLI
+  ရှိပါတယ်။ `zepa new --template hello|cli|api|library|web` က Zepa CLI
   ထဲမှာလည်း ရှိပါပြီ။ CLI command ရဲ့ သတ်မှတ်ချက်ကို
   [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ ကြည့်နိုင်ပါတယ်။
 - **Package registry** — live registry
