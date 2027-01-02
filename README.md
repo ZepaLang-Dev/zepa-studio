@@ -5,7 +5,7 @@
 Zepa Studio is the home for trying **Zepa** (`.zp`) in your browser, starting
 new Zepa projects from templates, and discovering Zepa packages.
 
-> **Status (2026-12-30) — WASM Playground live, registry mirror resynced**
+> **Status (2027-01-02) — WASM Playground live, registry mirror resynced**
 >
 > The browser Playground runs the **real Zepa evaluator compiled to
 > WebAssembly** (badge: "WASM compiler") at
@@ -17,10 +17,11 @@ new Zepa projects from templates, and discovering Zepa packages.
 > never committed to this repository. `zepa new --template
 > hello|cli|api|library` is in the CLI. The package registry is live
 > (https://zepalang-dev.github.io/zepa-packages/index.json): **79
-> official packages** (web 0.2.0, the other 78 at 0.1.0; signing
-> pending) install with `zepa add <name>`; the Playground Packages
-> section is a browse mirror of all 79 plus 9 starter, samples, SDK
-> and tool repositories (88 entries).
+> official packages** (web 0.3.0 and auth 0.2.0, both requiring Zepa
+> >=2.15.0; the other 77 at 0.1.0; signing pending) install with
+> `zepa add <name>`; the Playground Packages section is a browse mirror
+> of all 79 plus 9 starter, samples, SDK and tool repositories
+> (88 entries).
 >
 > For the real language, see https://github.com/hidecard/zepa
 
@@ -48,11 +49,12 @@ new Zepa projects from templates, and discovering Zepa packages.
   CLI command is specified in [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md).
 - **Package registry** — the live registry
   (https://zepalang-dev.github.io/zepa-packages/index.json) lists 79
-  official packages (web 0.2.0, the other 78 at 0.1.0; signing
-  pending) that install with the Zepa CLI: `zepa add <name>`.
-  [`registry/`](registry/) holds a hand-maintained browse mirror of
-  all 79 plus 9 starter, samples, SDK and tool repositories (88
-  entries), browsable (search + kind filter) on the
+  official packages (web 0.3.0 and auth 0.2.0, both requiring Zepa
+  >=2.15.0; the other 77 at 0.1.0; signing pending) that install with
+  the Zepa CLI: `zepa add <name>`. [`registry/`](registry/) holds a
+  hand-maintained browse mirror of all 79 plus 9 starter, samples, SDK
+  and tool repositories (88 entries), browsable (search + kind filter)
+  on the
   Playground page, with version and install hint on registry-package
   cards; see [`registry/README.md`](registry/README.md).
 

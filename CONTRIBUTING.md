@@ -1,8 +1,8 @@
 # Contributing to Zepa Studio
 
 Thanks for helping. Zepa Studio is a small, static project: a browser
-Playground, project templates with a stopgap generator, and a static package
-registry index. Contributions should keep it small, honest, and working.
+Playground, project templates with a stopgap generator, and a browse-mirror
+package registry index. Contributions should keep it small, honest, and working.
 
 ## Running the tests
 
@@ -28,12 +28,12 @@ node tools/zepa-new.mjs --help
 
 This rule overrides everything else in this file.
 
-- The V1 Playground runs a **subset preview evaluator**. It is **not** the
-  Zepa compiler. Never describe it as the compiler, and never imply that
+- The Playground runs the **real Zepa evaluator compiled to WebAssembly**
+  (pinned to Zepa v2.14.0) when the WASM bundle loads and passes its smoke
+  test, and only then labels itself "WASM compiler". If the bundle fails to
+  load, it falls back to a **subset preview evaluator** and says so.
+  Never describe the subset preview as the compiler, and never imply that
   preview results are guaranteed to match the real `zepa` toolchain.
-- WebAssembly support (the real compiler in the browser) is a roadmap item.
-  Never claim it exists until it actually ships and is verified in the
-  browser.
 - Never invent packages, versions, download counts, user statistics, stars,
   or dates — in code, docs, examples, registry entries, or commit messages.
   If a number cannot be verified from a real repository or release, leave it

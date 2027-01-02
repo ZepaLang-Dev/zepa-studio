@@ -18,7 +18,7 @@ documentation.
 ### Description (copy-ready, under 350 characters)
 
 ```text
-Zepa Studio: browser playground (subset preview), project templates, and package registry index for the Zepa programming language (.zp). The V1 playground is a subset preview evaluator, not the real compiler; WASM is on the roadmap.
+Zepa Studio: browser playground (real Zepa evaluator in WebAssembly, subset-preview fallback), project templates, and package registry browse mirror (88 entries) for the Zepa programming language (.zp).
 ```
 
 ### Topics (copy-ready)
@@ -110,10 +110,10 @@ Do not report publishing as done until each of these is checked:
 - [ ] **Pages deployment succeeded**: Actions → Deploy GitHub Pages, latest
       run on `main` passes.
 - [ ] **Live marker**: https://zepalang-dev.github.io/zepa-studio/ loads and
-      shows the honest V1 labelling — the page must contain the words
-      **"subset preview"** (the Playground is a subset preview evaluator, not
-      the compiler). If the live page does not show it, the deploy is not
-      verified, whatever the Actions run says.
+      shows the honest labelling — **"WASM compiler"** only when the WASM
+      bundle (pinned Zepa v2.14.0) loaded and passed its smoke test,
+      otherwise **"subset preview"**. If the live page shows neither, the
+      deploy is not verified, whatever the Actions run says.
 - [ ] Registry index is reachable:
       https://zepalang-dev.github.io/zepa-studio/registry/index.json returns
       the JSON index.
@@ -123,4 +123,4 @@ Do not report publishing as done until each of these is checked:
       (https://github.com/ZepaLang-Dev), VS Code extension
       (https://marketplace.visualstudio.com/items?itemName=ArkarYan.zaplang-support).
 - [ ] README renders correctly on the repository home page, including the
-      V1 status box and the Burmese README link.
+      status box and the Burmese README link.

@@ -6,7 +6,7 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 [review] တွေကနေ Zepa project အသစ် စဖို့နဲ့ Zepa package တွေ ရှာဖွေဖို့
 နေရာပါ။
 
-> **အခြေအနေ (2026-12-30) — WASM Playground [review] ဖွင့်ထားပါပြီ၊ registry mirror resync လုပ်ပြီး**
+> **အခြေအနေ (2027-01-02) — WASM Playground [review] ဖွင့်ထားပါပြီ၊ registry mirror resync လုပ်ပြီး [review]**
 >
 > Browser Playground မှာ Run နှိပ်လိုက်ရင် **WebAssembly အဖြစ်
 > ပြောင်းထားတဲ့ တကယ့် Zepa evaluator [review]** ကို browser ထဲမှာပဲ
@@ -19,13 +19,15 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 > အစစ်လို့ မပြောပါ။
 >
 > `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
-> WASM bundle ကို CI/Pages က Zepa **v2.14.0** pin မှ ဆောက်ပါတယ်။
-> Package registry ကို ဖွင့်ထားပါပြီ
+> WASM bundle ကို CI/Pages က Zepa **v2.14.0** pin မှ ဆောက်ပါတယ်
+> [review]။ Package registry ကို ဖွင့်ထားပါပြီ
 > (https://zepalang-dev.github.io/zepa-packages/index.json): official
-> package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ကို `zepa add <name>`
-> ဖြင့် install လုပ်နိုင်ပါတယ်။ Playground ရဲ့ Packages အပိုင်းသည်
-> ထို ၇၉ ခုလုံးကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK
-> နဲ့ tool repository ၉ ခုလည်း ပါဝင်ပါတယ် (entry ၈၈ ခု)။
+> package ၇၉ ခု (web 0.3.0 နဲ့ auth 0.2.0 [review]၊ နှစ်ခုလုံး Zepa
+> >=2.15.0 လိုပါတယ် [review]၊ ကျန် ၇၇ ခု 0.1.0) ကို
+> `zepa add <name>` ဖြင့် install လုပ်နိုင်ပါတယ်။ Playground ရဲ့
+> Packages အပိုင်းသည် ထို ၇၉ ခုလုံးကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး
+> starter၊ samples၊ SDK နဲ့ tool repository ၉ ခုလည်း ပါဝင်ပါတယ်
+> (entry ၈၈ ခု)။
 >
 > ကြေညာချက်: https://github.com/hidecard/zepa/discussions/48
 >
@@ -69,11 +71,12 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
   [`docs/ZEPA_NEW_SPEC.md`](docs/ZEPA_NEW_SPEC.md) မှာ ကြည့်နိုင်ပါတယ်။
 - **Package registry** — live registry
   (https://zepalang-dev.github.io/zepa-packages/index.json) မှာ official
-  package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ရှိပြီး Zepa CLI ဖြင့်
-  install လုပ်နိုင်ပါတယ်: `zepa add <name>`။ [`registry/`](registry/)
-  ထဲမှာ ထို ၇၉ ခုလုံးကို လက်နဲ့ ထိန်းသိမ်းတဲ့ browse mirror နဲ့အတူ
-  starter၊ samples၊ SDK နဲ့ tool repository ၉ ခု (entry ၈၈ ခု)
-  ရှိပါတယ်။
+  package ၇၉ ခု (web 0.3.0 နဲ့ auth 0.2.0 [review]၊ နှစ်ခုလုံး Zepa
+  >=2.15.0 လိုပါတယ် [review]၊ ကျန် ၇၇ ခု 0.1.0) ရှိပြီး Zepa CLI
+  ဖြင့် install လုပ်နိုင်ပါတယ်: `zepa add <name>`။
+  [`registry/`](registry/) ထဲမှာ ထို ၇၉ ခုလုံးကို လက်နဲ့ ထိန်းသိမ်းတဲ့
+  browse mirror နဲ့အတူ starter၊ samples၊ SDK နဲ့ tool repository
+  ၉ ခု (entry ၈၈ ခု) ရှိပါတယ်။
   Playground စာမျက်နှာမှာ ရှာဖွေပြီး ကြည့်ရှုနိုင်ပြီး registry package
   card တွေမှာ version နဲ့ install hint ပြပါတယ်။
   [`registry/README_MM.md`](registry/README_MM.md) ကို ကြည့်ပါ။
