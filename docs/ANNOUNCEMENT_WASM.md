@@ -1,12 +1,15 @@
 # Announcement — Zepa Studio WASM Playground (ready to post)
 
 Drafts only — nothing here has been posted. Pick one variant, copy the block,
-post it. Facts are limited to what is verified: WASM Playground live (WASM v2.14), real
-evaluator in the browser, subset-preview fallback if the WASM bundle fails to
-load, 18 examples, 5-second Worker timeout, `zepa new --template
-hello|cli|api|library`, registry index (88 entries; web 0.2.0; install with `zepa add`),
-test suite including WASM parity checks passing 114/114. No user counts or
-other stats are claimed.
+post it. Facts are limited to what is verified (checked 2027-01-02): WASM
+Playground live (WASM pinned to Zepa v2.14.0), real evaluator in the
+browser, subset-preview fallback if the WASM bundle fails to load, 18
+examples, 5-second Worker timeout, `zepa new --template
+hello|cli|api|library`, live package registry (79 official packages —
+web 0.3.0 and auth 0.2.0, both requiring Zepa >=2.15.0, the other 77 at
+0.1.0; signing pending) installing with `zepa add <name>`, Studio browse
+mirror of 88 entries, test suite including WASM parity checks passing
+166/166. No user counts or other stats are claimed.
 
 Myanmar versions: uncertain technical terms are marked `[review]` inline for
 Smith's native check before posting — delete the markers once approved.
@@ -38,7 +41,7 @@ evaluator compiled to WebAssembly — in your browser, with nothing to install:
 - **Share and save.** Copy a share link that carries your code, or download
   it as a `.zp` file.
 - **Parity-checked.** The test suite, including WASM parity checks against
-  the real evaluator, passes 114/114. Parity coverage is still being
+  the real evaluator, passes 166/166. Parity coverage is still being
   expanded, so for important code, still check with the real `zepa`
   compiler too.
 
@@ -51,12 +54,13 @@ You can now start a new Zepa project from a template:
     zepa new --template api
     zepa new --template library
 
-## Registry: static index for now
+## Registry: live, install with `zepa add`
 
-The package registry is currently a static, hand-maintained index of real
-Zepa repositories. There is no registry backend and install with `zepa add` (88 entries; web 0.2.0) —
-that part is still to come, and we would rather say so plainly than pretend
-otherwise.
+The package registry is live: 79 official packages (web 0.3.0 and auth
+0.2.0, both requiring Zepa >=2.15.0; the other 77 at 0.1.0; signing
+pending) install with `zepa add <name>`, and the Playground Packages
+section is a browse mirror of all 79 plus 9 starter, samples, SDK and
+tool repositories (88 entries).
 
 ## Links
 
@@ -98,7 +102,7 @@ Zepa Studio Playground ကို ဖွင့်ထားပါပြီ။ Run 
 - **မျှဝေဖို့နဲ့ သိမ်းဖို့။** ကိုယ့်ကုဒ်ပါတဲ့ မျှဝေလင့်ခ်ကို ကူးယူနိုင်သလို
   `.zp` file အဖြစ်လည်း ဒေါင်းလုဒ် လုပ်နိုင်ပါတယ်။
 - **တူညီမှုကို စစ်ဆေးထားပါတယ် [review]။** WASM တူညီမှု စစ်ဆေးချက်တွေ
-  အပါအဝင် test အားလုံး 114/114 အောင်ပါတယ်။ တူညီမှု စစ်ဆေးချက်တွေကို
+  အပါအဝင် test အားလုံး 166/166 အောင်ပါတယ်။ တူညီမှု စစ်ဆေးချက်တွေကို
   ဆက်တိုးချဲ့နေဆဲမို့ အရေးကြီးတဲ့ ကုဒ်ကိုတော့ တကယ့် `zepa` compiler
   နဲ့လည်း စစ်ဆေးပါ။
 
@@ -111,12 +115,14 @@ Template [review] ကနေ Zepa project အသစ် စလို့ ရပါ�
     zepa new --template api
     zepa new --template library
 
-## Registry [review]: လောလောဆယ် static index [review] သာ
+## Registry [review]: ဖွင့်ထားပါပြီ၊ `zepa add` ဖြင့် install လုပ်နိုင်ပါတယ် [review]
 
-Package registry က လောလောဆယ် တကယ်ရှိတဲ့ Zepa repository တွေရဲ့
-လက်နဲ့ ထိန်းသိမ်းတဲ့ static index သာ ဖြစ်ပါတယ်။ Registry backend
-လည်း မရှိသေးပါ၊ install command လည်း မရှိသေးပါ။ အဲဒီအပိုင်းက
-နောက်မှ လာမှာမို့ မရှိသေးတာကို မရှိသေးဘူးလို့ပဲ ရှင်းရှင်း ပြောပါတယ်။
+Package registry ကို ဖွင့်ထားပါပြီ။ Official package ၇၉ ခု (web
+0.3.0 နဲ့ auth 0.2.0 [review]၊ နှစ်ခုလုံး Zepa >=2.15.0 လိုပါတယ်
+[review]၊ ကျန် ၇၇ ခု 0.1.0) ကို `zepa add <name>` ဖြင့် install
+လုပ်နိုင်ပါတယ်။ Playground ရဲ့ Packages အပိုင်းသည် ထို ၇၉ ခုလုံးနဲ့
+starter၊ samples၊ SDK၊ tool repository ၉ ခု (entry ၈၈ ခု) ကို
+ကြည့်ရှုရန် mirror ဖြစ်ပါတယ် [review]။
 
 ## လင့်ခ်များ
 
@@ -144,8 +150,9 @@ the WASM bundle can't load, the page falls back to a subset preview and
 says so in the banner.
 
 Also landed: `zepa new --template hello|cli|api|library` for starting a
-project from a template. The package registry is a static index for now —
-install with `zepa add` (88 entries; web 0.2.0).
+project from a template. The package registry is live — 79 official
+packages (web 0.3.0, auth 0.2.0) install with `zepa add <name>`; the
+Playground mirrors all 79 plus 9 repositories (88 entries).
 
 Docs: https://zepalang-dev.github.io/Zepa-Docs/
 Repo: https://github.com/ZepaLang-Dev/zepa-studio
@@ -168,9 +175,11 @@ evaluator [review] ဖြစ်ပြီး ဘာမှ တပ်ဆင်စ�
 ပြန်သွားပြီး banner [review] မှာ အဲဒီအတိုင်း ပြပါတယ်။
 
 Template [review] ကနေ project စဖို့ `zepa new --template
-hello|cli|api|library` လည်း ရပါပြီ။ Package registry [review] က
-လောလောဆယ် static index [review] သာ ဖြစ်ပြီး install command
-မရှိသေးပါ။
+hello|cli|api|library` လည်း ရပါပြီ။ Package registry [review] ကို
+ဖွင့်ထားပါပြီ — official package ၇၉ ခု (web 0.3.0၊ auth 0.2.0
+[review]) ကို `zepa add <name>` ဖြင့် install လုပ်နိုင်ပါတယ်။
+Playground မှာ ထို ၇၉ ခုလုံးနဲ့ repository ၉ ခု (entry ၈၈ ခု) ကို
+ကြည့်နိုင်ပါတယ် [review]။
 
 Docs: https://zepalang-dev.github.io/Zepa-Docs/
 Repo: https://github.com/ZepaLang-Dev/zepa-studio

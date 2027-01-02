@@ -1,7 +1,15 @@
 # Myanmar UI strings — native review list
 
-Every Myanmar (MM) UI string in the Playground, extracted for Smith's native
-review. Nothing here has been changed in the UI — this file is the checklist.
+Myanmar (MM) UI strings in the Playground, extracted for Arkar Yan's native
+review — still owed; nothing here is native-checked yet. This file is the
+checklist. Update 2027-01-02: the `limitSyntax` EN/MM strings were corrected
+(`elif` works in the real WASM evaluator, not in the subset preview), and
+`noticeWasm` / `registryNote` now carry the v2.14 / 88-entry / web 0.3.0 /
+auth 0.2.0 facts; the new MM wording is marked [review] in the docs and
+flagged ⚠️ below. The table in §1 predates the registry/VS Code/embed
+strings: `assets/studio.js` now has 76 keys per language, so 23 MM strings
+(packagesNav through registryCount, plus syntaxHint) are not yet tabled
+row-by-row — tabling them is part of the native-review pass, not done here.
 Strings are copied exactly from source (including `${...}` placeholders).
 ⚠️ = term/coinage that needs a native decision; "—" = looks straightforward.
 
@@ -11,25 +19,28 @@ Strings are copied exactly from source (including `${...}` placeholders).
   `assets/studio.js`, `assets/zepa-eval.mjs`, `README_MM.md`, and the other
   `assets/wasm-loader.mjs`, `assets/wasm-runner.mjs`,
   `assets/wasm-worker.mjs` and `assets/studio.css` (0 Myanmar lines in each).
-- `assets/studio.js`: 50 lines contain Myanmar script = the 50 MM strings
-  below that contain Myanmar. The `mm` table has 53 keys, exactly matching
-  the 53 `en` keys; the other 3 MM values (`badgeWasm`, `titleSubset`,
-  `titleWasm`) are kept in English and listed anyway.
+- `assets/studio.js`: the `mm` table has 76 keys, exactly matching the 76
+  `en` keys (counted 2027-01-02); 3 MM values (`badgeWasm`, `titleSubset`,
+  `titleWasm`) are kept in English. §1 tables the original 53; the 23
+  newer registry/embed strings are counted above but not yet tabled.
 - `index.html`: 2 lines contain Myanmar script — both listed in §2.
 - Example titles/descriptions are **not** in `studio.js`; they live in
-  `assets/zepa-eval.mjs` (`titleMm`/`descriptionMm`, 12 + 12 = 24 fields,
-  22 containing Myanmar script; `recursion` and `json` titles are
-  English-only). They render in the UI, so they are listed in §3. The only
+  (`titleMm`/`descriptionMm`, 18 + 18 = 36 fields for the 18 examples;
+  `recursion` and `json` titles are English-only). They render in the UI;
+  §3 lists the original 12 examples, the 6 newer ones are not yet tabled.
+  The only
   other Myanmar lines in that file are the Hello example's program output
   (`say "မင်္ဂလာပါ"`, line 1148, and its expected output, line 1151) — program
   output, not UI chrome, so not tabled.
 - `README_MM.md` headings: §4 (10 headings; 6 contain Myanmar, 4 are
   English-only). Body text was out of scope for this pass.
 
-**Totals: 53 (studio.js) + 2 (index.html) + 24 (examples) + 10 (README_MM
-headings) = 89 strings listed; 44 of the 53 studio.js strings flagged ⚠️.**
+**Totals (2027-01-02): 76 (studio.js keys) + 2 (index.html) + 36 (example
+fields) + 10 (README_MM headings) = 124 strings in scope; §1/§3 still table
+only the original 53 + 24, and 44 of those 53 studio.js strings are flagged
+⚠️. Native review remains owed for all of them.**
 
-## 1. `assets/studio.js` — `STRINGS.mm` (53 strings)
+## 1. `assets/studio.js` — `STRINGS.mm` (original 53 of 76 strings tabled)
 
 | Location | EN | MM | Uncertain? |
 | --- | --- | --- | --- |
@@ -65,7 +76,7 @@ headings) = 89 strings listed; 44 of the 53 studio.js strings flagged ⚠️.**
 | `assets/studio.js:122` (`supportsSummary`) | What this preview supports — and its limits | ဒီ အစမ်းကြည့်ရှုမှုတွင် ပါဝင်သည်များနှင့် ကန့်သတ်ချက်များ | ⚠️ subset-preview coinage (အစမ်းကြည့်ရှုမှု) |
 | `assets/studio.js:123` (`supportsIntro`) | Supported here: let, say, fn with return, if / else, for, while, break, continue, lists, maps, indexing, + - * / %, comparisons, and / or / not, and the builtins len, append, join, json, type, assert, contains and keys. | ဒီနေရာတွင် ထောက်ပံ့ထားသည်များ — let၊ say၊ return ပါသော fn၊ if / else၊ for၊ while၊ break၊ continue၊ list၊ map၊ indexing၊ + - * / %၊ နှိုင်းယှဉ်မှုများ၊ and / or / not နှင့် len၊ append၊ join၊ json၊ type၊ assert၊ contains၊ keys ဟူသော builtin များ။ | ⚠️ "supported" = ထောက်ပံ့ထားသည်များ; "comparisons" = နှိုင်းယှဉ်မှုများ; "builtins" kept in English |
 | `assets/studio.js:125` (`limitCompiler`) | This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler. | ဒါသည် browser ထဲက အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုသာဖြစ်ပြီး Zepa compiler လည်း မဟုတ်၊ WASM build လည်း မဟုတ်ပါ။ ဒီနေရာတွင် လည်ပတ်သော ကုဒ်ကိုလည်း compiler အစစ်ဖြင့် စစ်ဆေးသင့်ပါသည်။ | ⚠️ subset-preview coinage; "WASM build" kept in English |
-| `assets/studio.js:127` (`limitSyntax`) | class, import, try, elif and other syntax outside the subset stop with a line-numbered error. Nothing is faked. | class၊ import၊ try၊ elif နှင့် အစိတ်အပိုင်း ပြင်ပ syntax များသည် စာကြောင်းနံပါတ်ပါသော အမှားဖြင့် ရပ်သွားပါမည်။ ဘာကိုမှ အတုလုပ်၍ မပြပါ။ | ⚠️ "line-numbered error" = စာကြောင်းနံပါတ်ပါသော အမှား |
+| `assets/studio.js:204` (`limitSyntax`) | class, import, try and other syntax outside the subset stop with a line-numbered error in this preview. elif works in the real Zepa evaluator (the WASM build above) but not in this subset preview. Nothing is faked. | class၊ import၊ try နှင့် အစိတ်အပိုင်း ပြင်ပ syntax များသည် ဒီ အစမ်းကြည့်ရှုမှုတွင် စာကြောင်းနံပါတ်ပါသော အမှားဖြင့် ရပ်သွားပါမည်။ elif သည် Zepa evaluator အစစ် (အထက်ပါ WASM build) တွင် အလုပ်လုပ်သော်လည်း ဒီ အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုတွင် မရပါ။ ဘာကိုမှ အတုလုပ်၍ မပြပါ။ | ⚠️ [review] new 2027-01-02 wording (elif correction); "line-numbered error" = စာကြောင်းနံပါတ်ပါသော အမှား |
 | `assets/studio.js:129` (`limitTypes`) | Type annotations such as list<number> are read but not checked in this preview. | list<number> ကဲ့သို့သော type annotation များကို ဖတ်သာဖတ်ပြီး ဒီ အစမ်းကြည့်ရှုမှုတွင် မစစ်ဆေးပါ။ | ⚠️ "type annotations" kept in English; ဖတ်သာဖတ်ပြီး = "only reads" — natural? |
 | `assets/studio.js:131` (`limitCaps`) | Safety caps: 100,000 loop iterations, 500 nested function calls and 10,000 output lines. | လုံခြုံရေး ကန့်သတ်ချက်များ — loop အကြိမ် 100,000၊ function call အထပ် 500 နှင့် ရလဒ် စာကြောင်း 10,000။ | ⚠️ "safety caps" = လုံခြုံရေး ကန့်သတ်ချက်များ; "nested function calls" = function call အထပ် 500 |
 | `assets/studio.js:133` (`footerNote`) | Zepa Studio — a subset-preview playground for the Zepa language (.zp). | Zepa Studio — Zepa language (.zp) အတွက် အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှု playground။ | ⚠️ subset-preview coinage; "playground / language" kept in English |
