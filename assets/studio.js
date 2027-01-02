@@ -57,7 +57,7 @@ const STRINGS = {
     packagesNav: "Packages",
     registryTitle: "Packages",
     registryNote:
-      "The package registry is live (88 entries; web 0.2.0): the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those.",
+      "The package registry is live (88 entries; web 0.3.0, auth 0.2.0): the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those.",
     registrySearchLabel: "Search packages",
     registrySearchPlaceholder: "Search by name or description",
     registryKindsAria: "Filter by kind",
@@ -99,7 +99,7 @@ const STRINGS = {
     limitCompiler:
       "This is a browser preview of a subset, not the Zepa compiler and not a WASM build. Code that runs here should still be checked with the real compiler.",
     limitSyntax:
-      "class, import, try, elif and other syntax outside the subset stop with a line-numbered error in this preview. Nothing is faked.",
+      "class, import, try and other syntax outside the subset stop with a line-numbered error in this preview. elif works in the real Zepa evaluator (the WASM build above) but not in this subset preview. Nothing is faked.",
     limitTypes:
       "Type annotations such as list<number> are read but not checked in this preview.",
     limitCaps:
@@ -162,7 +162,7 @@ const STRINGS = {
     packagesNav: "Package များ",
     registryTitle: "Package များ",
     registryNote:
-      "Package registry ကို ဖွင့်ထားပါပြီ (88 entries; web 0.2.0) — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။",
+      "Package registry ကို ဖွင့်ထားပါပြီ (entry ၈၈ ခု၊ web 0.3.0၊ auth 0.2.0) — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။",
     registrySearchLabel: "Package ရှာပါ",
     registrySearchPlaceholder: "အမည် သို့မဟုတ် ဖော်ပြချက်ဖြင့် ရှာပါ",
     registryKindsAria: "အမျိုးအစားဖြင့် စစ်ပါ",
@@ -202,7 +202,7 @@ const STRINGS = {
     limitCompiler:
       "ဒါသည် browser ထဲက အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုသာဖြစ်ပြီး Zepa compiler လည်း မဟုတ်၊ WASM build လည်း မဟုတ်ပါ။ ဒီနေရာတွင် လည်ပတ်သော ကုဒ်ကိုလည်း compiler အစစ်ဖြင့် စစ်ဆေးသင့်ပါသည်။",
     limitSyntax:
-      "class၊ import၊ try၊ elif နှင့် အစိတ်အပိုင်း ပြင်ပ syntax များသည် စာကြောင်းနံပါတ်ပါသော အမှားဖြင့် ရပ်သွားပါမည်။ ဘာကိုမှ အတုလုပ်၍ မပြပါ။",
+      "class၊ import၊ try နှင့် အစိတ်အပိုင်း ပြင်ပ syntax များသည် ဒီ အစမ်းကြည့်ရှုမှုတွင် စာကြောင်းနံပါတ်ပါသော အမှားဖြင့် ရပ်သွားပါမည်။ elif သည် Zepa evaluator အစစ် (အထက်ပါ WASM build) တွင် အလုပ်လုပ်သော်လည်း ဒီ အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုတွင် မရပါ။ ဘာကိုမှ အတုလုပ်၍ မပြပါ။",
     limitTypes:
       "list<number> ကဲ့သို့သော type annotation များကို ဖတ်သာဖတ်ပြီး ဒီ အစမ်းကြည့်ရှုမှုတွင် မစစ်ဆေးပါ။",
     limitCaps:

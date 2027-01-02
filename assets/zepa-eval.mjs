@@ -18,7 +18,9 @@
 //                              return a + b
 //                          (recursion and closures work; depth is capped)
 //   - conditionals:        if score >= 80: ... else: ...   (nested if/else;
-//                          `elif` is NOT supported and errors clearly)
+//                          `elif` is NOT supported in this subset preview
+//                          and errors clearly; it works in the real
+//                          Zepa/WASM evaluator)
 //   - loops:               for person in people: ...   (list, or string chars)
 //                          while count < 3: ...        (break / continue work)
 //   - literals:            numbers, "strings" / 'strings', true, false,
