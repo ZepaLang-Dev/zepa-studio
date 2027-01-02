@@ -13,7 +13,7 @@ new Zepa projects from templates, and discovering Zepa packages.
 > Programs run in a Web Worker with a 5-second time limit. If the WASM
 > bundle fails to load, the page falls back to — and labels itself — the
 > subset preview evaluator. The WASM bundle is built by CI/Pages from
-> the pinned Zepa **v2.14.0** ref (see `.github/workflows/`); it is
+> the pinned Zepa **v2.15.0** ref (see `.github/workflows/`); it is
 > never committed to this repository. `zepa new --template
 > hello|cli|api|library` is in the CLI. The package registry is live
 > (https://zepalang-dev.github.io/zepa-packages/index.json): **79

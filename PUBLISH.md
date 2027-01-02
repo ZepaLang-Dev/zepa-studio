@@ -111,7 +111,7 @@ Do not report publishing as done until each of these is checked:
       run on `main` passes.
 - [ ] **Live marker**: https://zepalang-dev.github.io/zepa-studio/ loads and
       shows the honest labelling — **"WASM compiler"** only when the WASM
-      bundle (pinned Zepa v2.14.0) loaded and passed its smoke test,
+      bundle (pinned Zepa v2.15.0) loaded and passed its smoke test,
       otherwise **"subset preview"**. If the live page shows neither, the
       deploy is not verified, whatever the Actions run says.
 - [ ] Registry index is reachable:

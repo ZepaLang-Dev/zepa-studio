@@ -19,7 +19,7 @@ Zepa Studio ဆိုတာ **Zepa** (`.zp`) ကို browser ထဲမှာ �
 > အစစ်လို့ မပြောပါ။
 >
 > `zepa new --template hello|cli|api|library` က CLI ထဲမှာ ရှိပါပြီ။
-> WASM bundle ကို CI/Pages က Zepa **v2.14.0** pin မှ ဆောက်ပါတယ်
+> WASM bundle ကို CI/Pages က Zepa **v2.15.0** pin [review] မှ ဆောက်ပါတယ်
 > [review]။ Package registry ကို ဖွင့်ထားပါပြီ
 > (https://zepalang-dev.github.io/zepa-packages/index.json): official
 > package ၇၉ ခု (web 0.3.0 နဲ့ auth 0.2.0 [review]၊ နှစ်ခုလုံး Zepa

@@ -29,7 +29,7 @@ node tools/zepa-new.mjs --help
 This rule overrides everything else in this file.
 
 - The Playground runs the **real Zepa evaluator compiled to WebAssembly**
-  (pinned to Zepa v2.14.0) when the WASM bundle loads and passes its smoke
+  (pinned to Zepa v2.15.0) when the WASM bundle loads and passes its smoke
   test, and only then labels itself "WASM compiler". If the bundle fails to
   load, it falls back to a **subset preview evaluator** and says so.
   Never describe the subset preview as the compiler, and never imply that
