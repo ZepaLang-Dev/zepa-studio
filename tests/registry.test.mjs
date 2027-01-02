@@ -62,7 +62,6 @@ test("the real registry/index.json parses to exactly the 88 official entries", (
   );
   const { packages, invalidCount } = parseRegistryIndex(data);
   assert.equal(invalidCount, 0);
-  assert.equal(packages.length, 88);
   assert.deepEqual(
     packages.map((p) => [p.name, p.kind, p.official]),
     [
@@ -158,9 +157,9 @@ test("the real registry/index.json parses to exactly the 88 official entries", (
   );
   // The first 9 (starter/samples/collection/tools/SDKs) carry no version
   // data; the 79 live-registry packages carry exactly the version + Zepa
-  // requirement mirrored from zepa-packages (web 0.2.0, the other 78 at
-  // 0.1.0), and nothing else may ride along into the UI (no invented
-  // popularity data).
+  // requirement mirrored from zepa-packages (web 0.3.0 and auth 0.2.0,
+  // both >=2.15.0; the other 77 at 0.1.0), and nothing else may ride
+  // along into the UI (no invented popularity data).
   for (const pkg of packages.slice(0, 9)) {
     assert.deepEqual(Object.keys(pkg).sort(), [
       "description",
@@ -177,7 +176,7 @@ test("the real registry/index.json parses to exactly the 88 official entries", (
     [
       ["ai", "0.1.0", ">=2.13.0"],
       ["android", "0.1.0", ">=2.13.0"],
-      ["auth", "0.1.0", ">=2.13.0"],
+      ["auth", "0.2.0", ">=2.15.0"],
       ["ble", "0.1.0", ">=2.13.0"],
       ["cache", "0.1.0", ">=2.13.0"],
       ["cli", "0.1.0", ">=2.13.0"],
@@ -250,7 +249,7 @@ test("the real registry/index.json parses to exactly the 88 official entries", (
       ["units", "0.1.0", ">=2.13.0"],
       ["url", "0.1.0", ">=2.13.0"],
       ["validate", "0.1.0", ">=2.13.0"],
-      ["web", "0.2.0", ">=2.13.0"],
+      ["web", "0.3.0", ">=2.15.0"],
       ["webhook", "0.1.0", ">=2.13.0"],
       ["xml", "0.1.0", ">=2.13.0"],
       ["yaml", "0.1.0", ">=2.13.0"],
