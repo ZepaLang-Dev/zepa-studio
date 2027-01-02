@@ -9,15 +9,17 @@ index ရှိပါတယ်။
 
 - **Live package registry** ကို zepa-packages repository ကနေ ပေးထားပါတယ်:
   https://zepalang-dev.github.io/zepa-packages/index.json — official
-  package ၇၉ ခု (web 0.2.0၊ ကျန် ၇၈ ခု 0.1.0) ရှိပါတယ်။
+  package ၇၉ ခု (web 0.3.0 နဲ့ auth 0.2.0 [review]၊ နှစ်ခုလုံး Zepa
+  >=2.15.0 လိုပါတယ် [review]၊ ကျန် ၇၇ ခု 0.1.0) ရှိပါတယ်။
   Zepa CLI ဖြင့် install လုပ်နိုင်ပါတယ်: `zepa add <name>`
   (ဥပမာ `zepa add csv`)။ CLI မှာ `zepa search` နဲ့ `zepa info` လည်း
   ရှိပါတယ်။
 - **Browse mirror** တစ်ခုပါ။ လက်နဲ့ ထိန်းသိမ်းတဲ့ JSON file တစ်ခုဖြစ်တဲ့
   [`index.json`](index.json) ထဲမှာ ထို registry package ၇၉ ခုလုံး
-  (အမည်၊ ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို live index ကနေ
-  စစ်ဆေးထားပါတယ်) နဲ့အတူ starter၊ samples၊ SDK နဲ့ tool repository
-  ၉ ခု — စုစုပေါင်း entry ၈၈ ခု စာရင်းပြုထားပါတယ်။ Playground
+  (အမည်၊ ဖော်ပြချက်၊ version နဲ့ Zepa လိုအပ်ချက်တို့ကို 2027-01-02 မှာ
+  live index ကနေ စစ်ဆေးထားပါတယ် [review]) နဲ့အတူ starter၊ samples၊
+  SDK နဲ့ tool repository ၉ ခု — စုစုပေါင်း entry ၈၈ ခု
+  စာရင်းပြုထားပါတယ်။ Playground
   စာမျက်နှာမှာ ရှာဖွေပြီး အမျိုးအစားဖြင့် စစ်ထုတ်ကြည့်ရှုနိုင်ပါတယ်။
 - **Schema** တစ်ခုပါ။ [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
   က index နဲ့ package entry တစ်ခုချင်းစီရဲ့ ပုံစံကို သတ်မှတ်ထားပါတယ်။
@@ -37,7 +39,7 @@ index ရှိပါတယ်။
 
 ## လက်ရှိ entry များ
 
-Index ထဲမှာ လက်ရှိ official entry ၈၈ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry package ၇၉ ခု (2026-12-30 resync):
+Index ထဲမှာ လက်ရှိ official entry ၈၈ ခု ရှိပါတယ် — repository ၉ ခုနဲ့ live-registry package ၇၉ ခု (2027-01-02 resync [review]):
 
 | Name | Kind | Repository |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ https://github.com/ZepaLang-Dev/zepa-packages ဖြစ်ပါတယ်):
 | --- | --- | --- | --- | --- |
 | `ai` | library | 0.1.0 | >=2.13.0 | `zepa add ai` |
 | `android` | library | 0.1.0 | >=2.13.0 | `zepa add android` |
-| `auth` | library | 0.1.0 | >=2.13.0 | `zepa add auth` |
+| `auth` | library | 0.2.0 | >=2.15.0 | `zepa add auth` |
 | `ble` | library | 0.1.0 | >=2.13.0 | `zepa add ble` |
 | `cache` | library | 0.1.0 | >=2.13.0 | `zepa add cache` |
 | `cli` | library | 0.1.0 | >=2.13.0 | `zepa add cli` |
@@ -131,7 +133,7 @@ https://github.com/ZepaLang-Dev/zepa-packages ဖြစ်ပါတယ်):
 | `units` | library | 0.1.0 | >=2.13.0 | `zepa add units` |
 | `url` | library | 0.1.0 | >=2.13.0 | `zepa add url` |
 | `validate` | library | 0.1.0 | >=2.13.0 | `zepa add validate` |
-| `web` | library | 0.2.0 | >=2.13.0 | `zepa add web` |
+| `web` | library | 0.3.0 | >=2.15.0 | `zepa add web` |
 | `webhook` | library | 0.1.0 | >=2.13.0 | `zepa add webhook` |
 | `xml` | library | 0.1.0 | >=2.13.0 | `zepa add xml` |
 | `yaml` | library | 0.1.0 | >=2.13.0 | `zepa add yaml` |

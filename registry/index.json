@@ -1,5 +1,5 @@
 {
-  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 79 official packages are mirrored here (web at 0.2.0, the other 78 at 0.1.0; signing pending) with the version and Zepa requirement verified from that live index, and install with `zepa add <name>` in the Zepa CLI. The other 9 entries are starter, samples, SDK and tool repositories, for 88 entries in total. No download or popularity fields are listed.",
+  "generated": "Hand-maintained browse mirror, edited by pull request. The live package registry is https://zepalang-dev.github.io/zepa-packages/index.json: its 79 official packages are mirrored here (web at 0.3.0 and auth at 0.2.0, both requiring Zepa >=2.15.0; the other 77 at 0.1.0; signing pending) with the version and Zepa requirement verified from that live index on 2027-01-02, and install with `zepa add <name>` in the Zepa CLI. The other 9 entries are starter, samples, SDK and tool repositories, for 88 entries in total. No download or popularity fields are listed.",
   "packages": [
     {
       "description": "Official starter project for the Zepa programming language (.zp).",
@@ -83,13 +83,13 @@
       "zepa": ">=2.13.0"
     },
     {
-      "description": "Auth helpers: password policy, salted iterated hash, session tokens, RBAC checks, lockout decision.",
+      "description": "Auth helpers: argon2id password hashing with legacy verify-and-upgrade, password policy, session tokens/ids, RBAC checks, lockout. Requires Zepa v2.15+.",
       "kind": "library",
       "name": "auth",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
-      "version": "0.1.0",
-      "zepa": ">=2.13.0"
+      "version": "0.2.0",
+      "zepa": ">=2.15.0"
     },
     {
       "description": "BLE helpers: advertising AD structure encode/parse as hex, UUID validation, service data.",
@@ -740,13 +740,13 @@
       "zepa": ">=2.13.0"
     },
     {
-      "description": "Zepa Web framework core (Shape/Action/Screen): routing, ORM/migrations, admin, auth/session/CSRF, templates, forms, SPA/Inertia protocol. Dispatch core; http_serve handler pending.",
+      "description": "Zepa Web framework core: Shape/Action/Screen, routing, ORM/migrations, admin, argon2id auth/session/CSRF, templates, forms, Inertia. Requires Zepa v2.15+.",
       "kind": "library",
       "name": "web",
       "official": true,
       "repository": "https://github.com/ZepaLang-Dev/zepa-packages",
-      "version": "0.2.0",
-      "zepa": ">=2.13.0"
+      "version": "0.3.0",
+      "zepa": ">=2.15.0"
     },
     {
       "description": "Webhook helpers: HMAC-SHA256 sign/verify payloads, event envelope.",

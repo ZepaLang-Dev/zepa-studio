@@ -9,14 +9,16 @@ registry.
 
 - The **live package registry** is served from the zepa-packages
   repository: https://zepalang-dev.github.io/zepa-packages/index.json —
-  **79 official packages** (web at 0.2.0, the other 78 at 0.1.0;
-  signing pending). They install with the
+  **79 official packages** (web at 0.3.0 and auth at 0.2.0, both
+  requiring Zepa >=2.15.0; the other 77 at 0.1.0; signing pending).
+  They install with the
   Zepa CLI: `zepa add <name>` (for example `zepa add csv`); the CLI also
   has `zepa search` and `zepa info`.
 - A **browse mirror**: one hand-maintained JSON file,
   [`index.json`](index.json), listing all 79 registry packages (name,
-  description, version and Zepa requirement verified from the live index)
-  alongside 9 starter, samples, SDK and tool repositories — 88 entries in
+  description, version and Zepa requirement verified from the live index
+  on 2027-01-02) alongside 9 starter, samples, SDK and tool
+  repositories — 88 entries in
   total. The Playground page renders it with search and kind filters.
 - A **schema**: [`schema.json`](schema.json) (JSON Schema, draft 2020-12)
   describing the index and each package manifest entry.
@@ -37,7 +39,7 @@ registry.
 ## Current entries
 
 The index currently lists 88 official entries — 9 repositories plus the
-79 live-registry packages (resynced 2026-12-30):
+79 live-registry packages (resynced 2027-01-02):
 
 | Name | Kind | Repository |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ https://github.com/ZepaLang-Dev/zepa-packages for all of them):
 | --- | --- | --- | --- | --- |
 | `ai` | library | 0.1.0 | >=2.13.0 | `zepa add ai` |
 | `android` | library | 0.1.0 | >=2.13.0 | `zepa add android` |
-| `auth` | library | 0.1.0 | >=2.13.0 | `zepa add auth` |
+| `auth` | library | 0.2.0 | >=2.15.0 | `zepa add auth` |
 | `ble` | library | 0.1.0 | >=2.13.0 | `zepa add ble` |
 | `cache` | library | 0.1.0 | >=2.13.0 | `zepa add cache` |
 | `cli` | library | 0.1.0 | >=2.13.0 | `zepa add cli` |
@@ -131,7 +133,7 @@ https://github.com/ZepaLang-Dev/zepa-packages for all of them):
 | `units` | library | 0.1.0 | >=2.13.0 | `zepa add units` |
 | `url` | library | 0.1.0 | >=2.13.0 | `zepa add url` |
 | `validate` | library | 0.1.0 | >=2.13.0 | `zepa add validate` |
-| `web` | library | 0.2.0 | >=2.13.0 | `zepa add web` |
+| `web` | library | 0.3.0 | >=2.15.0 | `zepa add web` |
 | `webhook` | library | 0.1.0 | >=2.13.0 | `zepa add webhook` |
 | `xml` | library | 0.1.0 | >=2.13.0 | `zepa add xml` |
 | `yaml` | library | 0.1.0 | >=2.13.0 | `zepa add yaml` |
