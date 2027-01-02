@@ -33,7 +33,7 @@ const STRINGS = {
     noticeLoading:
       "Loading the WASM compiler… Until it is ready, Run uses the subset preview evaluator, not the Zepa compiler.",
     noticeWasm:
-      "WASM compiler (v2.14) — Run executes the real Zepa evaluator compiled to WebAssembly in your browser. Parity with the zepa CLI is still being verified, so check important code with the real compiler too.",
+      "WASM compiler (v2.15) — Run executes the real Zepa evaluator compiled to WebAssembly in your browser. Parity with the zepa CLI is still being verified, so check important code with the real compiler too.",
     noticeWasmFailed: (reason) =>
       ` The WASM compiler could not be loaded (${reason}), so the subset preview is running instead.`,
     supportsSummaryWasm: "What this WASM playground supports — and its limits",
@@ -138,7 +138,7 @@ const STRINGS = {
     noticeLoading:
       "WASM compiler ကို ဖွင့်နေပါသည်… အဆင်သင့်မဖြစ်သေးမီ Run သည် Zepa compiler မဟုတ်သော အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ သုံးပါမည်။",
     noticeWasm:
-      "WASM compiler (v2.14) — Run သည် browser ထဲတွင် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို လည်ပတ်စေပါသည်။ zepa CLI နှင့် တူညီမှုကို စစ်ဆေးနေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့်လည်း စစ်ဆေးပါ။",
+      "WASM compiler (v2.15) — Run သည် browser ထဲတွင် WebAssembly အဖြစ် ပြောင်းထားသော Zepa evaluator အစစ်ကို လည်ပတ်စေပါသည်။ zepa CLI နှင့် တူညီမှုကို စစ်ဆေးနေဆဲဖြစ်သဖြင့် အရေးကြီးသော ကုဒ်များကို compiler အစစ်ဖြင့်လည်း စစ်ဆေးပါ။",
     noticeWasmFailed: (reason) =>
       ` WASM compiler ကို ဖွင့်၍ မရသဖြင့် (${reason}) အစိတ်အပိုင်း အစမ်းကြည့်ရှုမှုကိုသာ လည်ပတ်စေပါသည်။`,
     supportsSummaryWasm: "ဒီ WASM playground တွင် ပါဝင်သည်များနှင့် ကန့်သတ်ချက်များ",
