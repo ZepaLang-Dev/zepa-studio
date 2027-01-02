@@ -6,7 +6,7 @@ change. Nothing here should be described as existing until it has shipped
 and been verified.
 
 Today (2027-01-02): WASM Playground **live** (real evaluator pinned to
-Zepa v2.14.0, subset fallback), `zepa new --template` in the CLI. The
+Zepa v2.15.0, subset fallback), `zepa new --template` in the CLI. The
 package registry is **live**
 (https://zepalang-dev.github.io/zepa-packages/index.json, 79 official
 packages — web 0.3.0 and auth 0.2.0, both requiring Zepa >=2.15.0, the
@@ -18,11 +18,12 @@ install hint on registry-package cards.
 
 ## Phase 1 — WASM compiler Playground
 
-**Status: SHIPPED 2026-12-25 — live, badge "WASM compiler" verified; WASM pin is now Zepa v2.14.0 (CI/Pages `ZEPA_REF`).** The language-side batch (lib target +
+**Status: SHIPPED 2026-12-25 — live, badge "WASM compiler" verified; WASM pin is now Zepa v2.15.0 (CI/Pages `ZEPA_REF`, bumped 2027-01-02
+night; local rebuild measured 1,981,132 bytes raw / 624,994 gzip,
+`wasm-opt -Oz` to 1,596,232 / 566,332, parity 166/166 — CI/Pages
+rebuild from the v2.15.0 tag on push).** The language-side batch (lib target +
 `host` feature gate + `native/wasm` crate in hidecard/zepa, base
-cedaa19) compiles the real evaluator to WebAssembly (1.9 MB, ~597 KB
-gzip; `wasm-opt -Oz` in CI reduces that to 1.52 MB / ~541 KB gzip,
-measured locally with parity still passing); host capabilities fail
+cedaa19) compiles the real evaluator to WebAssembly; host capabilities fail
 closed. Programs run in a Web Worker with a 5-second terminate timeout
 (verified locally in Chromium: a spinning program was stopped at ~5.1s,
 the page stayed responsive, and the next run respawned and succeeded).
@@ -33,14 +34,14 @@ fails closed, correctly). Parity found real subset divergences, now
 pinned in `tests/parity-fixtures.json`: integer division, no float
 literals, no string indexing, `type()` names text/bool, sorted unquoted
 map keys. That batch has landed, CI/Pages build the bundle from the
-pinned v2.14.0 ref, and the live page shows the WASM marker; the
+pinned ref, and the live page shows the WASM marker; the
 subset-preview labelling remains the honest fallback. The Studio
 side is built: `assets/wasm-runner.mjs` + `assets/wasm-worker.mjs` load
 a CI-built bundle from
 `assets/wasm/`, smoke-tests it, and the page only labels itself "WASM
 compiler" after that passes; otherwise it runs and labels the subset
 preview, with the load failure named. The Pages and CI workflows build
-the bundle from the language repository at the pinned v2.14.0 ref, and
+the bundle from the language repository at the pinned v2.15.0 ref, and
 `tests/parity.test.mjs` compares the examples and parity fixtures
 against the real evaluator when the bundle exists (explicit skip when
 it does not; required in the CI parity job).

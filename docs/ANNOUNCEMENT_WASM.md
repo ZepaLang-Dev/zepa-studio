@@ -2,7 +2,7 @@
 
 Drafts only — nothing here has been posted. Pick one variant, copy the block,
 post it. Facts are limited to what is verified (checked 2027-01-02): WASM
-Playground live (WASM pinned to Zepa v2.14.0), real evaluator in the
+Playground live (WASM pinned to Zepa v2.15.0), real evaluator in the
 browser, subset-preview fallback if the WASM bundle fails to load, 18
 examples, 5-second Worker timeout, `zepa new --template
 hello|cli|api|library`, live package registry (79 official packages —

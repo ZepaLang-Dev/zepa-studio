@@ -4,12 +4,13 @@ Myanmar (MM) UI strings in the Playground, extracted for Arkar Yan's native
 review — still owed; nothing here is native-checked yet. This file is the
 checklist. Update 2027-01-02: the `limitSyntax` EN/MM strings were corrected
 (`elif` works in the real WASM evaluator, not in the subset preview), and
-`noticeWasm` / `registryNote` now carry the v2.14 / 88-entry / web 0.3.0 /
+`noticeWasm` / `registryNote` now carry the v2.15 [review] / 88-entry / web 0.3.0 /
 auth 0.2.0 facts; the new MM wording is marked [review] in the docs and
-flagged ⚠️ below. The table in §1 predates the registry/VS Code/embed
-strings: `assets/studio.js` now has 76 keys per language, so 23 MM strings
-(packagesNav through registryCount, plus syntaxHint) are not yet tabled
-row-by-row — tabling them is part of the native-review pass, not done here.
+flagged ⚠️ below. Update 2027-01-02 night: the 23 newer MM strings
+(packagesNav through registryCount, plus copiedInstall,
+copyInstallFailed and syntaxHint) are now tabled row-by-row in §1b,
+every row marked [review] — tabled for his one-pass native review,
+**not** native-approved.
 Strings are copied exactly from source (including `${...}` placeholders).
 ⚠️ = term/coinage that needs a native decision; "—" = looks straightforward.
 
@@ -21,8 +22,8 @@ Strings are copied exactly from source (including `${...}` placeholders).
   `assets/wasm-worker.mjs` and `assets/studio.css` (0 Myanmar lines in each).
 - `assets/studio.js`: the `mm` table has 76 keys, exactly matching the 76
   `en` keys (counted 2027-01-02); 3 MM values (`badgeWasm`, `titleSubset`,
-  `titleWasm`) are kept in English. §1 tables the original 53; the 23
-  newer registry/embed strings are counted above but not yet tabled.
+  `titleWasm`) are kept in English. §1 tables the original 53 and §1b
+  the 23 newer registry/install/syntax strings — all 76 tabled.
 - `index.html`: 2 lines contain Myanmar script — both listed in §2.
 - Example titles/descriptions are **not** in `studio.js`; they live in
   (`titleMm`/`descriptionMm`, 18 + 18 = 36 fields for the 18 examples;
@@ -35,12 +36,15 @@ Strings are copied exactly from source (including `${...}` placeholders).
 - `README_MM.md` headings: §4 (10 headings; 6 contain Myanmar, 4 are
   English-only). Body text was out of scope for this pass.
 
-**Totals (2027-01-02): 76 (studio.js keys) + 2 (index.html) + 36 (example
-fields) + 10 (README_MM headings) = 124 strings in scope; §1/§3 still table
-only the original 53 + 24, and 44 of those 53 studio.js strings are flagged
-⚠️. Native review remains owed for all of them.**
+**Totals (2027-01-02 night): 76 (studio.js keys) + 2 (index.html) + 36
+(example fields) + 10 (README_MM headings) = 124 strings in scope;
+§1+§1b now table all 76 studio.js strings (44 of the original 53 and
+most of the 23 newer ones flagged ⚠️ [review]); §3 still tables only
+the original 12 examples (24 fields), the 6 newer examples are not yet
+tabled. Native review remains owed for all of them — nothing here is
+native-approved.**
 
-## 1. `assets/studio.js` — `STRINGS.mm` (original 53 of 76 strings tabled)
+## 1. `assets/studio.js` — `STRINGS.mm` (original 53 of 76 strings)
 
 | Location | EN | MM | Uncertain? |
 | --- | --- | --- | --- |
@@ -97,6 +101,43 @@ only the original 53 + 24, and 44 of those 53 studio.js strings are flagged
 | `assets/studio.js:150` (`editorAria`) | Zepa code editor | Zepa ကုဒ် ရေးရန်နေရာ | ⚠️ "editor" = ကုဒ် ရေးရန်နေရာ (see skipToEditor) |
 | `assets/studio.js:151` (`outputAria`) | Program output | ပရိုဂရမ် ရလဒ် | ⚠️ output = ရလဒ် (see output) |
 | `assets/studio.js:152` (`langAria`) | Language | ဘာသာစကား | — |
+
+## 1b. `assets/studio.js` — the 23 newer strings (registry / install / syntax) [review]
+
+Added after the original 53; tabled 2027-01-02 night for one-pass
+native review. Every row is [review] — none is native-approved.
+`registryKinds` is one key with 5 sub-labels, shown as 5 rows
+(23 keys, 27 rows in total).
+
+| Location | EN | MM | Uncertain? |
+| --- | --- | --- | --- |
+| `assets/studio.js:162` (`packagesNav`) | Packages | Package များ | ⚠️ [review] "Package" kept in English + များ |
+| `assets/studio.js:163` (`registryTitle`) | Packages | Package များ | ⚠️ [review] same as packagesNav |
+| `assets/studio.js:164` (`registryNote`) | The package registry is live (88 entries; web 0.3.0, auth 0.2.0): the library packages below install with the Zepa CLI (zepa add <name>). This page is a browse mirror of that registry, plus starter, samples, SDK and tool repositories — open a repository link for those. | Package registry ကို ဖွင့်ထားပါပြီ (entry ၈၈ ခု၊ web 0.3.0၊ auth 0.2.0) — အောက်ပါ library package များကို Zepa CLI ဖြင့် install လုပ်နိုင်ပါသည် (zepa add <name>)။ ဒီစာမျက်နှာသည် ထို registry ကို ကြည့်ရှုရန် mirror ဖြစ်ပြီး starter၊ samples၊ SDK နှင့် tool repository များလည်း ပါဝင်ပါသည် — ၎င်းတို့အတွက် repository လင့်ခ်ကို ဖွင့်ပါ။ | ⚠️ [review] "registry / entry / library / install / mirror / starter / samples / tool / repository" kept in English; "live" = ဖွင့်ထားပါပြီ (lit. "opened"); လင့်ခ် transliteration |
+| `assets/studio.js:166` (`registrySearchLabel`) | Search packages | Package ရှာပါ | ⚠️ [review] "Package" kept in English |
+| `assets/studio.js:167` (`registrySearchPlaceholder`) | Search by name or description | အမည် သို့မဟုတ် ဖော်ပြချက်ဖြင့် ရှာပါ | — [review] |
+| `assets/studio.js:168` (`registryKindsAria`) | Filter by kind | အမျိုးအစားဖြင့် စစ်ပါ | ⚠️ [review] "filter" = စစ်ပါ (also "check/examine") — clear as filter? |
+| `assets/studio.js:169` (`registryAllKinds`) | All | အားလုံး | — [review] |
+| `assets/studio.js:171` (`registryKinds.starter`) | Starter | စတင် project | ⚠️ [review] "project" kept in English; စတင် = "start/begin" |
+| `assets/studio.js:172` (`registryKinds.samples`) | Samples | ဥပမာ program များ | ⚠️ [review] "program" kept in English (elsewhere ပရိုဂရမ်) — pick one |
+| `assets/studio.js:173` (`registryKinds.collection`) | Collection | စုစည်းမှု | — [review] |
+| `assets/studio.js:174` (`registryKinds.library`) | Library | Library | ⚠️ [review] kept in English — translate or keep? |
+| `assets/studio.js:175` (`registryKinds.tool`) | Tool | ကိရိယာ | — [review] |
+| `assets/studio.js:177` (`registryOfficial`) | Official | တရားဝင် | — [review] |
+| `assets/studio.js:178` (`registryVersion`) | v${version} · Zepa ${zepa} | v${version} · Zepa ${zepa} | ⚠️ [review] identical in both languages (version line) — keep? |
+| `assets/studio.js:179` (`registryCopyInstall`) | Copy | ကူးပါ | — [review] |
+| `assets/studio.js:180` (`registryCopyInstallAria`) | Copy install command: ${command} | Install command ကို ကူးပါ: ${command} | ⚠️ [review] "Install command" kept in English |
+| `assets/studio.js:181` (`registryCopiedInstall`) | Copied | ကူးပြီးပါပြီ | — [review] |
+| `assets/studio.js:182` (`registryLoading`) | Loading packages… | Package များကို ဖွင့်နေပါသည်… | ⚠️ [review] "loading" = ဖွင့်နေပါသည် (lit. "opening", see noticeLoading); "Package" kept in English |
+| `assets/studio.js:183` (`registryError`) | Could not load the package index. Check your connection and try again. | Package index ကို ဖွင့်၍ မရပါ။ Internet ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။ | ⚠️ [review] "Package index / Internet" kept in English; "load" = ဖွင့်၍ မရ |
+| `assets/studio.js:185` (`registryRetry`) | Try again | ထပ်ကြိုးစားပါ | — [review] |
+| `assets/studio.js:186` (`registryEmptyIndex`) | No packages are listed in the index yet. | Index တွင် package မရှိသေးပါ။ | ⚠️ [review] "Index / package" kept in English |
+| `assets/studio.js:187` (`registryNoResults`) | No packages match your search. | ရှာဖွေမှုနှင့် ကိုက်ညီသော package မရှိပါ။ | ⚠️ [review] "package" kept in English |
+| `assets/studio.js:188` (`registryClearFilters`) | Clear search and filters | ရှာဖွေမှုနှင့် စစ်ထုတ်မှုများကို ရှင်းပါ | ⚠️ [review] "filters" = စစ်ထုတ်မှုများ vs စစ်ပါ in registryKindsAria — pick one; ရှင်းပါ also "explain" (see clear) |
+| `assets/studio.js:189` (`registryCount`) | ${total} package(s) / ${shown} of ${total} packages | package ${total} ခု / package ${total} ခုအနက် ${shown} ခု | ⚠️ [review] "package" kept in English; word order natural? |
+| `assets/studio.js:222` (`copiedInstall`) | Install command copied. | Install command ကို ကူးယူပြီးပါပြီ။ | ⚠️ [review] "Install command" kept in English |
+| `assets/studio.js:223` (`copyInstallFailed`) | Copy failed — select the install command and copy it manually. | ကူးယူ၍ မရပါ။ Install command ကို ရွေးပြီး ကိုယ်တိုင် ကူးယူပါ။ | ⚠️ [review] "Install command" kept in English |
+| `assets/studio.js:227` (`syntaxHint`) | Preview syntax check — line ${line}: ${message} | Preview syntax စစ်ဆေးချက် — စာကြောင်း ${line}: ${message} | ⚠️ [review] "Preview syntax" kept in English; message itself stays English |
 
 ## 2. `index.html` (2 strings)
 
